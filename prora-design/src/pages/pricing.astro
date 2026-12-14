@@ -1,62 +1,73 @@
 ---
 import Base from '../layouts/Base.astro';
 import DemoBlock from '../components/DemoBlock.astro';
-import { levels, formats, termsNote, included, options, support, pilot, terms } from '../data/pricing.js';
+import { levels, formats, termsNote, included, options, support, hosting, terms } from '../data/pricing.js';
+const sub = Object.fromEntries(levels.map((l) => [l.name, l.sub]));
+const go = (f, lv) => `/contact/?package=${encodeURIComponent(f)}&level=${encodeURIComponent(lv)}#form`;
 ---
-<Base title="Ціни" description="Прайс Prora Design 2026: односторінковий сайт (лендинг) від $500, бізнес-сайт від $900, розширений сайт від $1 500. Три рівні дизайну, додаткові опції та підтримка після запуску." current="/pricing/">
+<Base title="Ціни" description="Ціни Prora Design: односторінковий сайт від $500, сайт компанії від $900, Преміум-сайт із 3D і AI-відео від $2 500. Демо головної до оплати, тексти і базове SEO входять у кожен пакет." current="/pricing/">
   <section class="page-head wrap">
-    <p class="mono label" data-fade>Прайс · 2026 · ціни в USD</p>
+    <p class="mono label" data-fade>Ціни · USD</p>
     <h1 class="page-title"><span class="line"><span>Сайти студійного рівня</span></span><span class="line"><span><em>за дні,</em> а не місяці</span></span></h1>
-    <p class="page-lead" data-fade>Ціна складається з трьох частин. Оберіть обсяг сайту, рівень дизайну і, якщо потрібно, додаткові опції.</p>
+    <p class="page-lead" data-fade>Ціна залежить від обсягу сайту і рівня дизайну. Головну сторінку показуємо до оплати: ви бачите результат раніше, ніж платите.</p>
     <div class="formula" data-fade aria-label="Як рахується ціна">
       <span>Обсяг</span><b>+</b><span>Рівень дизайну</span><b>+</b><span>Опції</span><b>=</b><span class="formula-total">Ваша ціна</span>
     </div>
   </section>
 
   <section class="wrap">
-    <ul class="levels-m" aria-label="Рівні дизайну">
-      {levels.map((l) => (
-        <li class:list={{ featured: l.featured }}><b>{l.name}</b><span>{l.text}</span></li>
-      ))}
-    </ul>
-    <div class="matrix" aria-label="Ціни на пакети">
-      <div class="m-head m-corner mono" aria-hidden="true">Обсяг ↓ · Дизайн →</div>
-      {levels.map((l) => (
-        <div class:list={['m-head', 'm-level', { featured: l.featured }]}>
-          <span class="m-level-name">{l.name}</span>
-          <span class="m-level-text">{l.text}</span>
-        </div>
-      ))}
+    <div class="pk" aria-label="Пакети і ціни">
       {formats.map((f) => (
-        <>
-          <div class="m-format">
-            <span class="m-format-name">{f.name}</span>
-            <span class="m-format-text">{f.text}</span>
-            <span class="mono m-time">{f.time}</span>
-          </div>
-          {f.prices.map((p, i) => (
-            <a href={`/contact/?package=${encodeURIComponent(f.name)}&level=${encodeURIComponent(levels[i].name)}#form`} class:list={['m-price', { featured: levels[i].featured }]} aria-label={`${f.name}, ${levels[i].name}: ${p}. Залишити заявку`}>
-              <small>{levels[i].name}<em class="m-sub">{levels[i].sub}</em></small><span>{p}</span>
-            </a>
-          ))}
-        </>
+        <article class:list={['pk-card', { featured: f.featured }]}>
+          <p class="mono pk-time">{f.time}</p>
+          <h2 class="pk-name">{f.name}</h2>
+          <p class="pk-text">{f.text}</p>
+          <ul class="pk-prices">
+            {f.prices.map((p, i) => (
+              <li>
+                <a href={go(f.name, f.lv[i])} aria-label={`${f.name}, ${f.lv[i]}: ${f.from ? 'від ' : ''}${p}. Залишити заявку`}>
+                  <span class="pk-lv">{f.lv[i]}<small>{sub[f.lv[i]]}</small></span>
+                  <b>{f.from && <em>від</em>}{f.from && ' '}{p}</b>
+                </a>
+              </li>
+            ))}
+          </ul>
+          {f.extra && <p class="pk-extra">{f.extra}</p>}
+          {f.bonus && <p class="pk-bonus">{f.bonus}</p>}
+        </article>
       ))}
     </div>
     <p class="price-note"><b>Про терміни.</b> {termsNote}</p>
   </section>
 
   <section class="section wrap">
-    <DemoBlock />
+    <div class="section-head">
+      <p class="mono label">Рівні</p>
+      <h2 class="h2 reveal-lines">Три рівні <em>дизайну</em></h2>
+    </div>
+    <dl class="lvl">
+      {levels.map((l) => (
+        <div class:list={['lvl-item', { featured: l.featured }]}>
+          <dt><span class="lvl-n">{l.name}</span><span class="mono lvl-s">{l.sub}</span></dt>
+          <dd>{l.text}</dd>
+        </div>
+      ))}
+    </dl>
   </section>
 
   <section class="section wrap">
     <div class="section-head">
       <p class="mono label">У пакеті</p>
       <h2 class="h2 reveal-lines">У кожен пакет <em>уже входить</em></h2>
+      <p class="muted">Ці пункти окремо не оплачуються.</p>
     </div>
     <ul class="incl">
       {included.map((t) => <li>{t}</li>)}
     </ul>
+  </section>
+
+  <section class="section wrap">
+    <DemoBlock />
   </section>
 
   <section class="section wrap">
@@ -88,16 +99,51 @@ import { levels, formats, termsNote, included, options, support, pilot, terms } 
         </div>
       ))}
     </div>
-
-    <div class="pilot">
-      <div class="pilot-big">{pilot.big}</div>
-      <div class="pilot-n">{pilot.title}</div>
-      <p>{pilot.text}</p>
-      <a href="/contact/?package=%D0%9F%D1%96%D0%BB%D0%BE%D1%82#form" class="btn btn-light magnetic pilot-btn">Хочу в пілот <span class="arrow">→</span></a>
-    </div>
+    <p class="price-note host-note"><b>Хостинг і домен.</b> {hosting}</p>
 
     <div class="terms">
       {terms.map(([k, v]) => <div class="term"><b>{k}</b><span class="muted">{v}</span></div>)}
     </div>
   </section>
 </Base>
+
+<style>
+  .pk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .pk-card { display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 28px; border: 1px solid var(--line); border-radius: 22px; min-width: 0; }
+  .pk-card.featured { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .pk-time { color: var(--graphite); font-size: 13px; }
+  .pk-card.featured .pk-time, .pk-card.featured .pk-text, .pk-card.featured .pk-extra { color: color-mix(in srgb, var(--paper) 68%, transparent); }
+  .pk-name { font: 500 clamp(24px, 2.2vw, 30px)/1.1 var(--f-head); letter-spacing: -0.02em; margin: 0; }
+  .pk-text { font-size: 15px; line-height: 1.5; color: var(--graphite); margin: 0; }
+  .pk-prices { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .pk-card.featured .pk-prices, .pk-card.featured .pk-prices li { border-color: color-mix(in srgb, var(--paper) 18%, transparent); }
+  .pk-prices li { border-bottom: 1px solid var(--line); }
+  .pk-prices a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; color: inherit; text-decoration: none; transition: padding .5s var(--ease); }
+  .pk-prices a:hover { padding-inline: 8px; }
+  .pk-lv { display: flex; flex-direction: column; gap: 4px; font: 500 16px/1.2 var(--f-body); }
+  .pk-lv small { font: 400 13px/1.3 var(--f-body); color: var(--graphite); }
+  .pk-card.featured .pk-lv small { color: color-mix(in srgb, var(--paper) 60%, transparent); }
+  .pk-prices b { font: 500 clamp(26px, 2.4vw, 34px)/1 var(--f-head); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pk-prices b em { font: 400 15px/1 var(--f-body); font-style: normal; letter-spacing: 0; margin-right: 2px; opacity: .7; color: inherit; }
+  .pk-extra { font-size: 14px; line-height: 1.5; color: var(--graphite); margin: 4px 0 0; }
+  .pk-bonus { margin: auto 0 0; padding: 14px 16px; border-radius: 14px; background: var(--paper-2); font-size: 14px; line-height: 1.45; }
+
+  .lvl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin: 0; border-top: 1px solid var(--ink); }
+  .lvl-item { padding: 26px 0 8px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .lvl dt { display: flex; flex-direction: column; gap: 8px; }
+  .lvl-n { font: 500 clamp(22px, 2vw, 28px)/1.1 var(--f-head); letter-spacing: -0.02em; }
+  .lvl-s { color: var(--graphite); font-size: 13px; }
+  .lvl dd { margin: 0; color: var(--graphite); font-size: 15.5px; line-height: 1.55; max-width: 38ch; }
+  .lvl-item.featured .lvl-n::after { content: ''; display: inline-block; width: .32em; height: .32em; margin-left: .25em; border-radius: 50%; background: var(--signal); vertical-align: .12em; }
+
+  .host-note { margin-top: 16px; }
+
+  @media (max-width: 980px) {
+    .pk { grid-template-columns: 1fr; }
+    .lvl { grid-template-columns: 1fr; }
+    .lvl-item + .lvl-item { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 560px) {
+    .pk-card { padding: 24px 20px 22px; }
+  }
+</style>

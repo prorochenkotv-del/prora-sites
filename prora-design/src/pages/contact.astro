@@ -40,7 +40,7 @@ const contacts = [
       <label class="field"><span class="mono">Сфера бізнесу</span><input id="f-business" name="business" placeholder="Напр. салон краси, ведучий подій" /></label>
       <fieldset class="field chips">
         <legend class="mono">Формат сайту</legend>
-        {[['Хочу демо'], ...formats.map((p) => [p.name]), ['Пілот', 'Пілот −40%'], ['Ще не знаю']].map(([v, label = v], i, all) => (
+        {[['Хочу демо'], ...formats.map((p) => [p.name]), ['Ще не знаю']].map(([v, label = v], i, all) => (
           <label class="chip"><input type="radio" name="package" value={v} checked={i === all.length - 1} /><span>{label}</span></label>
         ))}
       </fieldset>

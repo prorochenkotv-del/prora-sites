@@ -439,7 +439,7 @@ html:not(.js) .manifesto .w { color: var(--ink); }
 .footer-giant span { display: inline-block; }
 .footer-giant .dot { width: .13em; height: .13em; margin-left: .04em; }
 .footer-giant span:last-child { padding-right: .1em; }
-.pilot-unit { font: 500 .42em/1 var(--f-hand); font-style: normal; letter-spacing: 0; margin-left: .12em; vertical-align: .1em; }
+.pilot-unit { font: 500 .42em/1 var(--f-hand); font-style: normal; letter-spacing: 0; margin-left: .04em; vertical-align: .1em; white-space: nowrap; }
 .footer-copy { color: rgba(241, 238, 231, .4); padding-block: 28px; }
 @media (max-width: 760px) { .footer-cols { grid-template-columns: 1fr; } }
 
