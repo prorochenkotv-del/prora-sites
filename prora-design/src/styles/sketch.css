@@ -192,3 +192,4 @@
 @media (prefers-reduced-motion: reduce) {
   .mk-new { animation: none; }
 }
+.sk-step[hidden], .sk-done[hidden] { display: none }
