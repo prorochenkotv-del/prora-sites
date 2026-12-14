@@ -68,21 +68,13 @@ const accents = [
               {[90, 70].map((w) => <i class="mk-l" style={`width:${w}%`}></i>)}
               {spheres.map((s) => <span class="mk-btn" data-for={s[0]}>{s[3]}</span>)}
             </div>
-            <svg class="mk-room" viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect x="1" y="1" width="198" height="138" class="r-wall" />
-              <rect x="122" y="18" width="52" height="64" class="r-win" />
-              <path d="M148 18v64M122 50h52" class="r-ln" />
-              <path d="M58 22v34" class="r-ln" /><path d="M46 56h24l-5-12H51z" class="r-acc" />
-              <rect x="22" y="84" width="96" height="30" rx="6" class="r-sofa" />
-              <rect x="28" y="72" width="84" height="18" rx="6" class="r-sofa" />
-              <path d="M30 114v8M110 114v8" class="r-ln" />
-              <circle cx="152" cy="104" r="12" class="r-acc" /><path d="M152 116v6" class="r-ln" />
-              <path d="M1 122h198" class="r-ln" />
-            </svg>
+            <div class="mk-room mk-photo" aria-hidden="true">
+              {spheres.map((x, n) => <img data-for={x[0]} src={`/sketch/${x[0]}.webp`} width="680" height="380" alt="" loading={n ? 'lazy' : 'eager'} decoding="async" />)}
+            </div>
           </div>
 
-          <div class="mk-b" data-b="portfolio" hidden><p class="mk-t">Наші проєкти</p><div class="mk-grid3"><i></i><i></i><i></i></div></div>
-          <div class="mk-b" data-b="beforeafter" hidden><p class="mk-t">До і після</p><div class="mk-ba"><i></i><i></i><b></b></div></div>
+          <div class="mk-b" data-b="portfolio" hidden><p class="mk-t">Наші проєкти</p><div class="mk-grid3 mk-pics">{['design', 'furniture', 'repair'].map((x) => <img src={`/sketch/${x}.webp`} width="680" height="380" alt="" loading="lazy" decoding="async" />)}</div></div>
+          <div class="mk-b" data-b="beforeafter" hidden><p class="mk-t">До і після</p><div class="mk-ba"><img src="/sketch/before.webp" width="680" height="380" alt="" loading="lazy" decoding="async" /><img src="/sketch/design.webp" width="680" height="380" alt="" loading="lazy" decoding="async" /><b></b></div></div>
           <div class="mk-b" data-b="services" hidden><p class="mk-t">Послуги</p>{[80, 64, 72].map((w) => <div class="mk-row"><i class="mk-l" style={`width:${w}%`}></i><span>→</span></div>)}</div>
           <div class="mk-b" data-b="stages" hidden><p class="mk-t">Як ми працюємо</p><div class="mk-steps"><i>1</i><i>2</i><i>3</i><i>4</i></div></div>
           <div class="mk-b" data-b="calc" hidden><p class="mk-t">Розрахуйте вартість</p><div class="mk-calc"><div class="mk-range"><b></b></div><span class="mk-sum">≈ $ ···</span></div></div>
@@ -176,9 +168,17 @@ const accents = [
           <label class="field"><span class="mono">Побажання</span><textarea name="wish" rows="3" placeholder="Що ще важливо, сайти, які подобаються"></textarea></label>
         </div>
         <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <p class="sk-price" id="sk-price" aria-live="polite"></p>
         <button class="btn magnetic" type="submit">Надіслати розробнику <span class="arrow">→</span></button>
         <p class="form-status" role="status" aria-live="polite"></p>
       </fieldset>
+      <div class="sk-done" id="sk-done" hidden tabindex="-1">
+        <p class="mono label">Ескіз надіслано</p>
+        <h2 class="sk-done-t">Ескіз №<span class="sk-no"></span> готовий</h2>
+        <figure class="sk-shot" hidden><img alt="Ваш ескіз сайту" /></figure>
+        <p class="sk-done-p">Покажемо живу версію за 48&nbsp;годин.</p>
+        <a class="btn magnetic sk-dl" download hidden>Завантажити PNG <span class="arrow">↓</span></a>
+      </div>
     </form>
   </section>
 </Base>
@@ -190,6 +190,14 @@ const accents = [
     const scroller = mk.querySelector('.mk-scroll');
     const other = form.querySelector('.sk-other');
     const val = (n) => form.querySelector(`input[name="${n}"]:checked`);
+    const price = document.getElementById('sk-price');
+    // Перший екран і контакти є завжди; лендинг — до 8 блоків разом з ними
+    const count = () => form.querySelectorAll('input[name="blocks"]:checked').length + 2;
+    const setPrice = () => {
+      price.textContent = count() > 8
+        ? 'Це вже сайт компанії: від $900 (Базовий) / від $1\u00a0500 (Індивідуальний).'
+        : 'Такий сайт: від $500 (Базовий) / від $900 (Індивідуальний). Демо головної — до оплати.';
+    };
 
     const sync = (changed) => {
       const sphere = val('sphere').value;
@@ -206,6 +214,7 @@ const accents = [
       }
       mk.dataset.mood = val('mood').value;
       mk.style.setProperty('--mk-acc', val('accent').value);
+      setPrice();
       form.querySelectorAll('input[name="blocks"]').forEach((cb) => {
         const el = mk.querySelector(`[data-b="${cb.value}"]`);
         if (el.hidden === !cb.checked) return;
@@ -235,6 +244,27 @@ const accents = [
     sync();
 
     const status = form.querySelector('.form-status');
+    const done = document.getElementById('sk-done');
+    // Картинка ескізу: копія макета без прокрутки, поза екраном, щоб нічого не смикалось
+    const shoot = async () => {
+      const w = mk.offsetWidth || 600;
+      const bg = getComputedStyle(mk).backgroundColor;
+      const { toPng } = await import('html-to-image');
+      const box = document.createElement('div');
+      box.className = 'mk-shotbox';
+      box.style.width = w + 'px';
+      const clone = mk.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.classList.add('mk-shot');
+      clone.querySelectorAll('.mk-new').forEach((el) => el.classList.remove('mk-new'));
+      clone.querySelectorAll('img[loading]').forEach((im) => im.removeAttribute('loading'));
+      box.append(clone);
+      document.body.append(box);
+      try {
+        await Promise.all([...clone.querySelectorAll('img')].filter((im) => getComputedStyle(im).display !== 'none').map((im) => im.decode().catch(() => {})));
+        return await toPng(clone, { pixelRatio: 2, backgroundColor: bg });
+      } finally { box.remove(); }
+    };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(form);
@@ -252,12 +282,15 @@ const accents = [
       const otherText = String(fd.get('other') || '').trim();
       const picked = [...form.querySelectorAll('input[name="blocks"]:checked')].map((cb) => cb.dataset.label);
       const wish = String(fd.get('wish') || '').trim();
+      const no = String(Math.floor(100 + Math.random() * 900));
+      const shot = shoot().catch(() => null);
       const data = {
         name: fd.get('name'),
         contact: fd.get('contact'),
         business: sphere.value === 'other' && otherText ? otherText : sphere.dataset.label,
         package: 'Ескіз сайту',
         comment: [
+          `Ескіз №${no}, ${count()} блоків (${count() > 8 ? 'сайт компанії' : 'лендинг'})`,
           `Вигляд: ${val('layout').dataset.label}. Настрій: ${val('mood').dataset.label}, акцент: ${val('accent').dataset.label}`,
           `Блоки: ${picked.length ? picked.join(', ') : 'тільки перший екран'}`,
           wish && `Побажання: ${wish}`,
@@ -271,7 +304,21 @@ const accents = [
       try {
         const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout?.(15000) });
         if (!res.ok) throw new Error(String(res.status));
-        status.className = 'form-status ok'; status.textContent = 'Ескіз у нас! Відповімо протягом дня.';
+        status.className = 'form-status'; status.textContent = '';
+        done.querySelector('.sk-no').textContent = no;
+        btn.closest('fieldset').hidden = true;
+        done.hidden = false;
+        form.closest('.sk').classList.add('is-done');
+        done.scrollIntoView({ behavior: 'smooth', block: matchMedia('(max-width: 900px)').matches ? 'start' : 'center' });
+        done.focus({ preventScroll: true });
+        const png = await shot;
+        if (png) {
+          const fig = done.querySelector('.sk-shot');
+          fig.querySelector('img').src = png;
+          fig.hidden = false;
+          const dl = done.querySelector('.sk-dl');
+          dl.href = png; dl.download = `eskiz-${no}.png`; dl.hidden = false;
+        }
       } catch (err) {
         status.className = 'form-status err';
         const alt = document.querySelector('.menu-foot a');
