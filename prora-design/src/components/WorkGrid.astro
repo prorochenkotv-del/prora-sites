@@ -1,0 +1,36 @@
+---
+// Сітка кейсів. Якщо кейсів ще немає, показує гарну заглушку.
+const { items = [], limit } = Astro.props;
+const list = limit ? items.slice(0, limit) : items;
+---
+{list.length > 0 ? (
+  <div class="work-grid">
+    {list.map((c, i) => (
+      <a href={`/work/${c.id}/`} class="work-card" data-cursor="Дивитись" style={`--accent:${c.data.accent}`}>
+        <div class="work-media">
+          {c.data.cover
+            ? <img src={c.data.cover} alt={c.data.title} loading="lazy" decoding="async" />
+            : <div class="work-fallback"><span>{c.data.client}</span></div>}
+        </div>
+        <div class="work-meta">
+          <span class="mono">{String(i + 1).padStart(2, '0')} · {c.data.category} · {c.data.year}</span>
+          <h3>{c.data.title}</h3>
+          <p>{c.data.summary}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+) : (
+  <div class="work-empty">
+    <div class="work-empty-slots" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="work-empty-text">
+      <p class="mono label">Портфоліо наповнюється</p>
+      <h2 class="work-empty-title">Перші кейси вже в роботі.</h2>
+      <p>Поки ми їх оформлюємо, покажемо живі демо-сайти на дзвінку. Або станьте одним із перших клієнтів на особливих умовах.</p>
+      <a href="/contact/?package=%D0%9F%D1%96%D0%BB%D0%BE%D1%82#form" class="btn magnetic">Хочу бути серед перших <span class="arrow">→</span></a>
+      <a href="/pricing/" class="link-under work-empty-pilot">Перші 3 клієнти — мінус 40% за кейс і відгук</a>
+    </div>
+  </div>
+)}

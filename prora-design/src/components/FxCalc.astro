@@ -1,0 +1,35 @@
+---
+// Превʼю: калькулятор у вигляді речення. Ціни і терміни беремо з прайсу (pricing.js), не змінюємо.
+import { formats, levels } from '../data/pricing.js';
+const words = { landing: 'односторінковий сайт', business: 'бізнес-сайт', extended: 'розширений сайт' };
+const lwords = ['готовим макетом', 'дизайном з нуля', 'дизайном з нуля і анімаціями'];
+const num = (s) => Number(s.replace(/[^0-9]/g, ''));
+const data = {
+  formats: formats.map((f) => ({ name: f.name, word: words[f.id], time: f.time, prices: f.prices.map(num) })),
+  levels: levels.map((l, i) => ({ name: l.name, word: lwords[i] })),
+};
+const digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+---
+<section class="section wrap fx-calc" data-prices={JSON.stringify(data)}>
+  <div class="section-head row">
+    <div>
+      <p class="mono label">Ціна за хвилину</p>
+      <h2 class="h2 reveal-lines">Скільки коштує <em>ваш сайт</em></h2>
+    </div>
+    <a href="/pricing/" class="link-under">Повний прайс →</a>
+  </div>
+  <p class="fx-sentence">
+    Мені потрібен <button type="button" class="fx-pick" data-k="f" aria-label="Змінити тип сайту"><span>{data.formats[0].word}</span></button>{' '}з{' '}<button type="button" class="fx-pick" data-k="l" aria-label="Змінити рівень дизайну"><span>{data.levels[0].word}</span></button>
+  </p>
+  <p class="fx-hint mono">Натискайте на підкреслені слова</p>
+  <div class="fx-result">
+    <div class="fx-odo" role="status" aria-label={`$${data.formats[0].prices[0]}`}>
+      <span class="fx-cur">$</span>
+      {[0, 1, 2, 3].map(() => <span class="fx-d"><span>{digits.map((d) => <i>{d}</i>)}</span></span>)}
+    </div>
+    <div class="fx-meta">
+      <span class="fx-time">{data.formats[0].time}</span>
+      <a class="btn magnetic fx-go" href="/contact/#form">Обрати цей варіант <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>

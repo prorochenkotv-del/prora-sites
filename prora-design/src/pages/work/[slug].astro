@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+  return work.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, next: work[(i + 1) % work.length] } }));
+}
+const { entry, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.summary} current="/work/">
+  <article class="case">
+    <header class="case-head wrap">
+      <p class="mono label" data-fade><a href="/work/">Кейси</a> / {d.category} · {d.year}</p>
+      <h1 class="page-title"><span class="line"><span>{d.title}</span></span></h1>
+      <p class="page-lead" data-fade>{d.summary}</p>
+      <dl class="case-facts" data-fade>
+        <div><dt class="mono">Клієнт</dt><dd>{d.client}</dd></div>
+        {d.services.length > 0 && <div><dt class="mono">Що робили</dt><dd>{d.services.join(', ')}</dd></div>}
+        {d.url && <div><dt class="mono">Сайт</dt><dd><a href={d.url} class="link-under" target="_blank" rel="noopener">Відкрити <svg class="arrow-inline" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></a></dd></div>}
+      </dl>
+    </header>
+    <div class="case-cover wrap" style={`--accent:${d.accent}`}>
+      {d.cover ? <img src={d.cover} alt={d.title} /> : <div class="work-fallback"><span>{d.client}</span></div>}
+    </div>
+    {d.results.length > 0 && (
+      <section class="case-results wrap">
+        {d.results.map((r) => <div><span class="num-val">{r.value}</span><p class="muted">{r.label}</p></div>)}
+      </section>
+    )}
+    <div class="case-body wrap prose"><Content /></div>
+    {next && next.id !== entry.id && (
+      <a href={`/work/${next.id}/`} class="case-next wrap" data-cursor="Далі">
+        <span class="mono label">Наступний кейс</span>
+        <span class="case-next-title">{next.data.title} →</span>
+      </a>
+    )}
+  </article>
+</Base>

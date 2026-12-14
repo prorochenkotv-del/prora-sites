@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import PriceBill from '../components/PriceBill.astro';
+import HowSteps from '../components/HowSteps.astro';
+import Faq from '../components/Faq.astro';
+
+const title = 'Мафія на корпоратив у Києві — ведучий Артур, DE.MAFFFIA';
+const description =
+  'Корпоратив з грою «Мафія» в Києві та області. Відпочинок без тренінгів: маски, інтрига і близько 4 годин гри з ведучим Артуром. Ціна за запитом.';
+
+const ticket = [
+  'Веду гру весь вечір і завжди поруч з гостями',
+  'Маски і карти ролей привожу з собою',
+  'Правила пояснюю з нуля, досвід не потрібен',
+  'Тривалість під програму вашого свята',
+  'Офіс, ресторан чи лофт у Києві або області',
+];
+
+const evening = [
+  ['17:00', '♣', 'Знайомство', 'Пояснюю правила простими словами і роздаю маски.'],
+  ['17:30', '♠', 'Перша ніч', 'Місто засинає, мафія обирає жертву. Перші підозри і перші жарти.'],
+  ['19:00', '♦', 'Розпал гри', 'Колеги сперечаються, захищаються і бачать одне одного з нового боку.'],
+  ['21:00', '♥', 'Розвʼязка', 'Мафію викрито або місто програло. Фото на памʼять і найкращі моменти вечора.'],
+];
+
+const factors: [string, string, string][] = [
+  ['Гості', 'скільки вас', 'Для великої компанії організую гру так, щоб ніхто не чекав своєї черги.'],
+  ['Тривалість', 'близько 4 год', 'Можна коротше під програму корпоративу.'],
+  ['Локація', 'Київ / область', 'За містом додається дорога.'],
+  ['Дата', 'ваша', 'Грудень і свята бронюють заздалегідь.'],
+];
+
+const faq: [string, string][] = [
+  ['Це буде схоже на тренінг?', 'Ні. Корпоратив для відпочинку: ніяких завдань і висновків, просто гра, сміх і гарний настрій. Якщо потрібна саме командна робота, подивіться тімбілдинг.'],
+  ['Ніхто з нас ще не грав. Це проблема?', 'Ні. Пояснюю правила на початку, і вже за перше коло всі розуміють, що робити.'],
+  ['Скільки триває гра?', 'Зазвичай близько 4 годин. Можу підлаштуватися під програму вашого вечора.'],
+  ['Що потрібно від вас?', 'Тільки місце, гості і гарний настрій. Маски, карти і все для гри привожу я.'],
+];
+---
+<Base title={title} description={description} path="/korporatyv" image="g-office.jpg">
+  <section class="hero page-hero page-hero-center" data-spot>
+    <div class="hero-spot" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1>
+        <span class="line"><span>Корпоратив,</span></span>
+        <span class="line"><span>де всі <em data-scramble>грають</em></span></span>
+        <span class="h1-sub" data-fade>Відпочинок, а не тренінг</span>
+      </h1>
+      <p class="lead" data-fade>
+        Жодних завдань і висновків. Маски, підозри і сміх: вечір, після якого колеги ще тиждень згадують, хто кого обдурив.
+      </p>
+      <div class="actions" data-fade>
+        <a href="#book" class="btn magnetic" data-format="Корпоратив">Дізнатися ціну</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ticket-sec" aria-labelledby="ticket-h">
+    <article class="ticket" data-ticket>
+      <div class="ticket-main">
+        <p class="ticket-kicker">DE.MAFFFIA · Запрошення</p>
+        <h2 id="ticket-h" class="ticket-title">Що буде на вашому корпоративі</h2>
+        <ul class="inc">{ticket.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="ticket-stub" aria-hidden="true">
+        <span>Вхід</span>
+        <b>♠</b>
+        <span>для всієї команди</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="evening" aria-labelledby="evening-h">
+    <h2 id="evening-h" class="split center">Як проходить вечір</h2>
+    <p class="muted center evening-sub">Приклад корпоративу на 4 години</p>
+    <ol class="deal">
+      {evening.map(([time, suit, h, t], i) => (
+        <li class="deal-card" style={`--r:${[-3, 2.5, -2, 3][i]}deg`}>
+          <span class="pip" aria-hidden="true">{suit}</span>
+          <span class="time">{time}</span>
+          <h3>{h}</h3>
+          <p>{t}</p>
+          <span class="pip pip-end" aria-hidden="true">{suit}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <PriceBill factors={factors} />
+  <HowSteps img="g-corp.jpg" alt="Колеги грають у мафію на корпоративі" />
+  <Faq items={faq} />
+</Base>

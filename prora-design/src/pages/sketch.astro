@@ -1,0 +1,284 @@
+---
+// «Ескіз сайту»: клієнт за кілька кліків збирає свій майбутній сайт і надсилає його нам.
+// Макет праворуч (на телефоні зверху) оновлюється одразу. Відправка йде через /api/lead.
+import Base from '../layouts/Base.astro';
+import '../styles/fonts-sketch.css';
+import '../styles/sketch.css';
+
+const spheres = [
+  ['design', 'Дизайн інтерʼєру', 'Інтерʼєри, в яких хочеться жити', 'Записатися на консультацію'],
+  ['repair', 'Ремонт квартир', 'Ремонт квартир під ключ', 'Розрахувати ремонт'],
+  ['furniture', 'Меблі на замовлення', 'Меблі під ваш простір', 'Замовити прорахунок'],
+  ['other', 'Інше', 'Ваша головна думка тут', 'Залишити заявку'],
+];
+// Вигляд першого екрана: де текст, а де фото
+const layouts = [
+  ['classic', 'Класика', 'Текст зліва, фото справа'],
+  ['mirror', 'Дзеркало', 'Фото зліва, текст справа'],
+  ['full', 'На весь екран', 'Фото на фоні, текст поверх'],
+  ['center', 'По центру', 'Заголовок посередині, фото під ним'],
+];
+const moods = [
+  ['light', 'Світлий', 'Повітря і спокій'],
+  ['dark', 'Темний', 'Глибоко і дорого'],
+  ['warm', 'Теплий', 'Затишок і фактури'],
+  ['strict', 'Строгий', 'Чисто і впевнено'],
+];
+const blocks = [
+  ['portfolio', 'Портфоліо', true],
+  ['beforeafter', 'До і після', false],
+  ['services', 'Послуги', true],
+  ['stages', 'Етапи роботи', false],
+  ['calc', 'Калькулятор вартості', false],
+  ['prices', 'Ціни', false],
+  ['reviews', 'Відгуки', false],
+  ['about', 'Про команду', false],
+  ['faq', 'Питання й відповіді', false],
+  ['form', 'Форма заявки', true],
+];
+const accents = [
+  ['sage', 'Шавлія', '#7C8B6F'],
+  ['terracotta', 'Теракота', '#B5562F'],
+  ['sand', 'Пісок', '#C29A5B'],
+  ['navy', 'Глибокий синій', '#2B4366'],
+  ['graphite', 'Графіт', '#4A4D52'],
+  ['wine', 'Бордо', '#7A2E3A'],
+  ['olive', 'Оливковий', '#66702F'],
+  ['teal', 'Морська хвиля', '#2F7A78'],
+  ['rose', 'Пильна троянда', '#A8646C'],
+  ['mustard', 'Гірчичний', '#A87A1E'],
+];
+---
+<Base title="Ескіз сайту" description="Зберіть ескіз свого майбутнього сайту за кілька кліків і надішліть його нам. Відповімо протягом дня." current="/sketch/">
+  <section class="page-head wrap">
+    <p class="mono label" data-fade>Ескіз сайту</p>
+    <h1 class="page-title"><span class="line"><span>Зберіть ескіз свого сайту</span></span></h1>
+    <p class="page-lead" data-fade>Оберіть сферу, вигляд, настрій і блоки. Ескіз змінюється одразу, поки ви обираєте. Коли сподобається, надішліть його нам: відповімо протягом дня і скажемо, скільки коштуватиме такий сайт.</p>
+  </section>
+
+  <section class="wrap sk">
+    <div class="sk-stage" aria-label="Ескіз вашого сайту">
+      <div class="mk" id="mk" data-layout="classic" data-mood="light" data-sphere="design" style="--mk-acc:#7C8B6F">
+        <div class="mk-bar"><i></i><i></i><i></i><span>вашсайт.com</span></div>
+        <div class="mk-scroll" data-lenis-prevent>
+          <div class="mk-nav"><b>Ваш логотип</b><span><i class="mk-l"></i><i class="mk-l"></i><i class="mk-l"></i></span></div>
+          <div class="mk-hero">
+            <div class="mk-hero-text">
+              {spheres.map((s) => <h3 class="mk-h" data-for={s[0]}>{s[2]}</h3>)}
+              {[90, 70].map((w) => <i class="mk-l" style={`width:${w}%`}></i>)}
+              {spheres.map((s) => <span class="mk-btn" data-for={s[0]}>{s[3]}</span>)}
+            </div>
+            <svg class="mk-room" viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect x="1" y="1" width="198" height="138" class="r-wall" />
+              <rect x="122" y="18" width="52" height="64" class="r-win" />
+              <path d="M148 18v64M122 50h52" class="r-ln" />
+              <path d="M58 22v34" class="r-ln" /><path d="M46 56h24l-5-12H51z" class="r-acc" />
+              <rect x="22" y="84" width="96" height="30" rx="6" class="r-sofa" />
+              <rect x="28" y="72" width="84" height="18" rx="6" class="r-sofa" />
+              <path d="M30 114v8M110 114v8" class="r-ln" />
+              <circle cx="152" cy="104" r="12" class="r-acc" /><path d="M152 116v6" class="r-ln" />
+              <path d="M1 122h198" class="r-ln" />
+            </svg>
+          </div>
+
+          <div class="mk-b" data-b="portfolio" hidden><p class="mk-t">Наші проєкти</p><div class="mk-grid3"><i></i><i></i><i></i></div></div>
+          <div class="mk-b" data-b="beforeafter" hidden><p class="mk-t">До і після</p><div class="mk-ba"><i></i><i></i><b></b></div></div>
+          <div class="mk-b" data-b="services" hidden><p class="mk-t">Послуги</p>{[80, 64, 72].map((w) => <div class="mk-row"><i class="mk-l" style={`width:${w}%`}></i><span>→</span></div>)}</div>
+          <div class="mk-b" data-b="stages" hidden><p class="mk-t">Як ми працюємо</p><div class="mk-steps"><i>1</i><i>2</i><i>3</i><i>4</i></div></div>
+          <div class="mk-b" data-b="calc" hidden><p class="mk-t">Розрахуйте вартість</p><div class="mk-calc"><div class="mk-range"><b></b></div><span class="mk-sum">≈ $ ···</span></div></div>
+          <div class="mk-b" data-b="prices" hidden><p class="mk-t">Ціни</p><div class="mk-grid3 mk-cards"><i>{[60, 80, 50].map((w) => <i class="mk-l" style={`width:${w}%`}></i>)}</i><i class="on">{[60, 80, 50].map((w) => <i class="mk-l" style={`width:${w}%`}></i>)}</i><i>{[60, 80, 50].map((w) => <i class="mk-l" style={`width:${w}%`}></i>)}</i></div></div>
+          <div class="mk-b" data-b="reviews" hidden><p class="mk-t">Відгуки</p><div class="mk-quote"><span>“</span><div>{[95, 80, 40].map((w) => <i class="mk-l" style={`width:${w}%`}></i>)}</div></div></div>
+          <div class="mk-b" data-b="about" hidden><p class="mk-t">Про команду</p><div class="mk-about"><i></i><div>{[70, 90, 60].map((w) => <i class="mk-l" style={`width:${w}%`}></i>)}</div></div></div>
+          <div class="mk-b" data-b="faq" hidden><p class="mk-t">Питання й відповіді</p>{[70, 55, 62].map((w) => <div class="mk-row"><i class="mk-l" style={`width:${w}%`}></i><span>+</span></div>)}</div>
+          <div class="mk-b" data-b="form" hidden><p class="mk-t">Залиште заявку</p><div class="mk-form"><i></i><i></i><span class="mk-btn">Надіслати</span></div></div>
+
+          <div class="mk-foot"><b>Ваш логотип</b><span>{[40].map((w) => <i class="mk-l" style={`width:${w}%`}></i>)}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <form class="sk-form" id="sketch" novalidate>
+      <fieldset class="sk-step">
+        <legend><span class="sk-n">1</span>Чим ви займаєтесь</legend>
+        <div class="chips">
+          {spheres.map(([id, label], i) => (
+            <label class="chip"><input type="radio" name="sphere" value={id} data-label={label} checked={i === 0} /><span>{label}</span></label>
+          ))}
+        </div>
+        <label class="field sk-other" hidden><span class="mono">Ваша сфера</span><input name="other" placeholder="Напр. ландшафтний дизайн" /></label>
+      </fieldset>
+
+      <fieldset class="sk-step">
+        <legend><span class="sk-n">2</span>Вигляд сайту</legend>
+        <div class="sk-layouts">
+          {layouts.map(([id, label, note], i) => (
+            <label class="sk-lay" data-l={id}>
+              <input type="radio" name="layout" value={id} data-label={label} checked={i === 0} />
+              <span class="sk-lay-in">
+                <svg class="sk-lay-pic" viewBox="0 0 64 44" aria-hidden="true">
+                  <rect class="lp-frame" x="0.5" y="0.5" width="63" height="43" rx="4" />
+                  {id === 'classic' && <><rect class="lp-ph" x="34" y="9" width="24" height="26" rx="2" /><rect class="lp-t" x="6" y="13" width="22" height="4" rx="2" /><rect class="lp-t" x="6" y="20" width="16" height="4" rx="2" /><rect class="lp-b" x="6" y="28" width="12" height="4" rx="2" /></>}
+                  {id === 'mirror' && <><rect class="lp-ph" x="6" y="9" width="24" height="26" rx="2" /><rect class="lp-t" x="36" y="13" width="22" height="4" rx="2" /><rect class="lp-t" x="36" y="20" width="16" height="4" rx="2" /><rect class="lp-b" x="36" y="28" width="12" height="4" rx="2" /></>}
+                  {id === 'full' && <><rect class="lp-ph" x="3" y="3" width="58" height="38" rx="2.5" /><rect class="lp-t lp-on" x="9" y="14" width="26" height="4" rx="2" /><rect class="lp-t lp-on" x="9" y="21" width="18" height="4" rx="2" /><rect class="lp-b" x="9" y="29" width="12" height="4" rx="2" /></>}
+                  {id === 'center' && <><rect class="lp-t" x="17" y="6" width="30" height="4" rx="2" /><rect class="lp-t" x="22" y="13" width="20" height="4" rx="2" /><rect class="lp-b" x="26" y="20" width="12" height="3.5" rx="1.75" /><rect class="lp-ph" x="6" y="27" width="52" height="12" rx="2" /></>}
+                </svg>
+                <span><b>{label}</b><small>{note}</small></span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="sk-step">
+        <legend><span class="sk-n">3</span>Настрій сайту</legend>
+        <div class="sk-moods">
+          {moods.map(([id, label, note], i) => (
+            <label class="sk-mood" data-m={id}>
+              <input type="radio" name="mood" value={id} data-label={label} checked={i === 0} />
+              <span class="sk-mood-in"><i class="sk-sw"><b>Aa</b></i><span><b>{label}</b><small>{note}</small></span></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="sk-step">
+        <legend><span class="sk-n">4</span>Що буде на сайті</legend>
+        <p class="sk-hint muted">Перший екран і контакти внизу є завжди. Додайте інше:</p>
+        <div class="chips">
+          {blocks.map(([id, label, on]) => (
+            <label class="chip"><input type="checkbox" name="blocks" value={id} data-label={label} checked={on} /><span>{label}</span></label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset class="sk-step">
+        <legend><span class="sk-n">5</span>Акцентний колір</legend>
+        <div class="sk-accents">
+          {accents.map(([id, label, hex], i) => (
+            <label class="sk-acc" title={label}>
+              <input type="radio" name="accent" value={hex} data-label={label} checked={i === 0} />
+              <span style={`--c:${hex}`}></span><small>{label}</small>
+            </label>
+          ))}
+          <label class="sk-acc sk-own" title="Свій колір">
+            <input type="radio" name="accent" value="#7C8B6F" data-label="Свій колір" />
+            <span></span><small>Свій колір</small>
+            <input type="color" class="sk-pick" value="#7C8B6F" aria-label="Обрати свій колір" />
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="sk-step">
+        <legend><span class="sk-n">6</span>Надішліть ескіз нам</legend>
+        <div class="sk-fields">
+          <label class="field"><span class="mono">Ваше імʼя *</span><input name="name" autocomplete="name" required /></label>
+          <label class="field"><span class="mono">Telegram, телефон або email *</span><input name="contact" required /></label>
+          <label class="field"><span class="mono">Побажання</span><textarea name="wish" rows="3" placeholder="Що ще важливо, сайти, які подобаються"></textarea></label>
+        </div>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn magnetic" type="submit">Надіслати розробнику <span class="arrow">→</span></button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </fieldset>
+    </form>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('sketch');
+  const mk = document.getElementById('mk');
+  if (form && mk) {
+    const scroller = mk.querySelector('.mk-scroll');
+    const other = form.querySelector('.sk-other');
+    const val = (n) => form.querySelector(`input[name="${n}"]:checked`);
+
+    const sync = (changed) => {
+      const sphere = val('sphere').value;
+      mk.dataset.sphere = sphere;
+      other.hidden = sphere !== 'other';
+      if (mk.dataset.layout !== val('layout').value) {
+        mk.dataset.layout = val('layout').value;
+        // Показати новий вигляд: перший екран макета зʼявляється заново
+        if (changed) {
+          const hero = mk.querySelector('.mk-hero');
+          hero.classList.remove('mk-new'); void hero.offsetWidth; hero.classList.add('mk-new');
+          scroller.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+      mk.dataset.mood = val('mood').value;
+      mk.style.setProperty('--mk-acc', val('accent').value);
+      form.querySelectorAll('input[name="blocks"]').forEach((cb) => {
+        const el = mk.querySelector(`[data-b="${cb.value}"]`);
+        if (el.hidden === !cb.checked) return;
+        el.hidden = !cb.checked;
+        // Показати щойно доданий блок у макеті
+        if (cb === changed && cb.checked) {
+          el.classList.remove('mk-new'); void el.offsetWidth; el.classList.add('mk-new');
+          scroller.scrollTo({ top: el.offsetTop - scroller.clientHeight / 3, behavior: 'smooth' });
+        }
+      });
+    };
+    // Свій колір: палітра відкривається по кліку на кружок, вибраний колір одразу стає акцентом
+    const own = form.querySelector('.sk-own');
+    const ownRadio = own.querySelector('input[type="radio"]');
+    const pick = own.querySelector('.sk-pick');
+    const setOwn = () => {
+      ownRadio.value = pick.value;
+      ownRadio.dataset.label = `свій колір ${pick.value.toUpperCase()}`;
+      ownRadio.checked = true;
+      own.style.setProperty('--c', pick.value);
+      own.classList.add('picked');
+      sync();
+    };
+    pick.addEventListener('input', setOwn);
+    pick.addEventListener('change', setOwn);
+    form.addEventListener('change', (e) => { if (e.target !== pick) sync(e.target); });
+    sync();
+
+    const status = form.querySelector('.form-status');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      let first = null;
+      ['name', 'contact'].forEach((n) => {
+        const input = form.querySelector(`[name="${n}"]`);
+        const empty = !String(fd.get(n) || '').trim();
+        input.closest('.field').classList.toggle('invalid', empty);
+        input.setAttribute('aria-invalid', String(empty));
+        if (empty && !first) first = input;
+      });
+      if (first) { first.focus(); status.className = 'form-status err'; status.textContent = 'Вкажіть імʼя і як з вами звʼязатися.'; return; }
+
+      const sphere = val('sphere');
+      const otherText = String(fd.get('other') || '').trim();
+      const picked = [...form.querySelectorAll('input[name="blocks"]:checked')].map((cb) => cb.dataset.label);
+      const wish = String(fd.get('wish') || '').trim();
+      const data = {
+        name: fd.get('name'),
+        contact: fd.get('contact'),
+        business: sphere.value === 'other' && otherText ? otherText : sphere.dataset.label,
+        package: 'Ескіз сайту',
+        comment: [
+          `Вигляд: ${val('layout').dataset.label}. Настрій: ${val('mood').dataset.label}, акцент: ${val('accent').dataset.label}`,
+          `Блоки: ${picked.length ? picked.join(', ') : 'тільки перший екран'}`,
+          wish && `Побажання: ${wish}`,
+        ].filter(Boolean).join('. '),
+        website: fd.get('website'),
+      };
+
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      status.className = 'form-status'; status.textContent = 'Надсилаємо…';
+      try {
+        const res = await fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout?.(15000) });
+        if (!res.ok) throw new Error(String(res.status));
+        status.className = 'form-status ok'; status.textContent = 'Ескіз у нас! Відповімо протягом дня.';
+      } catch (err) {
+        status.className = 'form-status err';
+        const alt = document.querySelector('.menu-foot a');
+        status.innerHTML = 'Не вдалося надіслати. Звʼяжіться з нами напряму: <a class="link-under" href="' + alt.href + '">' + alt.textContent + '</a>.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+</script>

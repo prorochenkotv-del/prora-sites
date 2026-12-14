@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'Про мене — Артур, ведучий мафії DE.MAFFFIA, Київ';
+const description =
+  'Я Артур, 5 років веду гру «Мафія» і провів понад 200 ігор. Не стою збоку з мікрофоном: весь вечір поруч з гостями. Київ і область.';
+
+const dossier = [
+  ['Імʼя', 'Артур'],
+  ['Роль', 'ведучий, якого не помічаєш'],
+  ['Характер', 'спокійний, з гумором'],
+  ['Стаж', '5 років'],
+  ['Ігор', '200+'],
+  ['Вечір', 'близько 4 годин'],
+  ['Де веду', 'Київ і вся область'],
+];
+
+const ways = [
+  ['♠', 'Завжди поруч', 'Не стою над столом з мікрофоном. Сиджу поруч з гравцями, і за кілька хвилин ви забуваєте, що я ведучий.'],
+  ['♥', 'Ніхто не сидить осторонь', 'Тихих гостей залучаю мʼяко: дам слово, підкину підозру, підтримаю жартом. Після першого кола говорять усі.'],
+  ['♦', 'Інтрига до останньої ночі', 'Тримаю ритм, паузи і несподівані повороти, щоб наприкінці хотілося ще одну гру.'],
+];
+
+---
+<Base title={title} description={description} path="/pro-mene" image="host-cards.jpg">
+  <section class="hero page-hero loupe-hero" data-spot>
+    <div class="hero-spot" aria-hidden="true"></div>
+    <figure class="loupe" data-loupe>
+      <img src="/img/g-table-wide.webp" alt="Я за столом серед гравців" width="840" height="600" fetchpriority="high" />
+      <span class="lens" aria-hidden="true"></span>
+      <figcaption class="found">Знайшли! Це я. Завжди поруч із гравцями</figcaption>
+    </figure>
+    <div class="hero-copy">
+      <h1>
+        <span class="line"><span>Знайдіть мене</span></span>
+        <span class="line"><span>за столом</span></span>
+        <span class="h1-sub" data-fade>Підказка: я не граю, але весь вечір поруч з вами</span>
+      </h1>
+      <p class="lead" data-fade>
+        Мене звати Артур. Пʼять років я веду мафію і досі люблю момент, коли тиха людина раптом бере слово і переконує весь стіл.
+        Заради таких моментів я сиджу поруч з вами, а не стою над вами.
+      </p>
+      <div class="actions" data-fade>
+        <a href="#book" class="btn magnetic">Забронювати вечір</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-labelledby="dossier-h">
+    <div class="dossier" data-dossier>
+      <figure class="dossier-photo duo">
+        <img src="/img/host-cards.webp" alt="Роздаю карти ролей" width="705" height="893" loading="lazy" />
+      </figure>
+      <div class="dossier-body">
+        <h2 id="dossier-h" class="dossier-title">Моє досьє</h2>
+        <dl class="typed">
+          {dossier.map(([k, v]) => (
+            <div><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+        <span class="dossier-stamp" aria-hidden="true">Перевірено</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ways" aria-labelledby="ways-h">
+    <h2 id="ways-h" class="split center">Як я веду гру</h2>
+    <div class="table-stage" data-table>
+      <span class="table-ring" aria-hidden="true"></span>
+      <ul class="chips">
+        {ways.map(([suit, h, t], i) => (
+          <li class="chip-item" style={`--a:${[-90, 30, 150][i]}deg`}>
+            <span class={`chip chip-${i}`} aria-hidden="true"><span>{suit}</span></span>
+            <h3>{h}</h3>
+            <p>{t}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <ul class="chip-notes">
+      {ways.map(([suit, h, t]) => (
+        <li><span class="chip-notes-suit">{suit}</span><div><b>{h}</b><p>{t}</p></div></li>
+      ))}
+    </ul>
+  </section>
+
+
+  <section class="quote-sec" aria-label="Головна думка">
+    <article class="paper" data-paper>
+      <p class="paper-mast">DE.MAFFFIA · Хроніка</p>
+      <p class="paper-meta"><span>Київ</span><span>Вечірній випуск</span><span>Гра 200+</span></p>
+      <h2 class="paper-head">Сенсація</h2>
+      <div class="paper-body">
+        <figure class="duo"><img src="/img/host-masks.webp" alt="Я серед масок" width="693" height="588" loading="lazy" /></figure>
+        <blockquote>
+          <p>Найкращий вечір той, після якого гості памʼятають не ведучого, а те, як вони грали.</p>
+          <cite>Артур</cite>
+        </blockquote>
+      </div>
+    </article>
+  </section>
+</Base>

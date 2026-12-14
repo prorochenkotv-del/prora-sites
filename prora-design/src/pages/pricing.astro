@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import DemoBlock from '../components/DemoBlock.astro';
+import { levels, formats, termsNote, included, options, support, pilot, terms } from '../data/pricing.js';
+---
+<Base title="Ціни" description="Прайс Prora Design 2026: односторінковий сайт (лендинг) від $500, бізнес-сайт від $900, розширений сайт від $1 500. Три рівні дизайну, додаткові опції та підтримка після запуску." current="/pricing/">
+  <section class="page-head wrap">
+    <p class="mono label" data-fade>Прайс · 2026 · ціни в USD</p>
+    <h1 class="page-title"><span class="line"><span>Сайти студійного рівня</span></span><span class="line"><span><em>за дні,</em> а не місяці</span></span></h1>
+    <p class="page-lead" data-fade>Ціна складається з трьох частин. Оберіть обсяг сайту, рівень дизайну і, якщо потрібно, додаткові опції.</p>
+    <div class="formula" data-fade aria-label="Як рахується ціна">
+      <span>Обсяг</span><b>+</b><span>Рівень дизайну</span><b>+</b><span>Опції</span><b>=</b><span class="formula-total">Ваша ціна</span>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <ul class="levels-m" aria-label="Рівні дизайну">
+      {levels.map((l) => (
+        <li class:list={{ featured: l.featured }}><b>{l.name}</b><span>{l.text}</span></li>
+      ))}
+    </ul>
+    <div class="matrix" aria-label="Ціни на пакети">
+      <div class="m-head m-corner mono" aria-hidden="true">Обсяг ↓ · Дизайн →</div>
+      {levels.map((l) => (
+        <div class:list={['m-head', 'm-level', { featured: l.featured }]}>
+          <span class="m-level-name">{l.name}</span>
+          <span class="m-level-text">{l.text}</span>
+        </div>
+      ))}
+      {formats.map((f) => (
+        <>
+          <div class="m-format">
+            <span class="m-format-name">{f.name}</span>
+            <span class="m-format-text">{f.text}</span>
+            <span class="mono m-time">{f.time}</span>
+          </div>
+          {f.prices.map((p, i) => (
+            <a href={`/contact/?package=${encodeURIComponent(f.name)}&level=${encodeURIComponent(levels[i].name)}#form`} class:list={['m-price', { featured: levels[i].featured }]} aria-label={`${f.name}, ${levels[i].name}: ${p}. Залишити заявку`}>
+              <small>{levels[i].name}<em class="m-sub">{levels[i].sub}</em></small><span>{p}</span>
+            </a>
+          ))}
+        </>
+      ))}
+    </div>
+    <p class="price-note"><b>Про терміни.</b> {termsNote}</p>
+  </section>
+
+  <section class="section wrap">
+    <DemoBlock />
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="mono label">У пакеті</p>
+      <h2 class="h2 reveal-lines">У кожен пакет <em>уже входить</em></h2>
+    </div>
+    <ul class="incl">
+      {included.map((t) => <li>{t}</li>)}
+    </ul>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="mono label">Опції</p>
+      <h2 class="h2 reveal-lines">Додаткові опції</h2>
+    </div>
+    <div class="opts">
+      {options.map(([n, p, d]) => (
+        <div class="opt">
+          <span class="opt-n">{n}</span>
+          <span class="opt-p">{p}</span>
+          <span class="opt-d">{d}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="mono label">Підтримка</p>
+      <h2 class="h2 reveal-lines">Підтримка <em>після запуску</em></h2>
+    </div>
+    <div class="plans">
+      {support.map((s) => (
+        <div class="plan">
+          <div class="plan-top"><span class="plan-n">{s.name}</span><span class="plan-p">{s.price} <span>/ міс</span></span></div>
+          <p>{s.text}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="pilot">
+      <div class="pilot-big">{pilot.big}</div>
+      <div class="pilot-n">{pilot.title}</div>
+      <p>{pilot.text}</p>
+      <a href="/contact/?package=%D0%9F%D1%96%D0%BB%D0%BE%D1%82#form" class="btn btn-light magnetic pilot-btn">Хочу в пілот <span class="arrow">→</span></a>
+    </div>
+
+    <div class="terms">
+      {terms.map(([k, v]) => <div class="term"><b>{k}</b><span class="muted">{v}</span></div>)}
+    </div>
+  </section>
+</Base>

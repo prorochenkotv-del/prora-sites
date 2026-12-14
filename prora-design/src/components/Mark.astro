@@ -1,0 +1,11 @@
+---
+// Позначка на місці номера. Показується один із трьох видів залежно від data-mark на <html>.
+import { icons, tally } from '../data/marks.js';
+const { icon, note, n } = Astro.props;
+const t = tally(n);
+---
+<span class="mark draw" aria-hidden="true">
+  <svg class="mark-icon" viewBox="0 0 24 24" width="40" height="40"><circle class="mark-blob" cx="14.5" cy="13.5" r="8" /><path d={icons[icon]} pathLength="1" /></svg>
+  <span class="mark-note">{note}</span>
+  <svg class="mark-tally" viewBox={`0 0 ${t.w} 24`} width={t.w * 1.5} height="36"><path d={t.d} pathLength="1" /></svg>
+</span>

@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+import { formats } from '../data/pricing.js';
+
+const contacts = [
+  { label: 'Телефон', value: site.phoneLabel, href: `tel:${site.phone}`, note: 'Дзвоніть або пишіть' },
+  { label: 'Telegram', value: site.telegramLabel, href: site.telegram, note: 'Найшвидше, відповідаємо протягом дня' },
+  { label: 'Instagram', value: '@proradesign', href: site.instagram, note: 'Процес роботи і нові проєкти' },
+  { label: 'Пошта', value: site.email, href: site.email && `mailto:${site.email}`, note: 'Для документів і договорів' },
+].filter((c) => c.href);
+---
+<Base title="Контакти" description={`Контакти ${site.name}: телефон і форма заявки. Київ, працюємо онлайн по всьому світу.`} current="/contact/">
+  <section class="page-head wrap">
+    <p class="mono label" data-fade>Контакти</p>
+    <h1 class="page-title"><span class="line"><span>Напишіть нам <em>як зручно</em></span></span></h1>
+    <p class="page-lead" data-fade>{site.city}, Україна. Працюємо онлайн з клієнтами по всьому світу. Безкоштовне демо вашого сайту за 48 годин.</p>
+  </section>
+
+  <section class="wrap contact-list">
+    {contacts.map((c) => (
+      <a href={c.href} class="contact-row" data-cursor="Написати">
+        <span class="mono">{c.label}</span>
+        <span class="contact-big">{c.value}</span>
+        <span class="muted contact-note">{c.note}</span>
+        <span class="arrow arrow-circle" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M5.5 4.5h6v6"/></svg></span>
+      </a>
+    ))}
+  </section>
+
+  <section class="section wrap contact" id="form">
+    <div>
+      <p class="mono label">Заявка</p>
+      <h2 class="h2">Або залиште <em>заявку</em></h2>
+      <p class="muted contact-form-lead">Кілька слів про ваш бізнес, і ми самі напишемо вам протягом дня.</p>
+    </div>
+    <form class="form" id="lead" novalidate>
+      <label class="field"><span class="mono">Ваше імʼя *</span><input id="f-name" name="name" autocomplete="name" required /></label>
+      <label class="field"><span class="mono">Telegram, телефон або email *</span><input id="f-contact" name="contact" required /></label>
+      <label class="field"><span class="mono">Сфера бізнесу</span><input id="f-business" name="business" placeholder="Напр. салон краси, ведучий подій" /></label>
+      <fieldset class="field chips">
+        <legend class="mono">Формат сайту</legend>
+        {[['Хочу демо'], ...formats.map((p) => [p.name]), ['Пілот', 'Пілот −40%'], ['Ще не знаю']].map(([v, label = v], i, all) => (
+          <label class="chip"><input type="radio" name="package" value={v} checked={i === all.length - 1} /><span>{label}</span></label>
+        ))}
+      </fieldset>
+      <label class="field"><span class="mono">Що потрібно</span><textarea id="f-comment" name="comment" rows="4" placeholder="Кілька слів про задачу, приклади сайтів, які подобаються"></textarea></label>
+      <input type="hidden" name="level" value="" />
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button class="btn magnetic" type="submit">Надіслати заявку <span class="arrow">→</span></button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</Base>

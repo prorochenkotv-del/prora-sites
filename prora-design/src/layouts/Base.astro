@@ -1,0 +1,193 @@
+---
+import '../styles/global.css';
+import '../styles/look.css';
+import '../styles/fx.css';
+import '../styles/v2.css';
+import PreviewSwitch from '../components/PreviewSwitch.astro';
+import { preview } from '../data/preview.js';
+import { site, nav } from '../data/site.js';
+// Основні шрифти підвантажуємо одразу, щоб текст не «перескакував» після завантаження
+import fontHead from '@fontsource/commissioner/files/commissioner-cyrillic-400-normal.woff2?url';
+import fontBody from '@fontsource/literata/files/literata-cyrillic-300-normal.woff2?url';
+import fontHeadLat from '@fontsource/commissioner/files/commissioner-latin-400-normal.woff2?url';
+import fontBodyLat from '@fontsource/literata/files/literata-latin-300-normal.woff2?url';
+
+const { title, description, current = '', noindex = false } = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — дизайн і розробка сайтів під ключ, Київ`;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const year = new Date().getFullYear();
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  url: Astro.site?.toString(),
+  ...(site.email && { email: site.email }),
+  telephone: site.phone,
+  founder: { '@type': 'Person', name: site.founder },
+  areaServed: ['Київ', 'Україна', 'Worldwide'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Київ', addressCountry: 'UA' },
+  priceRange: '$$',
+};
+---
+<!doctype html>
+<html lang="uk" data-style="c" data-text="literata" data-color="emerald-deep" data-ticker="facts" data-menu="m15" data-head="h1" data-pen="p3" data-mark="m2" data-price="from" data-lab="pill" data-foot="bc">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {preview.on && <meta name="robots" content="noindex" />}
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:locale" content="uk_UA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#E8EDEA" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href={fontHead} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={fontBody} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={fontHeadLat} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={fontBodyLat} as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <script is:inline>
+    document.documentElement.classList.add('js');
+    // Запобіжник: якщо основний скрипт не запустився, через 5 с прибираємо заставку і шторку
+    setTimeout(function () { var r = document.documentElement; if (!r.classList.contains('js-ready')) r.classList.remove('js'); }, 5000);
+    try { if (sessionStorage.getItem('prora-seen')) document.documentElement.classList.add('seen'); } catch (e) {}
+  </script>
+<meta property="og:image" content="https://proradesign.com/og.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Prora Design — дизайн і розробка сайтів під ключ" /><meta name="twitter:image" content="https://proradesign.com/og.png" /><script is:inline>(function(){var K='prora_src',R='prora_ref';
+try{var q=new URLSearchParams(location.search),v=q.get('from')||q.get('utm_source');if(v)sessionStorage.setItem(K,v.slice(0,60));
+if(!sessionStorage.getItem(R)&&document.referrer){var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)sessionStorage.setItem(R,h);}}catch(e){}
+function src(){try{var a=sessionStorage.getItem(K);if(a)return a;var b=sessionStorage.getItem(R);if(b)return b;}catch(e){}
+try{if(document.referrer){var h=new URL(document.referrer).hostname;if(h&&h!==location.hostname)return h;}}catch(e){}return 'direct';}
+window.proraSource=src;var F=window.fetch;
+window.fetch=function(u,o){try{var url=typeof u==='string'?u:(u&&u.url)||'';
+if(url.indexOf('/api/lead')!==-1&&o&&o.body){var sv=src();
+if(typeof o.body==='string'){var d=JSON.parse(o.body);if(d&&typeof d==='object'&&!d.source){d.source=sv;o=Object.assign({},o,{body:JSON.stringify(d)});}}
+else if(typeof FormData!=='undefined'&&o.body instanceof FormData||o.body instanceof URLSearchParams){if(!o.body.has('source'))o.body.append('source',sv);}}}catch(e){}
+return F.call(window,u,o);};})();</script>
+</head>
+<body data-page={current}>
+  <a class="skip" href="#main">Перейти до змісту</a>
+
+  <!-- Заставка (лише перший візит за сесію) -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-word">{[...'Prora'].map((ch) => <span>{ch}</span>)}<i class="dot"></i></div>
+    <div class="loader-count"><span class="loader-num">0</span>%</div>
+  </div>
+  <!-- Шторка для переходів між сторінками -->
+  <div class="curtain" aria-hidden="true"><span class="curtain-logo">Prora<i class="dot"></i></span></div>
+
+
+  <header class="header">
+    <a href="/" class="logo" aria-label={`${site.name} — на головну`}>Prora<i class="dot"></i><span class="logo-sub">{site.logoSub}</span></a>
+    <nav class="nav" aria-label="Головне меню">
+      {nav.map((n) => <a href={n.href} class:list={['nav-link', { active: current === n.href }]}>{n.label}</a>)}
+    </nav>
+    <a href="/contact/" class="btn btn-small header-cta magnetic">Обговорити проєкт</a>
+    <button class="burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu-nav">
+      {nav.map((n, i) => <a href={n.href} tabindex="-1"><span class="mono">0{i + 1}</span><span class="ml">{n.label}</span></a>)}
+    </nav>
+    <div class="menu-foot">
+      <a href={`tel:${site.phone}`} tabindex="-1">{site.phoneLabel}</a>
+      {site.telegram && <a href={site.telegram} tabindex="-1">Telegram</a>}
+      {site.email && <a href={`mailto:${site.email}`} tabindex="-1">{site.email}</a>}
+      <a href="/contact/" class="menu-cta" tabindex="-1">Обговорити проєкт</a>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+
+  <footer class="footer">
+    <div class="footer-cta wrap">
+      <p class="mono label">Наступний крок</p>
+      <h2 class="footer-title reveal-lines">Розкажіть про ваш бізнес. <em>Ми покажемо,</em> яким може бути сайт.</h2>
+      <div class="footer-actions">
+        <a href="/contact/" class="btn btn-light magnetic">Залишити заявку <span class="arrow">→</span></a>
+        <a href={`tel:${site.phone}`} class="link-under">Подзвонити {site.phoneLabel}</a>
+      </div>
+      <form class="fb" novalidate>
+        <p class="fb-head"><span>Короткий бриф</span><span class="fb-no"></span></p>
+        <p class="fb-text">Мене звати <input name="name" placeholder="імʼя" size="7" autocomplete="given-name" />, мій бізнес — <input name="business" placeholder="студія інтерʼєру" size="15" />. Від сайту хочу <input name="comment" placeholder="більше заявок" size="13" />. Звʼязатися зі мною: <input name="contact" placeholder="телефон або @нік" size="15" autocomplete="tel" />.</p>
+        <input name="website" tabindex="-1" autocomplete="off" class="fb-hp" aria-hidden="true" />
+        <div class="fb-foot"><button class="btn" type="submit">Надіслати бриф <span class="arrow">→</span></button><span class="fb-or">або</span><a class="fb-alt" href="/sketch/">Зібрати свій сайт <span class="arrow">→</span></a><span class="fb-status" role="status"></span></div>
+      </form>
+    </div>
+    <div class="footer-bottom wrap">
+      <div class="footer-cols">
+        <div>
+          <p class="mono label">Студія</p>
+          <p>{site.founder}, засновник<br />{site.city} · працюємо по всьому світу</p>
+        </div>
+        <div>
+          <p class="mono label">Звʼязок</p>
+          <p><a href={`tel:${site.phone}`}>{site.phoneLabel}</a>{site.email && <><br /><a href={`mailto:${site.email}`}>{site.email}</a></>}{site.telegram && <><br /><a href={site.telegram}>Telegram</a></>}{site.instagram && <> · <a href={site.instagram}>Instagram</a></>}</p>
+        </div>
+        <div>
+          <p class="mono label">Меню</p>
+          <p>{nav.map((n, i) => <><a href={n.href}>{n.label}</a>{i < nav.length - 1 && ' · '}</>)}</p>
+        </div>
+      </div>
+      <p class="fc-sign"><span class="fc-hand">Єгор Пророченко</span><span>засновник Prora Design, {site.city}</span><a href={`tel:${site.phone}`}>{site.phoneLabel}</a><span class="fb-nav">{nav.map((n) => <a href={n.href}>{n.label}</a>)}</span></p>
+      <a class="fc-go" href="/contact/?package=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B4%D0%B5%D0%BC%D0%BE#form">Почати з демо <span class="arrow">→</span></a>
+      <div class="footer-giant" aria-hidden="true">{[...'Prora'].map((ch, i) => <span>{ch}{i === 4 && <i class="dot"></i>}</span>)}</div>
+      <p class="footer-copy mono">© {year} {site.name}. Дизайн і розробка сайтів під ключ.</p>
+    </div>
+  <style is:global>
+.fb-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem}
+.fb-or{font-size:.85em;opacity:.6}
+.fb-alt{display:inline-flex;align-items:center;justify-content:center;gap:.4em;padding:.8em 1.35em;border:1.5px solid currentColor;border-radius:999px;color:inherit;text-decoration:none;font:inherit;line-height:1.2;white-space:nowrap;transition:background-color .25s}
+.fb-alt:hover{background:rgba(127,127,127,.15)}
+@media (max-width:560px){.fb-foot .btn,.fb-alt{width:100%;justify-content:center}.fb-or{width:100%;text-align:center}}
+</style></footer>
+
+  <script>
+    import '../scripts/main.js';
+    import '../scripts/fx.js';
+    import '../scripts/draw.js';
+  </script>
+  {preview.on && <PreviewSwitch />}
+<button class="to-top" type="button" aria-label="Нагору"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><script is:inline>(()=>{const b=document.querySelector(".to-top");if(!b)return;const f=()=>b.classList.toggle("on",scrollY>700);addEventListener("scroll",f,{passive:true});f();b.addEventListener("click",()=>{const l=window.lenis||window.__lenis;if(l&&l.scrollTo)l.scrollTo(0);else scrollTo({top:0,behavior:"smooth"})});})()</script><style is:global>
+.steps3{border-top:0!important;border-bottom:0!important}.steps3{max-width:1360px;margin-left:auto!important;margin-right:auto!important}.steps3>li{border:0!important}
+.steps3>li::after{background:#0a4637!important;color:#e8edea!important;border-color:#0a4637!important;font-weight:600}
+.values>.value>span.mono{display:block;width:46px;height:46px;font-size:0!important;color:transparent;background:no-repeat left center/contain;margin-bottom:.8rem}
+.values>.value:nth-child(1)>span.mono{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 44%22 fill=%22none%22 stroke=%22%230a4637%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2228%22 cy=%2227%22 r=%2211%22 fill=%22%234fb38c%22 fill-opacity=%22.35%22 stroke=%22none%22/%3E%3Ccircle cx=%2220%22 cy=%2221%22 r=%2212%22/%3E%3Ccircle cx=%2220%22 cy=%2221%22 r=%226.5%22/%3E%3Ccircle cx=%2220%22 cy=%2221%22 r=%221.6%22 fill=%22%230a4637%22/%3E%3Cpath d=%22M20 21L33 8M28 8h5v5%22/%3E%3C/svg%3E")}.values>.value:nth-child(2)>span.mono{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 44%22 fill=%22none%22 stroke=%22%230a4637%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2228%22 cy=%2227%22 r=%2211%22 fill=%22%234fb38c%22 fill-opacity=%22.35%22 stroke=%22none%22/%3E%3Cpath d=%22M13 8h5l3 7-3.5 2a15 15 0 0 0 8.5 8.5l2-3.5 7 3v5a3 3 0 0 1-3 3C18.5 33 10 24.5 10 11a3 3 0 0 1 3-3z%22/%3E%3C/svg%3E")}.values>.value:nth-child(3)>span.mono{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 44%22 fill=%22none%22 stroke=%22%230a4637%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2228%22 cy=%2227%22 r=%2211%22 fill=%22%234fb38c%22 fill-opacity=%22.35%22 stroke=%22none%22/%3E%3Cpath d=%22M21 6l12 4.5v8.5c0 8-5.5 13.5-12 15.5C14.5 32.5 9 27 9 19v-8.5z%22/%3E%3Cpath d=%22M15.5 20l4 4 7.5-8%22/%3E%3C/svg%3E")}.values>.value:nth-child(4)>span.mono{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 44%22 fill=%22none%22 stroke=%22%230a4637%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2228%22 cy=%2227%22 r=%2211%22 fill=%22%234fb38c%22 fill-opacity=%22.35%22 stroke=%22none%22/%3E%3Ccircle cx=%2214%22 cy=%2221%22 r=%226%22/%3E%3Cpath d=%22M20 21h15M30 21v5M34.5 21v4%22/%3E%3C/svg%3E")}
+.to-top{position:fixed;right:22px;bottom:22px;z-index:80;width:48px;height:48px;border-radius:50%;border:0;background:#0a4637;color:#e8edea;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(5,26,21,.25);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s}
+.to-top.on{opacity:1;visibility:visible;transform:none}.to-top:hover{background:#051a15}
+@media (max-width:560px){.to-top{right:14px;bottom:14px;width:44px;height:44px}}
+</style><style is:global>
+.steps3{position:relative}
+.steps3>li{z-index:1}
+.steps3>li::after{display:none!important}
+.s3-wave{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+.s3-wave path{fill:none;stroke:#4fb38c;stroke-width:1.6;stroke-dasharray:2 7;stroke-linecap:round}
+.s3-boat{position:absolute;left:0;top:0;width:32px;height:32px;margin:-27px 0 0 -16px;z-index:2;pointer-events:none;transition:transform .2s linear}
+.s3-time{display:block;justify-self:start;margin-top:10px;font:500 13px/1 var(--f-body);font-style:normal;color:#0a4637;letter-spacing:.02em}
+@media (max-width:760px){
+ .steps3>li{padding-left:78px!important}
+ .steps3>li+li{border-top:0!important}
+ .steps3 .mark{position:absolute!important;left:16px;top:22px}
+}
+.fc-alt{position:absolute;z-index:2;white-space:nowrap;font:400 14px/1 var(--f-body);color:rgba(232,237,234,.62);padding:4px 0;transform:translate(-100%);opacity:0;transition:opacity .6s .5s;text-decoration:underline;text-decoration-color:rgba(232,237,234,.3);text-underline-offset:3px}
+html.course-landed .fc-alt,html:not(.has-course) .fc-alt{opacity:1}
+.fc-alt:hover{color:#e8edea}
+@media (max-width:760px){.fc-alt~.footer-copy{margin-top:16px}}
+</style><script is:inline>(()=>{const ol=document.querySelector('.steps3');if(!ol)return;
+const T=['2 хвилини','48 годин','3–5 робочих днів'];
+[...ol.children].forEach((li,i)=>{if(!T[i])return;const c=document.createElement('em');c.className='s3-time';c.textContent=T[i];li.append(c);});
+const NS='http://www.w3.org/2000/svg';const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','s3-wave');sv.setAttribute('aria-hidden','true');const pa=document.createElementNS(NS,'path');sv.append(pa);ol.prepend(sv);
+const bt=document.createElement('span');bt.className='s3-boat';bt.setAttribute('aria-hidden','true');bt.innerHTML='<svg viewBox="0 0 32 32" width="32" height="32"><path d="M15 3v17H6z" fill="#0a4637"/><path d="M17.5 7l8 13h-8z" fill="#4fb38c"/><path d="M3 22h26l-4.5 6h-17z" fill="#0a4637"/></svg>';ol.append(bt);
+let L=0,raf=0;const rm=matchMedia('(prefers-reduced-motion: reduce)');
+const move=()=>{raf=0;if(!L)return;const r=ol.getBoundingClientRect(),vh=innerHeight;let p=(vh*.85-r.top)/(vh*.55);p=Math.max(0,Math.min(1,p));if(rm.matches)p=1;const q=pa.getPointAtLength(40+p*Math.max(0,L-80));bt.style.transform='translate('+q.x+'px,'+q.y+'px)';};
+const draw=()=>{const o=ol.getBoundingClientRect();const pts=[...ol.querySelectorAll('.mark-icon')].map(e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2-o.left,r.top+r.height/2-o.top]});if(pts.length<2)return;sv.setAttribute('width',o.width);sv.setAttribute('height',o.height);sv.setAttribute('viewBox','0 0 '+o.width+' '+o.height);let d='M '+pts[0][0]+' '+pts[0][1];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,nx=-dy/n*14,ny=dx/n*14;d+=' C '+(a[0]+dx*.33+nx)+' '+(a[1]+dy*.33+ny)+' '+(a[0]+dx*.66-nx)+' '+(a[1]+dy*.66-ny)+' '+b[0]+' '+b[1];}pa.setAttribute('d',d);L=pa.getTotalLength();move();};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(move)},{passive:true});addEventListener('resize',draw);addEventListener('load',draw);requestAnimationFrame(draw);setTimeout(draw,1200);})()</script><script is:inline>(()=>{const g=document.querySelector('.fc-go');if(!g||getComputedStyle(g).display==='none')return;const a=document.createElement('a');a.className='fc-alt';a.href='/sketch/';a.textContent='або зібрати свій сайт →';g.after(a);const put=()=>{if(!g.style.left)return;a.style.left=g.style.left;a.style.top=(g.offsetTop+g.offsetHeight+4)+'px';};new MutationObserver(put).observe(g,{attributes:true,attributeFilter:['style']});addEventListener('resize',put);addEventListener('load',put);put();})()</script></body>
+</html>

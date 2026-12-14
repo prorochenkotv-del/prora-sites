@@ -1,0 +1,43 @@
+---
+// Перемикач варіантів для тестової збірки. На робочому сайті його немає.
+import { preview } from '../data/preview.js';
+const rows = [
+  ['lab', 'Плашки', [['now', 'Зараз'], ['vessel', 'Посудина з водою'], ['pill', 'Овал з водою']]],
+  ['foot', 'Низ сайту', [['now', 'Зараз'], ['bc', 'Бриф + підпис'], ['b', 'Тільки бриф'], ['c', 'Тільки підпис']]],
+];
+---
+<div class="pv" data-open="false">
+  <button class="pv-toggle" type="button" aria-expanded="false">Варіанти</button>
+  <div class="pv-panel">
+    {rows.map(([key, name, opts]) => (
+      <div class="pv-row" data-key={key}>
+        <span class="pv-name">{name}</span>
+        <span class="pv-opts">{opts.map(([v, label]) => <button type="button" data-v={v}>{label}</button>)}</span>
+      </div>
+    ))}
+  </div>
+</div>
+<script>
+  const root = document.documentElement;
+  const box = document.querySelector('.pv');
+  const sync = () => box.querySelectorAll('.pv-row').forEach((row) => {
+    row.querySelectorAll('button').forEach((b) => b.classList.toggle('on', root.dataset[row.dataset.key] === b.dataset.v));
+  });
+  box.querySelectorAll('.pv-row').forEach((row) => row.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    root.dataset[row.dataset.key] = b.dataset.v;
+    try { sessionStorage.setItem('pv-' + row.dataset.key, b.dataset.v); } catch (err) {}
+    // Перемальовуємо позначки, щоб було видно, як вони зʼявляються
+    document.querySelectorAll('.draw.drawn').forEach((el) => { el.classList.remove('drawn'); void el.getBoundingClientRect(); el.classList.add('drawn'); });
+    window.dispatchEvent(new Event('resize'));
+    sync();
+  }));
+  const t = box.querySelector('.pv-toggle');
+  // Вибір тримається, поки гортаєте сторінки сайту
+  root.dataset.lab ||= 'vessel';
+  root.dataset.foot ||= 'bc';
+  box.querySelectorAll('.pv-row').forEach((row) => { try { const v = sessionStorage.getItem('pv-' + row.dataset.key); if (v) root.dataset[row.dataset.key] = v; } catch (err) {} });
+  t.addEventListener('click', () => { const o = box.dataset.open !== 'true'; box.dataset.open = String(o); t.setAttribute('aria-expanded', String(o)); });
+  sync();
+</script>

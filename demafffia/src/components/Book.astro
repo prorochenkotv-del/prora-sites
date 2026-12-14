@@ -1,0 +1,42 @@
+---
+import { phone, phoneLabel, tg } from '../data/site.js';
+---
+<section id="book" class="book" aria-labelledby="book-h">
+  <div class="book-copy">
+    <p class="small label">Бронювання</p>
+    <h2 id="book-h" class="split">Хто сьогодні мафія? <em>Дізнаєтесь на вашому заході.</em></h2>
+    <p class="muted">Залиште контакт, і я напишу вам у Telegram, щоб узгодити дату, місце і кількість гостей. Або пишіть одразу:</p>
+    <p class="contacts">
+      <a href={tg} target="_blank" rel="noopener">Telegram @cptLong</a>
+      <a href={`tel:${phone}`}>{phoneLabel}</a>
+    </p>
+  </div>
+  <form class="form" id="lead" novalidate>
+    <label for="f-name">Імʼя</label>
+    <input id="f-name" name="name" autocomplete="name" required />
+    <label for="f-contact">Телефон або Telegram</label>
+    <input id="f-contact" name="contact" autocomplete="tel" required placeholder="+380… або @нік" />
+    <label for="f-format">Формат</label>
+    <select id="f-format" name="format">
+      <option>Корпоратив</option>
+      <option>Тімбілдинг</option>
+      <option>День народження</option>
+      <option>Інше</option>
+    </select>
+    <div class="row">
+      <div><label for="f-date">Дата</label><input id="f-date" name="date" type="date" /></div>
+      <div>
+        <label for="f-guests">Гостей</label>
+        <div class="guests-range">
+          <span>від</span><input id="f-guests" name="guests_from" type="number" min="2" max="300" inputmode="numeric" aria-label="Гостей від" />
+          <span>до</span><input name="guests_to" type="number" min="2" max="300" inputmode="numeric" aria-label="Гостей до" />
+        </div>
+      </div>
+    </div>
+    <label for="f-comment">Коментар</label>
+    <textarea id="f-comment" name="comment" rows="3"></textarea>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button class="btn magnetic" type="submit">Надіслати заявку</button>
+    <p class="form-msg" role="status" aria-live="polite"></p>
+  </form>
+</section>

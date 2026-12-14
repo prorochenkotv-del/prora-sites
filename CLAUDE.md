@@ -14,9 +14,17 @@
 | Папка | Проект Vercel | Ссылка |
 |---|---|---|
 | tomkin-demo | tomkin-demo | tomkin-demo.vercel.app |
+| prora-design | prora-design (пока без Git) | proradesign.com, боевой сайт студии |
+| demafffia | demafffia (пока без Git) | demafffia.vercel.app, сайт Артура (мафия) |
 
 Отдельные репо (свои проекты Vercel): dimark-demo, soul-space-demo, format-demo, cube-remont-demo (закрыт, не выкладывать).
-Ещё не перенесены: demafffia, prora-design (боевой сайт proradesign.com).
+
+prora-design и demafffia: исходники восстановлены 14.12.2026 из последних production-деплоев Vercel
+(дальше правим только здесь). Их проекты Vercel к репо ещё НЕ подключены и собираются старой
+командой из кусочков. При подключении (делает Егор) в проекте поставить: Root Directory = папка,
+Build Command = по умолчанию (`astro build`), Install = `npm install`, тот же Ignored Build Step.
+Заявки идут через `api/lead.js`: переменные `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID` живут только в Vercel.
+Это живые сайты: noindex им не ставить.
 
 ## Правила
 - Выкладка (push в main) только после «да» Егора. Публикация = push.

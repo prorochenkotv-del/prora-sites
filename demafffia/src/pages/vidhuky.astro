@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Filmstrip from '../components/Filmstrip.astro';
+import { insta } from '../data/site.js';
+
+const title = 'Відгуки про мафію з ведучим Артуром — DE.MAFFFIA, Київ';
+const description = 'Відгуки компаній і друзів, з якими я грав у мафію, і фото з вечорів у Києві та області. Ведучий Артур, DE.MAFFFIA.';
+---
+<Base title={title} description={description} path="/vidhuky" image="g-masks.jpg">
+  <section class="hero page-hero page-hero-solo" data-spot>
+    <div class="hero-spot" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="small label" data-fade>Відгуки</p>
+      <h1>
+        <span class="line"><span>Справи, які</span></span>
+        <span class="line"><span>ми розкрили</span></span>
+        <span class="h1-sub" data-fade>Що кажуть після вечора зі мною</span>
+      </h1>
+    </div>
+  </section>
+
+  <section class="reviews" aria-label="Відгуки">
+    <div class="review-list">
+      {[1, 2, 3].map((n) => (
+        <article class="review-slot" data-rise>
+          <p class="small">Справа № 00{n + 1}</p>
+          <p class="slot-text">Тут буде відгук від компанії чи друзів, з якими я грав.</p>
+          <p class="small slot-note">Демо: заповнимо реальними відгуками</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Filmstrip title="Кадри з наших вечорів" />
+
+  <section class="insta-sec" aria-label="Instagram">
+    <figure class="insta-photo duo" data-develop>
+      <img src="/img/g-team.webp" alt="Команда після вечора мафії" loading="lazy" />
+    </figure>
+    <div>
+      <h2 class="split">Більше вечорів в Instagram</h2>
+      <p class="muted">Свіжі фото та історії з-за столу.</p>
+      <a href={insta} class="link" target="_blank" rel="noopener">@de.mafffia →</a>
+    </div>
+  </section>
+</Base>

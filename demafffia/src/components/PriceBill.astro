@@ -1,0 +1,37 @@
+---
+// Ціна у вигляді чека з ресторану: фактори, від яких залежить сума
+interface Props { factors: [string, string, string][]; lead?: string }
+const { factors, lead = 'Фіксованого прайсу немає: кожен вечір рахую окремо. Ось що впливає на суму.' } = Astro.props;
+
+// Зубчастий край чека: точки для clip-path
+const teeth = 24;
+const top = Array.from({ length: teeth + 1 }, (_, i) => `${(i * 100) / teeth}% ${i % 2 ? 9 : 0}px`);
+const bottom = Array.from({ length: teeth + 1 }, (_, i) => `${100 - (i * 100) / teeth}% calc(100% - ${i % 2 ? 9 : 0}px)`);
+const billClip = `clip-path:polygon(${[...top, ...bottom].join(',')})`;
+---
+<section class="price-sec" aria-labelledby="price-h">
+  <div class="price-copy">
+    <h2 id="price-h" class="split">Від чого залежить ціна</h2>
+    <p class="lead">{lead}</p>
+    <a href="#book" class="btn magnetic">Дізнатися ціну</a>
+  </div>
+  <div class="bill-wrap" data-bill>
+    <span class="bill-slot" aria-hidden="true"></span>
+    <div class="bill-shadow">
+      <div class="bill" style={billClip}>
+        <p class="bill-title">DE.MAFFFIA</p>
+        <p class="bill-sub">Рахунок за вечір мафії · Київ</p>
+        <ul class="bill-rows">
+          {factors.map(([k, v, t]) => (
+            <li>
+              <span class="bill-line"><span>{k}</span><span class="bill-dots" aria-hidden="true"></span><span>{v}</span></span>
+              <span class="bill-note">{t}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="bill-total"><span>Разом</span><span>за запитом</span></p>
+        <p class="bill-thanks">Дякую, що граєте ♠</p>
+      </div>
+    </div>
+  </div>
+</section>

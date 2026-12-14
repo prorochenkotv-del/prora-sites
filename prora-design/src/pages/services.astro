@@ -1,0 +1,82 @@
+---
+import Mark from '../components/Mark.astro';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { services, steps, faq } from '../data/services.js';
+import { site } from '../data/site.js';
+
+const compare = [
+  ['Дизайн', 'Часто впізнавані шаблони', 'З нуля або адаптований під ваш бренд'],
+  ['Швидкість', 'Середня, багато зайвого коду', 'Висока, тільки потрібне'],
+  ['Абонплата', 'Щомісяця за тариф чи плагіни', 'Хостинг часто безкоштовний'],
+  ['Власність', 'Сайт живе на платформі', 'Код і хостинг у вас'],
+  ['Безпека', 'Плагіни — часта ціль зламів', 'Немає плагінів, через які зламують сайти'],
+  ['Можливості', 'Тільки те, що вміє платформа', 'Будь-яка ідея'],
+];
+---
+<Base title="Послуги" description="Розробка сайтів під ключ у Києві: дизайн з нуля або під ваш бренд, анімації, швидкість, SEO, заявки в Telegram. Лендинги і багатосторінкові сайти для бізнесу послуг." current="/services/">
+  <PageHead label="Послуги" title='<span class="line"><span>Робимо сайти, які</span></span><span class="line"><span><em>працюють</em> на бізнес</span></span>'>
+    <p>Сайт — обличчя вашої компанії: його часто бачать раніше, ніж вас. Тому робимо так, щоб клієнт одразу зрозумів, що ви пропонуєте, довіряв вам і легко залишив заявку.</p>
+  </PageHead>
+
+  <section class="section wrap">
+    <ol class="svc-list">
+      {services.map((s, i) => (
+        <li class="svc" data-mark-wrap>
+          <Mark icon={s.icon} note={s.note} n={i + 1} />
+          <h2>{s.title}</h2>
+          <div>
+            <p class="svc-short">{s.short}</p>
+            <p class="muted">{s.back}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="mono label">Порівняння</p>
+      <h2 class="h2 reveal-lines">Конструктор здає сайт <em>в оренду.</em> Ми віддаємо у власність</h2>
+    </div>
+    <div class="compare" role="table">
+      <div class="compare-row compare-headrow" role="row">
+        <span role="columnheader"></span><span role="columnheader">Tilda / WordPress</span><span role="columnheader">{site.name}</span>
+      </div>
+      {compare.map(([k, a, b]) => (
+        <div class="compare-row" role="row">
+          <span role="rowheader" class="mono">{k}</span><span role="cell" class="muted">{a}</span><span role="cell">{b}</span>
+        </div>
+      ))}
+    </div>
+    <p class="muted small">Чесно: для простої візитки, яку правлять раз на рік, конструктор теж нормальний вибір. Ми потрібні тим, кому важливі імідж, заявки і ріст.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="mono label">Етапи</p>
+      <h2 class="h2 reveal-lines">Як ми працюємо</h2>
+    </div>
+    <ol class="steps-v">
+      {steps.map((s, i) => (
+        <li data-mark-wrap><Mark icon={s.icon} note={s.note} n={i + 1} /><span class="step-day">{s.day}</span><h3>{s.t}</h3><p class="muted">{s.d}</p></li>
+      ))}
+    </ol>
+    <p class="muted small steps-note">Терміни для бізнес-сайту і розширеного — на сторінці <a href="/pricing/">Ціни</a>. Відлік — від дня, коли ви надали матеріали.</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="mono label">Питання</p>
+      <h2 class="h2 reveal-lines">Часті питання</h2>
+    </div>
+    <div class="faq">
+      {faq.map(([q, a]) => (
+        <details>
+          <summary>{q}<span class="faq-plus" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>{a}</p></div>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>

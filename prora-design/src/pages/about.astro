@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../data/site.js';
+
+const values = [
+  ['Про ваші цілі, а не про технології', 'Вас цікавлять заявки і впізнаваність, а не те, якими інструментами зроблено сайт. Тому говоримо з вами про ваші цілі, а не про код, і пояснюємо кожне рішення простими словами.'],
+  ['Прямий звʼязок', 'Без менеджерів і зіпсованого телефону. Правки за години, а не тижні.'],
+  ['Чесність', 'Не обіцяємо «перше місце в Google за тиждень». Кажемо, що реально, і робимо це.'],
+  ['Власність клієнта', 'Код і сайт належать вам. На підтримці хостинг беремо на себе, без підтримки — передамо сайт на ваш акаунт. Захочете піти — передамо все.'],
+];
+---
+<Base title="Студія" description="Prora Design — веб-студія з Києва: дизайн і розробка сайтів під ключ. Засновник Єгор Пророченко. Робимо сайти рівня світових студій для малого бізнесу в Україні та за кордоном." current="/about/">
+  <PageHead label="Студія" title='<span class="line"><span>Prora — це <em>ніс корабля.</em></span></span><span class="line"><span>Частина, що йде першою</span></span>'>
+    <p>Назва студії походить від прізвища засновника і від латинського prora. А design у нас — не лише картинка: робимо сайт повністю, від структури й текстів до коду та запуску.</p>
+  </PageHead>
+
+  <section class="section wrap about-split">
+    <figure class="about-portrait">
+      <img src="/founder.webp" width="600" height="968" alt={`${site.founder}, засновник Prora Design, за роботою`} loading="lazy" decoding="async" />
+    </figure>
+    <div class="about-text">
+      <p class="mono label">Засновник</p>
+      <h2 class="h2">{site.founder}</h2>
+      <p class="big">Я запустив Prora, щоб малий бізнес міг отримати сайт рівня великих студій без їхнього бюджету.</p>
+      <p class="muted">Сучасні інструменти розробки дозволяють робити те, на що раніше потрібна була команда з дизайнера, розробника і менеджера. Тому ми швидші і доступніші, а якість лишається студійною. Працюємо з Києва для клієнтів з України та з-за кордону.</p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="mono label">Принципи</p>
+      <h2 class="h2 reveal-lines">У що <em>ми віримо</em></h2>
+    </div>
+    <div class="values">
+      {values.map(([t, d], i) => (
+        <div class="value">
+          <span class="mono">0{i + 1}</span>
+          <h3>{t}</h3>
+          <p class="muted">{d}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

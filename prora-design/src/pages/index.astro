@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkGrid from '../components/WorkGrid.astro';
+import PainBlock from '../components/PainBlock.astro';
+import DemoBlock from '../components/DemoBlock.astro';
+import FxBuild from '../components/FxBuild.astro';
+import HeroBuild from '../components/HeroBuild.astro';
+import FxCompare from '../components/FxCompare.astro';
+import FxCalc from '../components/FxCalc.astro';
+import Mark from '../components/Mark.astro';
+import { preview } from '../data/preview.js';
+import { site } from '../data/site.js';
+const fx = true;
+import { getCollection } from 'astro:content';
+import { services, steps } from '../data/services.js';
+import { formats } from '../data/pricing.js';
+
+const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const manifesto = 'Ми робимо сайт, на якому клієнт за кілька секунд розуміє, що ви пропонуєте, довіряє вам і легко залишає заявку. Він швидкий, зручний і належить вам повністю.';
+const first = [
+  { t: 'Заявка', d: 'Кілька слів про ваш бізнес. Дві хвилини.', icon: 'request', note: 'спершу' },
+  { t: 'Демо за 48 годин', d: 'Головна вашого сайту у фінальній якості. Безкоштовно.', icon: 'demo', note: 'потім' },
+  { t: 'Запуск', d: 'Подобається — запускаємо сайт за 3–5 робочих днів.', icon: 'launch', note: 'і готово' },
+];
+const marquee = ['Дизайн', 'Розробка', 'Анімації', 'SEO', 'Заявки в Telegram', 'Швидкість', 'Підтримка'];
+---
+<Base description="Prora Design — покажемо головну сторінку вашого сайту за 48 годин безкоштовно. Односторінковий сайт (лендинг) від $500 за 3–5 робочих днів. Дизайн з нуля, тексти в подарунок. Київ" current="/">
+  <section class="hero">
+    <div class="hero-inner wrap hero-split">
+      <div class="hero-main">
+      <p class="mono label" data-fade>Розробка сайтів під ключ · Київ → світ</p>
+      <h1 class="hero-title">
+        <span class="line"><span>Покажемо головну сторінку вашого&nbsp;сайту</span></span>{' '}
+        <span class="line"><span>за <em>48&nbsp;годин</em> — <span class="pen-word">безкоштовно<svg class="pen pen-hero draw" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path class="ph-u" d="M8 58c40-4 90-5 186-2" pathLength="1" /><path class="ph-m" d="M14 37c50-3 116-4 182-1" pathLength="1" /><path class="ph-o" d="M112 4C60 1 5 9 4 30c-1 18 52 27 100 26 53-1 93-9 92-27C195 10 150 3 82 7" pathLength="1" /></svg></span><i class="dot"></i></span></span>
+      </h1>
+      <div class="hero-bottom">
+        <p class="hero-lead" data-fade><span class="price-from">Сподобається — запустимо односторінковий сайт від&nbsp;$500 за&nbsp;5&nbsp;робочих днів.</span><span class="price-exact">Сподобається — односторінковий сайт під ключ за&nbsp;5&nbsp;робочих днів і&nbsp;$500.</span> Ні — нічого не платите.</p>
+        <div class="hero-actions" data-fade>
+          <div class="hero-cta">
+            <a href="/contact/?package=%D0%A5%D0%BE%D1%87%D1%83%20%D0%B4%D0%B5%D0%BC%D0%BE#form" class="btn magnetic">Отримати демо-сайт <span class="arrow">→</span></a>
+            <span class="mono hero-note">Безкоштовно, без передоплати</span>
+          </div>
+          <a href="/pricing/" class="link-under">Дивитись ціни</a>
+        </div>
+        {preview.founder && (
+          <div class="founder-mini" data-fade>
+            <span class="founder-ava"><img src="/founder.webp" width="600" height="968" alt="" decoding="async" /></span>
+            <span>Пишете напряму мені<br /><b>{site.founder.split(' ')[0]}, засновник студії</b></span>
+          </div>
+        )}
+      </div>
+      </div>
+      <HeroBuild />
+    </div>
+    <div class="hero-scroll mono" data-fade aria-hidden="true">Гортайте <span>↓</span></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[0, 1].map(() => marquee.map((m) => <span>{m}<i>✦</i></span>))}
+    </div>
+  </div>
+  <ol class="steps3" aria-label="Як почати">
+    {first.map((s, i) => (
+      <li data-mark-wrap>
+        <Mark icon={s.icon} note={s.note} n={i + 1} />
+        <b>{s.t}</b>
+        <span>{s.d}</span>
+      </li>
+    ))}
+  </ol>
+
+  <PainBlock />
+
+  {preview.founder && (
+    <section class="section wrap founder-block">
+      <div class="founder-photo"><img src="/founder.webp" width="600" height="968" alt={`${site.founder}, засновник Prora Design`} loading="lazy" decoding="async" /></div>
+      <div class="founder-text">
+        <p class="mono label">Засновник</p>
+        <h2 class="h2 reveal-lines">Ви говорите з тим, <em>хто робить ваш сайт</em></h2>
+        <p>Я {site.founder}, засновник Prora Design. Від першого повідомлення до запуску ви спілкуєтесь зі мною напряму, без менеджерів і зіпсованого телефону. Тому правки займають години, а не тижні.</p>
+        <a href="/about/" class="link-under">Більше про студію →</a>
+      </div>
+    </section>
+  )}
+
+  <section class="section manifesto-wrap wrap">
+    <p class="mono label">Підхід</p>
+    <p class="manifesto">{manifesto.split(' ').map((w) => <span class="w">{w} </span>)}</p>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="mono label">Що ви отримуєте</p>
+      <h2 class="h2 reveal-lines">Шість речей, які отримує <em>ваш сайт</em></h2>
+      <p class="muted">Ми думаємо не лише про те, як сайт виглядає, а й про те, як він продає вашу послугу. Наведіть курсор на картку або торкніться її, щоб перевернути.</p>
+    </div>
+    <div class="flip-grid">
+      {services.map((s, i) => (
+        <button class={`flip flip-${i + 1}`} type="button" aria-label={`${s.title}. ${s.back}`} data-mark-wrap>
+          <span class="flip-inner">
+            <span class="flip-face flip-front">
+              <Mark icon={s.icon} note={s.note} n={i + 1} />
+              <span class="flip-title">{s.title}</span>
+              <span class="flip-text">{s.short}</span>
+              <span class="flip-hint" aria-hidden="true">↻</span>
+            </span>
+            <span class="flip-face flip-back">
+              <span class="mono">Як це працює</span>
+              <span class="flip-text">{s.back}</span>
+            </span>
+          </span>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="section-head row">
+      <div>
+        <p class="mono label">Кейси</p>
+        <h2 class="h2 reveal-lines">Роботи студії</h2>
+      </div>
+      {work.length > 0 && <a href="/work/" class="link-under">Усі кейси →</a>}
+    </div>
+    <WorkGrid items={work} limit={4} />
+  </section>
+
+  {fx && <FxCompare />}
+
+  <section class="process" aria-label="Як ми працюємо">
+    <div class="process-pin">
+      <div class="process-head wrap">
+        <p class="mono label">Процес</p>
+        <h2 class="h2 reveal-lines">Пʼять кроків <em>від ідеї</em> до запуску</h2>
+      </div>
+      <div class="process-track">
+        {steps.map((s, i) => (
+          <article class="step" data-mark-wrap>
+            <Mark icon={s.icon} note={s.note} n={i + 1} />
+            <span class="step-day">{s.day}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </article>
+        ))}
+      </div>
+      <p class="process-note wrap">Терміни для бізнес-сайту і розширеного — на сторінці <a href="/pricing/">Ціни</a>. Відлік — від дня, коли ви надали матеріали.</p>
+    </div>
+  </section>
+
+
+  <section class="section wrap">
+    <div class="section-head">
+      <p class="mono label">Демо</p>
+      <h2 class="h2 reveal-lines">Спочатку дивитесь, <em>потім платите</em></h2>
+    </div>
+    <DemoBlock />
+  </section>
+
+  {fx ? <FxCalc /> : (
+  <section class="section wrap">
+    <div class="section-head row">
+      <div>
+        <p class="mono label">Пакети</p>
+        <h2 class="h2 reveal-lines">Зрозумілі ціни <em>без сюрпризів</em></h2>
+      </div>
+      <a href="/pricing/" class="link-under">Детальний прайс →</a>
+    </div>
+    <div class="price-mini">
+      {formats.map((p) => (
+        <a href="/pricing/" class="price-mini-item">
+          <span class="mono">{p.time}</span>
+          <span class="price-mini-name">{p.name}</span>
+          <span class="price-mini-price">від {p.prices[0]}</span>
+          <span class="arrow">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  )}
+
+  <section class="section numbers wrap">
+    <div class="num"><span class="num-val">&lt;2</span><span class="num-unit">с</span><p>і сторінка вже відкрита, навіть на телефоні</p></div>
+    <div class="num"><span class="num-val" data-count="100">100</span><span class="num-unit">%</span><p>сайт і код належать вам</p></div>
+    <div class="num"><span class="num-val" data-count="0">0</span><span class="num-unit">$</span><p>абонплати конструктору</p></div>
+    <div class="num"><span class="num-val">3–5</span><p>робочих днів на запуск односторінкового сайту</p></div>
+  </section>
+</Base>

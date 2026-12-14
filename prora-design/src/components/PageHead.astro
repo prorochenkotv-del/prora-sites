@@ -1,0 +1,8 @@
+---
+const { label, title } = Astro.props;
+---
+<section class="page-head wrap">
+  <p class="mono label" data-fade>{label}</p>
+  <h1 class="page-title"><Fragment set:html={title} /></h1>
+  <div class="page-lead" data-fade><slot /></div>
+</section>

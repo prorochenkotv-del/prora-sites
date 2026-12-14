@@ -1,0 +1,32 @@
+---
+// Кіноплівка: кадри їдуть стрічкою, зупиняються під курсором, по кліку фото відкривається на весь екран
+import { frames } from '../data/site.js';
+interface Props { title: string; note?: string }
+const { title, note = 'Наведіть, щоб зупинити плівку. Натисніть на кадр, щоб роздивитися фото.' } = Astro.props;
+---
+<section class="film-sec" aria-labelledby="film-h">
+  <div class="film-head">
+    <h2 id="film-h" class="split">{title}</h2>
+    <p class="muted">{note}</p>
+  </div>
+  <div class="film" data-film>
+    <div class="film-track">
+      {[0, 1].map((copy) => frames.map(([src, cap], i) => (
+        <button class="frame" type="button" data-i={i} aria-label={`Відкрити фото: ${cap}`} tabindex={copy ? -1 : 0} aria-hidden={copy ? 'true' : undefined}>
+          <span class="frame-img duo"><img src={`/img/${src.replace(".jpg", ".webp")}`} alt="" loading="lazy" /></span>
+          <span class="frame-cap">{cap}</span>
+        </button>
+      )))}
+    </div>
+  </div>
+</section>
+
+<dialog class="lb" aria-label="Фото з вечора">
+  <figure class="lb-fig">
+    <img class="lb-img" src={`/img/${frames[0][0].replace(".jpg", ".webp")}`} alt={frames[0][1]} />
+    <figcaption class="lb-cap">{frames[0][1]}</figcaption>
+  </figure>
+  <button class="lb-btn lb-prev" type="button" aria-label="Попереднє фото">←</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Наступне фото">→</button>
+  <button class="lb-btn lb-close" type="button" aria-label="Закрити">×</button>
+</dialog>

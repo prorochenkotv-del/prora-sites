@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import WorkGrid from '../../components/WorkGrid.astro';
+import { getCollection } from 'astro:content';
+
+const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Кейси" description="Портфоліо Prora Design: сайти для бізнесу послуг з дизайном студійного рівня та анімаціями." current="/work/">
+  <PageHead label="Кейси" title='<span class="line"><span>Перші роботи</span></span> <span class="line"><span><em>студії</em></span></span>'>
+    <p>Два підходи: Стандарт — готовий макет у вашому стилі, найдоступніший варіант. Індивідуальний і Преміум — дизайн з нуля.</p>
+  </PageHead>
+  <section class="section wrap">
+    <WorkGrid items={work} />
+  </section>
+</Base>

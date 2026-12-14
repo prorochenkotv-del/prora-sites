@@ -1,0 +1,26 @@
+---
+// Блок «Зазвичай / У Prora» одразу після першого екрана.
+// Хрестики й галочки «ручкою»: вигляд залежить від data-pen на <html>.
+const rows = [
+  ['Обіцяли місяць, а минуло три', 'Бізнес-сайт за 7⁠–⁠10 робочих днів, односторінковий за 3⁠–⁠5'],
+  ['Швидко — тільки по шаблону', 'Дизайн з нуля в ті самі терміни (Індивідуальний і Преміум)'],
+  ['Спілкуєтесь через менеджера', 'Пишете напряму розробнику, без менеджера'],
+  ['Правку чекаєте тиждень', 'Правки за години'],
+  ['Платите наперед і не знаєте, що отримаєте', 'Демо до оплати'],
+];
+---
+<section class="section wrap">
+  <div class="section-head">
+    <p class="mono label">Терміни</p>
+    <h2 class="h2 reveal-lines">Чому розробка сайтів затягується на місяці — <em>і як ми це прибрали</em></h2>
+  </div>
+  <div class="vs" role="table" aria-label="Раніше і тепер">
+    <div class="vs-row vs-head" role="row"><span role="columnheader">Раніше</span><span role="columnheader">Тепер</span></div>
+    {rows.map(([a, b]) => (
+      <div class="vs-row" role="row">
+        <span role="cell" class="vs-old"><svg class="pen pen-x draw" viewBox="0 0 28 28" aria-hidden="true"><path class="pen-o" d="M14.5 2.5C7 2 2.6 7.5 3 14.2c.4 6.8 5.6 11 11.6 10.9 6.4-.1 10.8-5 10.4-11.4C24.6 7.6 20 3 13 3.4" pathLength="1" /><path d="M7 7.5c3.6 3.4 9 9.6 13.6 13.4 M20.6 7c-4.4 3.8-9.4 9.4-13 14" pathLength="1" /></svg>{a}</span>
+        <span role="cell" class="vs-new"><svg class="pen pen-v draw" viewBox="0 0 28 28" aria-hidden="true"><path class="pen-o" d="M14.5 2.5C7 2 2.6 7.5 3 14.2c.4 6.8 5.6 11 11.6 10.9 6.4-.1 10.8-5 10.4-11.4C24.6 7.6 20 3 13 3.4" pathLength="1" /><path d="M6.5 14.5c2 1.6 3.8 3.6 5.4 6.2 2.6-6.4 6.6-11.6 12-16" pathLength="1" /></svg>{b}</span>
+      </div>
+    ))}
+  </div>
+</section>

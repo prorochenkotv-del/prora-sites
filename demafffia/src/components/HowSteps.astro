@@ -1,0 +1,28 @@
+---
+// Як це працює: від заявки до гри, масті замість номерів
+interface Props { img?: string; alt?: string }
+const { img = 'host-cards.jpg', alt = 'Роздаю карти ролей за ігровим столом' } = Astro.props;
+const steps = [
+  ['♣', 'Заявка', 'Залишаєте контакт на сайті або пишете мені в Telegram.'],
+  ['♠', 'Деталі', 'Узгоджуємо дату, місце, кількість гостей і формат.'],
+  ['♦', 'Підготовка', 'Привожу маски, карти ролей і все для гри.'],
+  ['♥', 'Гра', 'Близько 4 годин інтриги. Правила поясню з нуля, досвід не потрібен.'],
+];
+---
+<section id="how" class="how" aria-labelledby="how-h">
+  <figure class="how-photo duo" data-develop>
+    <img src={`/img/${img.replace(".jpg", ".webp")}`} alt={alt} loading="lazy" />
+  </figure>
+  <div>
+    <p class="small label">Як це працює</p>
+    <h2 id="how-h" class="split">Від заявки до розвʼязки</h2>
+    <ol class="steps">
+      {steps.map(([suit, h, t]) => (
+        <li data-rise>
+          <span class="num" aria-hidden="true">{suit}</span>
+          <div><h3>{h}</h3><p>{t}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

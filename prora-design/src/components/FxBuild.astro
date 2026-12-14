@@ -1,0 +1,32 @@
+---
+// Превʼю: «Сайт збирається на очах» — 5 кроків демо за 48 годин, програються самі.
+const steps = ['Година 0 — каркас: що де стоїть', 'Година 12 — тексти на своїх місцях', 'Година 24 — кольори і шрифти бренду', 'Година 36 — фото і деталі', 'Година 48 — готове демо'];
+---
+<section class="fx-build" aria-label="Як збирається демо за 48 годин">
+  <div class="fx-build-sticky">
+    <div class="wrap fx-build-grid">
+      <div class="fx-build-text">
+        <p class="mono label">Від каркаса до демо</p>
+        <h2 class="h2">Сайт <em>збирається</em> на&nbsp;очах</h2>
+        <ol class="fx-steps">{steps.map((s) => <li>{s}</li>)}</ol>
+        <p class="fx-now" aria-live="polite"></p>
+      </div>
+      <div class="fx-browser" data-step="0" aria-hidden="true">
+        <div class="fx-bar"><i></i><i></i><i></i><span>zerno.kyiv.ua</span></div>
+        <div class="fx-page">
+          <div class="fx-nav"><span class="fx-logo">Зерно</span><span class="fx-links"><b>Меню</b><b>Про нас</b><b>Контакти</b></span></div>
+          <div class="fx-hero">
+            <div class="fx-copy">
+              <h3 class="fx-t">Кава, заради якої варто прокинутися</h3>
+              <p class="fx-p">Обсмажуємо зерно щотижня. Поділ, Київ.</p>
+              <span class="fx-btn">Забронювати столик</span>
+            </div>
+            <div class="fx-photo"><span class="fx-cup"></span><span class="fx-steam"></span></div>
+          </div>
+          <div class="fx-cards"><div><b>Еспресо</b><s></s></div><div><b>Фільтр</b><s></s></div><div><b>Десерти</b><s></s></div></div>
+        </div>
+        <span class="fx-done">✓ Демо готове</span>
+      </div>
+    </div>
+  </div>
+</section>

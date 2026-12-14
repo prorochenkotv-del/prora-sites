@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import PriceBill from '../components/PriceBill.astro';
+import HowSteps from '../components/HowSteps.astro';
+import Faq from '../components/Faq.astro';
+
+const title = 'Мафія на день народження в Києві — ведучий Артур, DE.MAFFFIA';
+const description =
+  'День народження з грою «Мафія» в Києві та області: маски, детективна інтрига і роль на вибір для іменинника. Вдома, в ресторані чи лофті.';
+
+const inc = [
+  ['♠', 'Іменинник обирає роль заздалегідь'],
+  ['♣', 'Маски і карти ролей для всіх гостей'],
+  ['♦', 'Вдома, в ресторані чи лофті'],
+  ['♥', 'Правила поясню з нуля, грати зможуть усі'],
+];
+
+const factors: [string, string, string][] = [
+  ['Гості', 'скільки друзів', 'Організую гру так, щоб ніхто не сидів без діла.'],
+  ['Тривалість', 'близько 4 год', 'Можна коротше, якщо у вас ще торт і танці.'],
+  ['Локація', 'Київ / область', 'Вдома, в ресторані чи лофті. За містом додається дорога.'],
+  ['Дата', 'ваша', 'Вихідні та свята бронюють заздалегідь.'],
+];
+
+const faq: [string, string][] = [
+  ['Можна грати вдома?', 'Так. Потрібен стіл і місце, щоб усі сіли разом. Маски і карти привожу я.'],
+  ['Іменинник справді може обрати роль?', 'Так. Скажіть мені заздалегідь, і потрібна роль дістанеться саме йому.'],
+  ['Гості ніколи не грали. Це проблема?', 'Ні. Пояснюю правила на початку, і вже за перше коло всі розуміють, що робити.'],
+  ['Скільки триває гра?', 'Зазвичай близько 4 годин, але підлаштуюся під ваше свято.'],
+];
+---
+<Base title={title} description={description} path="/den-narodzhennia" image="g-party.jpg">
+  <section class="hero page-hero bday-hero" data-spot>
+    <div class="hero-spot" aria-hidden="true"></div>
+    <figure class="hero-photo duo" data-spotlight>
+      <img src="/img/g-masks.webp" alt="Друзі з масками на дні народження" width="280" height="373" fetchpriority="high" />
+    </figure>
+    <div class="hero-copy">
+      <h1>
+        <span class="line"><span>День народження</span></span>
+        <span class="line"><span>з <em data-scramble>мафією</em></span></span>
+        <span class="h1-sub" data-fade>Детектив замість звичайного застілля</span>
+      </h1>
+      <p class="lead" data-fade>Друзі в масках, підозри, зізнання і купа фото. А іменинник може заздалегідь обрати собі роль.</p>
+      <div class="actions" data-fade>
+        <a href="#book" class="btn magnetic" data-format="День народження">Дізнатися ціну</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gift" aria-labelledby="gift-h">
+    <div class="gift-card">
+      <button class="card card-big" type="button" aria-pressed="false" aria-label="Відкрити карту іменинника">
+        <span class="card-inner">
+          <span class="card-face card-back" aria-hidden="true">
+            <span class="small">DE.MAFFFIA</span>
+            <span class="q">?</span>
+            <span class="small">Карта іменинника</span>
+          </span>
+          <span class="card-face card-front">
+            <span class="small side">Іменинник</span>
+            <span class="suit" aria-hidden="true">♛</span>
+            <span class="role">Дон</span>
+            <span class="role-text">Або комісар. Або мирний житель, який усіх перехитрить. Вирішуєте ви.</span>
+          </span>
+        </span>
+      </button>
+      <p class="muted gift-hint">Натисніть на карту</p>
+    </div>
+    <div>
+      <h2 id="gift-h" class="split">Іменинник обирає роль</h2>
+      <p class="lead">
+        Хочете, щоб цього разу іменинник був Доном мафії? Або комісаром, який усіх викриє? Скажіть мені заздалегідь, і роль дістанеться саме йому.
+      </p>
+      <ul class="bday-inc">
+        {inc.map(([s, t]) => <li><span aria-hidden="true">{s}</span>{t}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <PriceBill factors={factors} />
+  <HowSteps img="g-party.jpg" alt="Вечірня гра в мафію в ресторані" />
+  <Faq items={faq} />
+</Base>

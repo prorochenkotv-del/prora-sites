@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import Filmstrip from '../components/Filmstrip.astro';
+import { tg } from '../data/site.js';
+
+const title = 'Мафія на корпоратив у Києві — DE.MAFFFIA, ведучий Артур';
+const description =
+  'Я Артур, веду гру «Мафія» на корпоративах, тімбілдингах і днях народження в Києві та області. 5 років, понад 200 ігор. Маски і карти ролей привожу з собою.';
+
+
+const roles = [
+  { suit: '♣', name: 'Мирний житель', side: 'Місто', text: 'Більшість за столом. Удень шукає мафію логікою, інтуїцією і чужими помилками.' },
+  { suit: '♠', name: 'Мафія', side: 'Мафія', text: 'Уночі обирає жертву, вдень переконливо грає невинного. Головне — не видати себе.' },
+  { suit: '♛', name: 'Дон', side: 'Мафія', text: 'Голова мафії. Щоночі шукає комісара, щоб прибрати його першим.' },
+  { suit: '♦', name: 'Комісар', side: 'Місто', text: 'Щоночі перевіряє одного гравця. Знає правду, але має переконати в ній інших.' },
+  { suit: '♥', name: 'Лікар', side: 'Місто', text: 'Щоночі рятує одного гравця. Вгадав — і місто ранком нікого не втратило.' },
+];
+
+const formats = [
+  { name: 'Корпоратив', tag: 'Відпочинок', text: 'Без тренінгів і висновків. Просто вечір, після якого колеги ще тиждень згадують, хто кого так спритно обдурив.', href: '/korporatyv' },
+  { name: 'Тімбілдинг', tag: 'Командна робота', text: 'Гра показує, хто веде за собою, хто переконує і хто не втрачає спокою. А після гри ми разом це розбираємо.', href: '/timbilding' },
+  { name: 'День народження', tag: 'Свято', text: 'Маски, підозри і жодного нудного тосту. Іменинник може заздалегідь обрати собі роль.', href: '/den-narodzhennia' },
+];
+
+const marquee = ['Корпоративи', 'Тімбілдинги', 'Дні народження', 'Київ і область', 'Маски і карти з мене'];
+---
+<Base title={title} description={description} path="/" loader>
+  <section class="hero" data-spot>
+    <div class="hero-bg" aria-hidden="true">MAFFFIA</div>
+    <div class="hero-spot" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <p class="small label" data-fade>Київ і область · корпоративи · тімбілдинги · дні народження</p>
+      <h1>
+        <span class="line"><span>Хтось за цим</span></span>
+        <span class="line"><span>столом — <em data-scramble>мафія</em></span></span>
+        <span class="h1-sub" data-fade>Я Артур, ведучий гри «Мафія»</span>
+      </h1>
+      <p class="lead" data-fade>
+        Я не граю замість вас і не стою осторонь з мікрофоном. Весь вечір я поруч: тримаю темп, чую кожного і жартую рівно
+        стільки, скільки треба. Навіть ті, хто прийшов «просто подивитися», за пів години вже доводять, що вони не мафія.
+      </p>
+      <div class="actions" data-fade>
+        <a href="#book" class="btn magnetic">Забронювати вечір</a>
+        <a href="/pro-mene" class="link">Познайомитися →</a>
+      </div>
+    </div>
+    <figure class="hero-photo evidence" data-evidence>
+      <span class="evidence-img duo">
+        <img src="/img/host-masks.webp" alt="Я, Артур, у капелюсі серед чорних масок" width="693" height="588" fetchpriority="high" />
+      </span>
+      <span class="stamp" aria-hidden="true">Справа № 001</span>
+      <figcaption class="ev-tag">Ведучий: Артур</figcaption>
+    </figure>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {[0, 1].map(() => marquee.map((m) => <span>{m}<i>✦</i></span>))}
+    </div>
+  </div>
+
+  <section class="manifesto" aria-label="Про гру">
+    <span class="manifesto-bg duo" aria-hidden="true"><img src="/img/g-table.webp" alt="" loading="lazy" /></span>
+    <p class="scrub">
+      Мафія не про картки. Вона про людей, які за один вечір дізнаються одне про одного більше, ніж за рік в офісі.
+    </p>
+  </section>
+
+  <section class="meet" aria-labelledby="meet-h">
+    <figure class="meet-photo duo" data-spotlight>
+      <img src="/img/host-cards.webp" alt="Роздаю карти ролей за ігровим столом" width="705" height="893" loading="lazy" />
+    </figure>
+    <div class="meet-copy">
+      <p class="small label">Про мене</p>
+      <h2 id="meet-h" class="split">Ведучий, якого не помічаєш</h2>
+      <p class="lead">
+        Правила пояснюю за кілька хвилин, без папірців. Далі я поруч: ловлю настрій столу, підкидаю інтригу там, де вона
+        потрібна, і даю кожному його момент. Ви граєте, а я стежу, щоб гра жила до останньої ночі.
+      </p>
+      <div class="clip-wrap" data-clip>
+        <article class="clip" aria-label="Газетна вирізка про ведучого">
+          <p class="clip-mast"><span>DE.MAFFFIA</span><span>Хроніка</span></p>
+          <h3 class="clip-head">Пʼять років за столом мафії</h3>
+          <div class="clip-cols">
+            <p><b>200+</b> ігор: корпоративи, тімбілдинги і дні народження.</p>
+            <p><b>Київ</b> і вся область: приїжджаю туди, де зібралася ваша компанія.</p>
+          </div>
+        </article>
+      </div>
+      <a href="/pro-mene" class="link">Як я веду гру →</a>
+    </div>
+  </section>
+
+
+  <section id="roles" class="roles" aria-labelledby="roles-h">
+    <div class="roles-head">
+      <div>
+        <p class="small label">Ролі</p>
+        <h2 id="roles-h" class="split">Яка роль дістанеться вам?</h2>
+      </div>
+      <p class="muted">Наведіть або натисніть на карту, щоб відкрити роль.</p>
+    </div>
+    <ul class="cards">
+      {roles.map((r, i) => (
+        <li>
+          <button class="card" type="button" aria-pressed="false" aria-label={`Відкрити карту: ${r.name}`} style={`--i:${i}`}>
+            <span class="card-inner">
+              <span class="card-face card-back" aria-hidden="true">
+                <span class="small">DE.MAFFFIA</span>
+                <span class="q">?</span>
+                <span class="small">Ваша роль</span>
+              </span>
+              <span class="card-face card-front">
+                <span class="small side">{r.side}</span>
+                <span class="suit" aria-hidden="true">{r.suit}</span>
+                <span class="role">{r.name}</span>
+                <span class="role-text">{r.text}</span>
+              </span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="formats" class="formats" aria-labelledby="formats-h">
+    <p class="small label">Формати</p>
+    <h2 id="formats-h" class="split">Оберіть свій вечір</h2>
+    <div class="stack">
+      {formats.map((f, i) => (
+        <article class="format" style={`--n:${i}`}>
+          <div>
+            <p class="small tag">{f.tag}</p>
+            <h3>{f.name}</h3>
+          </div>
+          <div class="format-body">
+            <p>{f.text}</p>
+            <p class="price">Ціна за запитом</p>
+            <a href={f.href} class="link">Детальніше →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Filmstrip title="З наших вечорів" />
+</Base>

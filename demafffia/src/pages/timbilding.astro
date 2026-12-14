@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import PriceBill from '../components/PriceBill.astro';
+import HowSteps from '../components/HowSteps.astro';
+import Faq from '../components/Faq.astro';
+
+const title = 'Тімбілдинг з мафією в Києві — ведучий Артур, DE.MAFFFIA';
+const description =
+  'Тімбілдинг через гру «Мафія» в Києві та області: довіра, лідерство і рішення під тиском, а після гри розбір, хто як себе проявив. Ведучий Артур.';
+
+const skills = [
+  ['Довіра', 'Кому ви вірите і чому? За столом швидко видно, хто вміє слухати, сперечатися і домовлятися.'],
+  ['Лідерство', 'Хтось бере ініціативу, хтось переконує інших. Гра за кілька кіл показує, хто веде за собою.'],
+  ['Рішення під тиском', 'Часу мало, інформації ще менше. Хто тримає спокій і чітку думку, коли все проти нього?'],
+];
+
+const debrief = [
+  'Хто першим узяв ініціативу',
+  'Кому команда повірила і чому',
+  'Де не вистачило довіри чи уважності',
+  'Що з цього можна взяти в роботу',
+];
+
+const factors: [string, string, string][] = [
+  ['Гості', 'скільки вас', 'Велику команду організую так, щоб кожен був у грі, а не чекав своєї черги.'],
+  ['Тривалість', 'гра + розбір', 'Близько 4 годин разом з розбором після гри.'],
+  ['Локація', 'Київ / область', 'Офіс, лофт чи заміська база. За містом додається дорога.'],
+  ['Дата', 'ваша', 'Будні чи вихідні, як зручно команді.'],
+];
+
+const faq: [string, string][] = [
+  ['Чим тімбілдинг відрізняється від корпоративу?', 'Корпоратив для відпочинку і настрою. Тімбілдинг для команди: після гри ми розбираємо, хто як себе проявив і що це означає для вашої роботи.'],
+  ['Розбір буде неприємним для когось?', 'Ні. Говоримо про ходи в грі, а не про людей. Атмосфера дружня, ніхто не почувається винним.'],
+  ['Ніхто з нас ще не грав. Це проблема?', 'Ні. Пояснюю правила на початку, і вже за перше коло всі розуміють, що робити.'],
+  ['Що потрібно від вас?', 'Тільки місце і команда. Маски, карти і все для гри привожу я.'],
+];
+---
+<Base title={title} description={description} path="/timbilding" image="g-team.jpg">
+  <section class="hero page-hero" data-spot>
+    <div class="hero-spot" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1>
+        <span class="line"><span>Тімбілдинг</span></span>
+        <span class="line"><span>за столом <em data-scramble>мафії</em></span></span>
+        <span class="h1-sub" data-fade>Гра, після якої видно, як працює ваша команда</span>
+      </h1>
+      <p class="lead" data-fade>
+        Корпоратив, щоб відпочити. Тімбілдинг, щоб краще працювати разом. За кілька кіл мафії стає зрозуміло, хто веде за собою,
+        хто вміє переконати і хто тримає спокій.
+      </p>
+      <div class="actions" data-fade>
+        <a href="#book" class="btn magnetic" data-format="Тімбілдинг">Дізнатися ціну</a>
+      </div>
+    </div>
+    <figure class="hero-photo duo" data-spotlight>
+      <img src="/img/g-team.webp" alt="Команда після гри в мафію" width="279" height="373" fetchpriority="high" />
+    </figure>
+  </section>
+
+  <section class="why" aria-labelledby="why-h">
+    <h2 id="why-h" class="split">Що прокачує гра</h2>
+    <div class="board" data-board>
+      {skills.map(([h, t], i) => (
+        <article class="note" style={`--r:${[-3, 2.5, -1.5][i]}deg`}>
+          <span class="pin" aria-hidden="true"></span>
+          <h3>{h}</h3>
+          <p>{t}</p>
+        </article>
+      ))}
+      <svg class="board-string" aria-hidden="true"><path d="" /></svg>
+    </div>
+  </section>
+
+  <section class="debrief-sec" aria-labelledby="debrief-h">
+    <div class="debrief-copy">
+      <h2 id="debrief-h" class="split">А після гри розбір</h2>
+      <p class="lead">
+        Коротко і на живих прикладах з вашої гри, без лекцій. Команда бачить себе збоку і забирає з собою кілька простих висновків.
+      </p>
+    </div>
+    <div class="debrief" data-debrief>
+      <p class="debrief-title">Розбір гри</p>
+      <ul>
+        {debrief.map((x) => <li><span class="tick" aria-hidden="true"></span>{x}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <PriceBill factors={factors} />
+  <HowSteps img="g-table.jpg" alt="Команда грає в мафію в офісі" />
+  <Faq items={faq} />
+</Base>
