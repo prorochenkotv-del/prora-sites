@@ -121,8 +121,8 @@ h2{font-size:clamp(34px,5vw,64px)}
 .tabs button.on{background:var(--ink);color:var(--bg);box-shadow:none}
 .stage{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;height:clamp(380px,48vw,620px)}
 .stage figure{position:relative;overflow:hidden;background:var(--bg2)}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 100%);transform:scale(1.08);transition:clip-path 1.5s var(--ease-io),transform 1.9s var(--ease)}
-.stage img.show{clip-path:inset(0);transform:scale(1)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 100%);-webkit-clip-path:inset(0 0 0 100%);transform:scale(1.08);transition:clip-path 1s cubic-bezier(.22,1,.36,1),-webkit-clip-path 1s cubic-bezier(.22,1,.36,1),transform 1.4s var(--ease)}
+.stage img.show{clip-path:inset(0);-webkit-clip-path:inset(0);transform:scale(1)}
 .stage figcaption{position:absolute;left:14px;bottom:12px;z-index:2;font-size:12px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 @media(max-width:800px){.stage{grid-template-columns:1fr 1fr;height:auto}.stage figure{aspect-ratio:4/5}.stage figure:first-child{grid-column:1/-1;aspect-ratio:4/3}}
 
@@ -906,20 +906,29 @@ const ROOMS=[
   [['b11','Проєкт 02'],['c11','Проєкт 03'],['a10','Проєкт 01']],
 ];
 const figs=$$('#stage figure');
+let roomSeq=0, roomCur=-1, roomPre=false;
+function roomImg(f,k,cap){const img=new Image();img.sizes=Math.ceil(f.getBoundingClientRect().width||400)+'px';img.srcset=SS(k);img.src=I[k];img.alt=cap||'';return img}
+function preloadRooms(){if(roomPre)return;roomPre=true;ROOMS.forEach(R=>R.forEach(([k],i)=>{const im=roomImg(figs[i],k);im.decode&&im.decode().catch(()=>{})}))}
 function showRoom(r){
+  if(r===roomCur)return; roomCur=r; const seq=++roomSeq;
   $$('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.r===r));
   ROOMS[r].forEach(([k,cap],i)=>{
-    const f=figs[i], img=new Image();
-    img.sizes=Math.ceil(f.getBoundingClientRect().width||400)+'px'; img.srcset=SS(k); img.src=I[k]; img.alt=cap;
+    const f=figs[i];
+    /* прибрати недопоказані фото попереднього кліку, лишити одне видиме знизу */
+    const shown=[...f.querySelectorAll('img.show')];
+    f.querySelectorAll('img:not(.show)').forEach(o=>o.remove());
+    shown.slice(0,-1).forEach(o=>o.remove());
+    const img=roomImg(f,k,cap);
+    if(img.animate)img.style.transition='none';
     f.appendChild(img);
     let c=f.querySelector('figcaption'); if(!c){c=document.createElement('figcaption');f.appendChild(c)} c.textContent=cap;
     f.appendChild(c);
-    Promise.race([img.decode?img.decode():Promise.resolve(),new Promise(r=>setTimeout(r,400))]).catch(()=>{}).then(()=>setTimeout(()=>requestAnimationFrame(()=>img.classList.add('show')),40+i*140));
-    const old=[...f.querySelectorAll('img')].slice(0,-1);
-    setTimeout(()=>old.forEach(o=>o.remove()),2100);
+    void getComputedStyle(img).clipPath; void img.offsetWidth; /* Safari: зафіксувати стартовий стан, щоб анімація спрацювала */
+    Promise.race([img.decode?img.decode():Promise.resolve(),new Promise(r=>setTimeout(r,250))]).catch(()=>{}).then(()=>{if(seq!==roomSeq)return;setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(seq!==roomSeq)return;img.classList.add('show');if(img.animate)img.animate([{clipPath:'inset(0 0 0 100%)',webkitClipPath:'inset(0 0 0 100%)',transform:'scale(1.08)',opacity:0},{opacity:1,offset:.3},{clipPath:'inset(0 0 0 0)',webkitClipPath:'inset(0 0 0 0)',transform:'scale(1)',opacity:1}],{duration:1000,easing:'cubic-bezier(.22,1,.36,1)'});setTimeout(()=>{if(seq===roomSeq)[...f.querySelectorAll('img')].filter(o=>o!==img).forEach(o=>o.remove())},1300)})),30+i*90)});
   });
+  if(!roomPre)setTimeout(preloadRooms,1200);
 }
-$$('#tabs button').forEach(b=>b.onclick=()=>showRoom(+b.dataset.r));
+$$('#tabs button').forEach(b=>b.onclick=()=>{$('#stage').classList.add('ready');showRoom(+b.dataset.r)});
 
 /* проєкти */
 const PROJ=[
@@ -1082,6 +1091,9 @@ $('#board').addEventListener('mousemove',e=>{if(innerWidth<800)return;const r=e.
 const HERO={a:['b06','Проєкт 02']};
 renderProjects(); boardIO.observe($('#board'));
 runIntro();
+
+/* мова за браузером: укр/рос — українська, решта — англійська */
+try{const ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'uk'];if(!ls.some(l=>/^(uk|ru)/i.test(l)))setLang('en')}catch(e){}
 </script>
 
 </body>
