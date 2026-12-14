@@ -14,6 +14,7 @@
 | Папка | Проект Vercel | Ссылка |
 |---|---|---|
 | tomkin-demo | tomkin-demo | tomkin-demo.vercel.app |
+| interior-studio-demo | interior-studio-demo | interior-studio-demo.vercel.app, обезличенная копия tomkin для рассылки (фото Unsplash) |
 | prora-design | prora-design (пока без Git) | proradesign.com, боевой сайт студии |
 | demafffia | demafffia (пока без Git) | demafffia.vercel.app, сайт Артура (мафия) |
 
