@@ -60,6 +60,7 @@ h2{font-size:clamp(34px,5vw,64px)}
 .hdr .wrap{display:flex;align-items:center;gap:28px;height:72px}
 .logo{font-family:var(--fb);font-weight:600;font-size:20px;letter-spacing:-.02em;text-decoration:none;text-transform:lowercase}
 .logo span{font-weight:400;color:var(--mute)}
+.logo em{font-style:normal}
 .nav{display:flex;gap:26px;margin-left:auto;font-size:15px}
 .nav a{text-decoration:none;color:var(--mute);transition:color .5s var(--ease)}
 .nav a:hover{color:var(--ink)}
@@ -368,7 +369,9 @@ footer a{text-decoration:none;margin-right:18px}
 [data-hero="3"] .hero-img{height:min(42svh,480px)}
 [data-hero="3"] .hs.l{height:min(24svh,280px)}
 [data-hero="3"] .hs.r{height:min(30svh,340px)}
+.hero-cap{white-space:nowrap}
 @media(max-width:900px){[data-hero="3"] .aw-top{font-size:18px;gap:10px;margin-bottom:14px}[data-hero="3"] .hero-img{height:30svh}[data-hero="3"] .hs.l,[data-hero="3"] .hs.r{height:13svh}}
+@media(max-width:600px){[data-hero="3"] .hero{grid-template-columns:.7fr 2fr .7fr}[data-hero="3"] .hero-img{height:34svh}[data-hero="3"] .hs.l,[data-hero="3"] .hs.r{height:12svh}}
 
 /* говорящий человек */
 .speaker{display:flex;align-items:center;gap:18px;margin-bottom:28px}
@@ -700,7 +703,7 @@ main>section>.wrap{position:relative;z-index:1}
 
 <header class="hdr" id="hdr">
   <div class="wrap">
-    <a class="logo" href="#top">ваша <span>студія</span></a>
+    <a class="logo" href="#top"><em data-en="your">ваша</em> <span data-en="studio">студія</span></a>
     <nav class="nav">
       <a href="#projects" data-en="Projects">Проєкти</a>
       <a href="#rooms" data-en="Rooms">Кімнати</a>
@@ -735,7 +738,7 @@ main>section>.wrap{position:relative;z-index:1}
       <img id="heroImg" src="https://images.unsplash.com/photo-1721738859153-671025b89c56?auto=format&fit=crop&w=1200&q=80" srcset="https://images.unsplash.com/photo-1721738859153-671025b89c56?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1721738859153-671025b89c56?auto=format&fit=crop&w=1200&q=80 1500w" sizes="(max-width:900px) 36vw, 460px" fetchpriority="high" alt="Спальня в теплих тонах, проєкт Проєкт 02" width="1500" height="1875">
       <div class="curtain l"></div><div class="curtain r"></div>
       <div class="hero-plan" aria-hidden="true"><svg viewBox="0 0 600 400"><rect class="thick" pathLength="1" x="10" y="10" width="580" height="380"/><path class="thick" pathLength="1" d="M250 10 V160 M250 220 V390 M10 250 H120 M170 250 H250 M420 10 V120 M420 175 V260 H590"/><path pathLength="1" d="M250 160 A60 60 0 0 1 310 220 M120 250 A50 50 0 0 0 170 300"/><rect pathLength="1" x="40" y="40" width="120" height="150"/><rect pathLength="1" x="290" y="300" width="200" height="60" rx="6"/><circle pathLength="1" cx="335" cy="95" r="42"/><rect pathLength="1" x="440" y="30" width="130" height="36"/></svg></div>
-      <div class="hero-cap" id="heroCap">Проєкт 02</div>
+      <div class="hero-cap" id="heroCap" data-en="Project 02">Проєкт 02</div>
     </div>
   </section>
 
@@ -855,7 +858,7 @@ main>section>.wrap{position:relative;z-index:1}
       </div>
       <div class="rv">
         <div class="chat" id="chat">
-          <div class="chat-hd"><span class="av" id="chatAv">в</span><div><b>ваша студія</b><small id="chatSt" data-en="online">онлайн</small></div></div>
+          <div class="chat-hd"><span class="av" id="chatAv" data-en="y">в</span><div><b data-en="your studio">ваша студія</b><small id="chatSt" data-en="online">онлайн</small></div></div>
           <div class="chat-body" id="chatBody" aria-live="polite"></div>
           <div class="chat-in" id="chatIn"></div>
         </div>
@@ -885,6 +888,7 @@ const UX={"b01": "photo-1721613882044-39c10afb8012", "b02": "photo-1721743142231
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let lang='uk';
 const t=(uk,en)=>lang==='en'?en:uk;
+const PN=n=>lang==='en'?n.replace('Проєкт','Project'):n;
 
 /* язык */
 function setLang(l){
@@ -894,6 +898,7 @@ function setLang(l){
     el.textContent=l==='en'?el.dataset.en:el.dataset.uk;
   });
   $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  $$('#stage figcaption').forEach(c=>{if(c.dataset.uk)c.textContent=PN(c.dataset.uk)});
   renderProjects(); calc(); if(spStarted){spRun++;splitSay();$$('#spk .w').forEach(w=>w.classList.add('on'));$('#spk').classList.remove('talking');mouth($('#spMouth'),false)} if(chatStarted)startChat(); $('#aOut').textContent=$('#area').value+(l==='en'?' m²':' м²');
 }
 $$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
@@ -908,7 +913,7 @@ const ROOMS=[
 ];
 const figs=$$('#stage figure');
 let roomSeq=0, roomCur=-1, roomPre=false;
-function roomImg(f,k,cap){const img=new Image();img.sizes=Math.ceil(f.getBoundingClientRect().width||400)+'px';img.srcset=SS(k);img.src=I[k];img.alt=cap||'';return img}
+function roomImg(f,k,cap){const img=new Image();img.sizes=Math.ceil(f.getBoundingClientRect().width||400)+'px';img.srcset=SS(k);img.src=I[k];img.alt=PN(cap||'');return img}
 function preloadRooms(){if(roomPre)return;roomPre=true;ROOMS.forEach(R=>R.forEach(([k],i)=>{const im=roomImg(figs[i],k);im.decode&&im.decode().catch(()=>{})}))}
 function showRoom(r){
   if(r===roomCur)return; roomCur=r; const seq=++roomSeq;
@@ -922,7 +927,7 @@ function showRoom(r){
     const img=roomImg(f,k,cap);
     if(img.animate)img.style.transition='none';
     f.appendChild(img);
-    let c=f.querySelector('figcaption'); if(!c){c=document.createElement('figcaption');f.appendChild(c)} c.textContent=cap;
+    let c=f.querySelector('figcaption'); if(!c){c=document.createElement('figcaption');f.appendChild(c)} c.dataset.uk=cap; c.textContent=PN(cap);
     f.appendChild(c);
     void getComputedStyle(img).clipPath; void img.offsetWidth; /* Safari: зафіксувати стартовий стан, щоб анімація спрацювала */
     Promise.race([img.decode?img.decode():Promise.resolve(),new Promise(r=>setTimeout(r,250))]).catch(()=>{}).then(()=>{if(seq!==roomSeq)return;setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{if(seq!==roomSeq)return;img.classList.add('show');if(img.animate)img.animate([{clipPath:'inset(0 0 0 100%)',webkitClipPath:'inset(0 0 0 100%)',transform:'scale(1.08)',opacity:0},{opacity:1,offset:.3},{clipPath:'inset(0 0 0 0)',webkitClipPath:'inset(0 0 0 0)',transform:'scale(1)',opacity:1}],{duration:1000,easing:'cubic-bezier(.22,1,.36,1)'});setTimeout(()=>{if(seq===roomSeq)[...f.querySelectorAll('img')].filter(o=>o!==img).forEach(o=>o.remove())},1300)})),30+i*90)});
@@ -939,8 +944,8 @@ const PROJ=[
 ];
 function renderProjects(){
   $('#proj').innerHTML=PROJ.map((p,i)=>`<button class="card rv in" data-i="${i}">
-    <div class="ph"><img src="${I[p.img[0]]}" srcset="${SS(p.img[0])}" sizes="auto, (max-width:900px) 80vw, 400px" alt="${p.n}" loading="lazy"><img src="${I[p.img[1]]}" srcset="${SS(p.img[1])}" sizes="auto, (max-width:900px) 80vw, 400px" alt="" loading="lazy"><span class="more">${t('Дивитися проєкт','View project')} · ${p.img.length}</span></div>
-    <h3>${p.n}</h3><p>${t(p.uk,p.en)}</p></button>`).join('');
+    <div class="ph"><img src="${I[p.img[0]]}" srcset="${SS(p.img[0])}" sizes="auto, (max-width:900px) 80vw, 400px" alt="${PN(p.n)}" loading="lazy"><img src="${I[p.img[1]]}" srcset="${SS(p.img[1])}" sizes="auto, (max-width:900px) 80vw, 400px" alt="" loading="lazy"><span class="more">${t('Дивитися проєкт','View project')} · ${p.img.length}</span></div>
+    <h3>${PN(p.n)}</h3><p>${t(p.uk,p.en)}</p></button>`).join('');
   $$('.card').forEach(c=>{
     let tm,k=1; const imgs=c.querySelectorAll('.ph img'), P=PROJ[+c.dataset.i];
     c.onmouseenter=()=>{tm=setInterval(()=>{k=(k+1)%P.img.length;imgs[1].style.opacity=0;setTimeout(()=>{imgs[1].srcset=SS(P.img[k]);imgs[1].src=I[P.img[k]];imgs[1].style.opacity=1},450)},1600);imgs[1].style.opacity=1};
@@ -950,7 +955,7 @@ function renderProjects(){
 }
 let lbP=0,lbK=0;
 function openLb(p,k){lbP=p;lbK=k;$('#lb').classList.add('open');drawLb();document.body.style.overflow='hidden'}
-function drawLb(){const P=PROJ[lbP];lbK=(lbK+P.img.length)%P.img.length;$('#lbi').src=I[P.img[lbK]];$('#lbi').alt=P.n;$('#lbc').textContent=`${P.n} · ${lbK+1} / ${P.img.length}`}
+function drawLb(){const P=PROJ[lbP];lbK=(lbK+P.img.length)%P.img.length;$('#lbi').src=I[P.img[lbK]];$('#lbi').alt=PN(P.n);$('#lbc').textContent=`${PN(P.n)} · ${lbK+1} / ${P.img.length}`}
 function closeLb(){$('#lb').classList.remove('open');document.body.style.overflow=''}
 $('#lbx').onclick=closeLb; $('#lbp').onclick=()=>{lbK--;drawLb()}; $('#lbn').onclick=()=>{lbK++;drawLb()};
 $('#lb').onclick=e=>{if(e.target.id==='lb')closeLb()};
