@@ -193,3 +193,4 @@
   .mk-new { animation: none; }
 }
 .sk-step[hidden], .sk-done[hidden] { display: none }
+.sk-count { font-size: 14px; margin: 4px 0 0; }

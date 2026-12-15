@@ -141,6 +141,7 @@ const accents = [
             <label class="chip"><input type="checkbox" name="blocks" value={id} data-label={label} checked={on} /><span>{label}</span></label>
           ))}
         </div>
+        <p class="sk-count muted" id="sk-count" aria-live="polite"></p>
       </fieldset>
 
       <fieldset class="sk-step">
@@ -191,9 +192,15 @@ const accents = [
     const other = form.querySelector('.sk-other');
     const val = (n) => form.querySelector(`input[name="${n}"]:checked`);
     const price = document.getElementById('sk-price');
-    // Перший екран і контакти є завжди; лендинг — до 8 блоків разом з ними
-    const count = () => form.querySelectorAll('input[name="blocks"]:checked').length + 2;
+    // Перший екран і контакти є завжди; форма заявки живе в контактах і окремим блоком не рахується.
+    // Лендинг — до 8 блоків разом з першим екраном і контактами.
+    const counter = document.getElementById('sk-count');
+    const count = () => form.querySelectorAll('input[name="blocks"]:checked:not([value="form"])').length + 2;
     const setPrice = () => {
+      const n = count();
+      counter.textContent = n > 8
+        ? `Блоків: ${n}. Це вже більше, ніж лендинг (до 8).`
+        : `Блоків: ${n} з 8 для лендингу (з першим екраном і контактами).`;
       price.textContent = count() > 8
         ? 'Це вже сайт компанії: від $900 (Базовий) / від $1\u00a0500 (Індивідуальний).'
         : 'Такий сайт: від $500 (Базовий) / від $900 (Індивідуальний). Демо головної — до оплати.';
