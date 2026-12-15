@@ -31,7 +31,7 @@ const LX=D?OX-PW:OX;live.style.left=LX+'px';live.style.top=OY+'px';live.style.wi
 const short=D?'':(PH<540?' h740':'')+(PH<480?' h680':'');
 pgw.forEach(w=>{w.className='kk pgw '+(D?'d':'m')+short;w.style.width=PW+'px';w.style.height=PH+'px';w.style.setProperty('--vh',(VH/100).toFixed(2)+'px');w.style.setProperty('--vw',(VW/100).toFixed(2)+'px')});
 // spine shading over the live pages = the same smoothstep the shader applies
-const spn=[];if(D){const st=[];for(let k=0;k<=8;k++){const t=k/8,sm=t*t*(3-2*t);st.push(`rgba(0,0,0,${(.22*(1-sm)).toFixed(4)}) ${(t*7).toFixed(2)}%`)}
+const spn=[];if(D){const st=[];for(let k=0;k<=8;k++){const t=k/8,sm=t*t*(3-2*t);st.push(`rgba(0,0,0,${(.28*(1-sm)).toFixed(4)}) ${(t*9).toFixed(2)}%`)}
  for(const side of [0,1]){const e=document.createElement('div');e.className='spn';e.style.width=PW+'px';e.style.left=side?PW+'px':'0';e.style.background=`linear-gradient(${side?'to right':'to left'},${st.join(',')})`;live.appendChild(e);spn.push(e)}}
 // table props
 if(D){tabs.style.left=(OX+PW)+'px';tabs.style.top=Math.round(OY+PH*.08)+'px';rec.style.left=(OX+PW-30)+'px';rec.style.top=Math.round(OY+PH*.82)+'px';
@@ -106,7 +106,7 @@ void main(){if(uClip>.5&&vX<-.5)discard;vec4 c;
  else c=texture2D(uT,gl_FrontFacing?vUv:vec2(1.-vUv.x,vUv.y));
  float sh=vSh;
  if(uShad>.5){vec2 p=vec2(uX0+vUv.x*uW,vUv.y*uH);float d=dot(p-uP,uN);if(d>uR*.6)sh*=1.-.45*uF*exp(-(d-uR*.6)/(uW*.12));}
- if(uSpine>.5){float x=abs(uX0+vUv.x*uW);sh*=mix(.78,1.,smoothstep(0.,uW*.07,x));}
+ if(uSpine>.5){float x=abs(uX0+vUv.x*uW);sh*=mix(.72,1.,smoothstep(0.,uW*.09,x));}
  gl_FragColor=vec4(c.rgb*sh+vGl,1.);}`;
 let prog,cntIdx,tex=[],L={},FACE_BACK,FACE_FRONT;
 function shd(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
@@ -180,9 +180,15 @@ let PARK_C=0;
 // shadow box = the pages that lie on the table; set once per state, during a turn only transform changes
 let SH=[0,1];
 function placeShadow(){const x0=D?(back(s-1)>=0?OX-PW:OX):OX,x1=D?(front(s)<N?OX+PW:OX):OX+PW;SH=[x0,x1-x0];
- shadowEl.style.transform='';shadowEl.style.left=x0+'px';shadowEl.style.top=OY+'px';shadowEl.style.width=(x1-x0)+'px';shadowEl.style.height=PH+'px'}
+ shadowEl.style.transform='';shadowEl.style.left=x0+'px';shadowEl.style.top=OY+'px';shadowEl.style.width=(x1-x0)+'px';shadowEl.style.height=PH+'px';placeStack()}
+// page block thickness: edges of the sheets peek out under the pages (left grows as you read, right melts)
+const stk=$('#stk'),stL=stk.querySelector('.sl'),stR=stk.querySelector('.sr'),STK=D?10:6;
+function edges(n,sx,cover){const o=[];for(let k=1;k<=n;k++){const c=cover&&k===1?'#3a3532':k===n?'#a99f95':(k%2?'#d6cdc3':'#f6f1ec');o.push(`${(sx*k*.6).toFixed(1)}px ${k}px 0 ${c}`)}return o.join(',')||'none'}
+function placeStack(){const nL=D?Math.round(STK*s/maxS):0,nR=Math.round(STK*(maxS-s)/maxS);
+ const box=(e,x,n,sx,cv)=>{e.style.left=x+'px';e.style.top=OY+'px';e.style.width=PW+'px';e.style.height=PH+'px';e.style.boxShadow=edges(n,sx,cv);e.style.visibility=n?'visible':'hidden'};
+ box(stL,OX-PW,nL,-1,false);box(stR,OX,nR,1,s===0)}
 // desktop: when a side has no page under the leaf (cover, back cover), its shadow follows the leaf instead of staying on the table
-function trackShadow(){if(!D||!A||(A.L>=0&&A.R>=0))return;
+function trackShadow(){if(!D||!A||(A.L>=0&&A.R>=0))return;if(A.L<0)stL.style.visibility='hidden';if(A.R<0)stR.style.visibility='hidden';
  const fold=Math.max(0,Math.min(PW,(PW+A.F[0])/2)),tip=Math.max(0,Math.min(PW,-A.F[0]));
  const x0=A.L>=0?OX-PW:OX-tip,x1=A.R>=0?OX+PW:OX+fold;
  shadowEl.style.transformOrigin='0 0';shadowEl.style.transform=`translateX(${x0-SH[0]}px) scaleX(${Math.max(.001,(x1-x0)/SH[1])})`}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--META-->
 <title>KUKU — журнал про ламінування вій</title>
-<meta name="description" content="KUKU: ламінування вій у Києві. 1000 грн, 40–60 хв, фарбування і догляд включені. Запис через купон або Instagram.">
+<meta name="description" content="KUKU: ламінування вій у Києві. 1000 грн, 40–60 хв, фарбування і догляд включені. Запис через запрошення в журналі або Instagram.">
 <link rel="preload" as="image" type="image/webp" href="img/table.webp" media="(min-width:900px)">
 <link rel="preload" as="image" type="image/webp" href="img/table-p.webp" media="(max-width:899px)">
 <link rel="preload" as="image" type="image/webp" href="im/hero-d.webp" media="(min-width:900px)">
@@ -42,6 +42,7 @@ button{font:inherit;color:inherit}
 .shadow i{position:absolute;inset:0;display:block}
 .shadow .s1{box-shadow:30px 60px 90px 10px rgba(20,16,14,.35);opacity:0}
 .shadow .s2{box-shadow:4px 8px 16px rgba(20,16,14,.42),1px 2px 3px rgba(20,16,14,.25)}
+.stk i{position:absolute;display:block;background:#efe9e2}
 #gl{position:absolute;left:0;top:0;display:block}
 .live{position:absolute;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .live.drag{cursor:grabbing}
@@ -82,6 +83,7 @@ body.ready .tabs,body.ready .rec{opacity:1}
 <div class="props" id="props"><button class="note" id="note" data-go="8" aria-label="Відкрити сторінку «Запис»">Ваш запис:<span class="ln"></span><span class="sg">KUKU<b>.</b></span></button></div>
 <main class="stage" id="stage" aria-label="Журнал KUKU. Гортайте свайпом, мишею, колесом або стрілками">
  <div class="shadow" id="shadow"><i class="s1"></i><i class="s2"></i></div>
+ <div class="stk" id="stk" aria-hidden="true"><i class="sl"></i><i class="sr"></i></div>
  <canvas id="gl" aria-hidden="true"></canvas>
  <div class="live" id="live">
 <!--PAGES-->

@@ -125,6 +125,15 @@ input:focus{outline:none;border-bottom:2px solid var(--k)}
 .sent form{display:none}.sent .stamp,.sent .okm{display:block}
 .d .cpn{padding:48px 40px 40px}.d .cpn h2{font-size:clamp(46px,calc(7*var(--vh)),62px)}
 
+/* 8 invitation (not a coupon: no dashed line, no scissors) */
+.coupon.inv{border:1px solid #2a2624;box-shadow:inset 0 0 0 5px #f7f2ec,inset 0 0 0 6px #b8aea5;background:#f7f2ec;padding:20px 20px 16px}
+.inv h3{text-align:center;font:300 22px/1.15 var(--serif)}
+.inv h3 .km{display:block;font:400 26px/1 var(--mast);font-style:normal;letter-spacing:.04em;margin-bottom:4px}
+.inv h3 .km b{color:var(--r);font-weight:400}
+.inv h3 em{display:block;font:italic 300 17px/1.2 var(--serif);color:#5c5651;margin-bottom:2px}
+.inv h3 span{text-align:center}
+.d .inv h3{font-size:26px}.d .inv h3 .km{font-size:32px}
+
 /* 9 back */
 .back{justify-content:center;align-items:flex-start;gap:12px;padding:0 10%}
 .back .bm{font:400 min(84px,calc(20*var(--vw)))/.85 var(--mast)}
@@ -134,3 +143,12 @@ input:focus{outline:none;border-bottom:2px solid var(--k)}
 /* short pages: cut text, not font */
 .m.h740 .art .q{display:none}.m.h740 .qa .l{display:none}.m.h740 .qa .s{display:inline}.m.h740 .cpn .lead{display:none}
 .m.h680 .art .tx .x2{display:none}.m.h680 .iv .who{display:none}.m.h680 .ig.c{display:none}
+
+/* phone: 7 rules and the invitation fit the page */
+.m .iv h2{font-size:32px}.m .qa li,.m .qa b{font-size:14px}.m .qa li{margin-bottom:7px;line-height:1.36}.m .qa{margin-top:14px}
+.m.h740 .iv{padding-top:24px}.m.h740 .qa li{margin-bottom:5px}.m.h740 .iv h2{font-size:30px}
+.m.h680 .qa li,.m.h680 .qa b{font-size:13px}.m.h680 .qa li{margin-bottom:4px}
+.m .coupon.inv{padding:14px 14px 12px;margin-top:12px}.m .inv h3{font-size:19px}.m .inv h3 .km{font-size:22px}.m .inv h3 em{font-size:15px}
+.m .send{letter-spacing:.08em}
+.m.h740 .inv h3 span{display:none}.m.h740 .cpn h2{font-size:38px}
+.m.h680 .inv h3 em{display:inline;margin-right:.25em}.m.h680 .inv h3{font-size:17px}.m.h680 .days button{min-height:32px}.m.h680 form{gap:6px}
