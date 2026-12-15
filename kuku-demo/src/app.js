@@ -88,28 +88,28 @@ async function rasterize(i){const img=new Image();img.src='data:image/svg+xml;ch
 let gl=null;
 if(!RM){try{gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,powerPreference:'high-performance'})}catch(_){gl=null}}
 let GL=!!gl;
-const VS=`attribute vec2 a;uniform vec2 uO,uV;uniform float uS,uW,uH,uX0,uCurl,uR,uZ;uniform vec2 uP,uN;
+const VS=`attribute vec2 a;uniform vec2 uO,uV;uniform float uS,uW,uH,uX0,uCurl,uR,uZ,uF,uSpine;uniform vec2 uP,uN;
 varying vec2 vUv;varying float vSh,vGl,vD,vX;
 void main(){vec2 p=vec2(uX0+a.x*uW,a.y*uH);vUv=a;vec3 q=vec3(p,0.);vSh=1.;vGl=0.;
  float d=dot(p-uP,uN);vD=d;
  if(uCurl>.5&&d>0.){vec2 b=p-uN*d;float PI=3.14159265;
-  if(d<PI*uR){float t=d/uR;q=vec3(b+uN*(uR*sin(t)),uR*(1.-cos(t)));vSh=1.-.32*sin(t);vGl=.22*pow(max(0.,sin(t-.45)),10.);}
-  else{q=vec3(b-uN*(d-PI*uR),2.*uR);vSh=.96;}}
+  if(d<PI*uR){float t=d/uR;q=vec3(b+uN*(uR*sin(t)),uR*(1.-cos(t)));float k=uSpine>.5?uF:1.;vSh=1.-.32*k*sin(t);vGl=.22*k*pow(max(0.,sin(t-.45)),10.);}
+  else{q=vec3(b-uN*(d-PI*uR),2.*uR);vSh=uSpine>.5?1.-.04*uF:.96;}}
  vX=q.x;vec2 s=uO+q.xy*uS;gl_Position=vec4(s.x/uV.x*2.-1.,1.-s.y/uV.y*2.,-q.z/(uW*6.)+uZ,1.);}`;
-const FS=`precision highp float;uniform sampler2D uT;uniform float uBack,uCurl,uShad,uR,uW,uSpine;uniform vec2 uP,uN;uniform float uX0,uH,uClip;
+const FS=`precision highp float;uniform sampler2D uT;uniform float uBack,uCurl,uShad,uR,uW,uSpine,uF;uniform vec2 uP,uN;uniform float uX0,uH,uClip;
 varying vec2 vUv;varying float vSh,vGl,vD,vX;
 void main(){if(uClip>.5&&vX<-.5)discard;vec4 c;
  if(!gl_FrontFacing&&uBack<.5){vec4 f=texture2D(uT,vec2(1.-vUv.x,vUv.y));float l=dot(f.rgb,vec3(.3,.59,.11));c=vec4(mix(vec3(.93,.9,.87),vec3(.78,.75,.72),(1.-l)*.12),1.);}
  else c=texture2D(uT,gl_FrontFacing?vUv:vec2(1.-vUv.x,vUv.y));
  float sh=vSh;
- if(uShad>.5){vec2 p=vec2(uX0+vUv.x*uW,vUv.y*uH);float d=dot(p-uP,uN);if(d>uR*.6)sh*=1.-.45*exp(-(d-uR*.6)/(uW*.12));}
+ if(uShad>.5){vec2 p=vec2(uX0+vUv.x*uW,vUv.y*uH);float d=dot(p-uP,uN);if(d>uR*.6)sh*=1.-.45*uF*exp(-(d-uR*.6)/(uW*.12));}
  if(uSpine>.5){float x=abs(uX0+vUv.x*uW);sh*=mix(.78,1.,smoothstep(0.,uW*.07,x));}
  gl_FragColor=vec4(c.rgb*sh+vGl,1.);}`;
 let prog,cntIdx,tex=[],L={},FACE_BACK,FACE_FRONT;
 function shd(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
 function initGL(){
  prog=gl.createProgram();gl.attachShader(prog,shd(gl.VERTEX_SHADER,VS));gl.attachShader(prog,shd(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
- ['uO','uV','uS','uW','uH','uX0','uCurl','uR','uZ','uP','uN','uT','uBack','uShad','uSpine','uClip'].forEach(n=>L[n]=gl.getUniformLocation(prog,n));
+ ['uO','uV','uS','uW','uH','uX0','uCurl','uR','uZ','uP','uN','uT','uBack','uShad','uSpine','uClip','uF'].forEach(n=>L[n]=gl.getUniformLocation(prog,n));
  const NX=48,NY=24,v=[],ix=[];for(let j=0;j<=NY;j++)for(let i=0;i<=NX;i++)v.push(i/NX,j/NY);
  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i,b=a+1,c=a+NX+1,d=c+1;ix.push(a,c,b,b,c,d)}
  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
@@ -132,11 +132,12 @@ function quad(t,x0,o={}){
 function curlOf(G0,F){let nx=G0[0]-F[0],ny=G0[1]-F[1];const len=Math.hypot(nx,ny);
  if(len<.5)return {P:[PW*3,0],N:[1,0],R:PW*.1};
  nx/=len;ny/=len;if(nx<.15){nx=.15;ny=Math.sign(ny||1)*Math.sqrt(1-.0225)}
- const toEnd=Math.hypot(F[0]-endX(),F[1]-G0[1]),toStart=len;let R=PW*.12*Math.min(1,Math.max(.12,Math.min(toEnd,toStart)/(PW*.55)));if(!D)R=Math.max(R,Math.min(RP(),toStart*.3));
+ const toEnd=Math.hypot(F[0]-endX(),F[1]-G0[1]),toStart=len;let R=PW*.12*Math.min(1,Math.max(D?.05:.12,Math.min(toEnd,toStart)/(PW*.55)));if(!D)R=Math.max(R,Math.min(RP(),toStart*.3));
  let P=[(G0[0]+F[0])/2-nx*Math.PI*R/2,(G0[1]+F[1])/2-ny*Math.PI*R/2];
  const m=Math.max(-P[0]*nx+(0-P[1])*ny,-P[0]*nx+(PH-P[1])*ny);if(m>0){P[0]+=nx*m;P[1]+=ny*m}
- return {P,N:[nx,ny],R}}
-function setCurl(c){if(c){gl.uniform2f(L.uP,c.P[0],c.P[1]);gl.uniform2f(L.uN,c.N[0],c.N[1]);gl.uniform1f(L.uR,c.R)}else{gl.uniform2f(L.uP,PW*9,0);gl.uniform2f(L.uN,1,0);gl.uniform1f(L.uR,1)}}
+ const q=Math.min(1,Math.min(toEnd,toStart)/(PW*.35)),f=q*q*(3-2*q);
+ return {P,N:[nx,ny],R,f}}
+function setCurl(c){if(c){gl.uniform2f(L.uP,c.P[0],c.P[1]);gl.uniform2f(L.uN,c.N[0],c.N[1]);gl.uniform1f(L.uR,c.R);gl.uniform1f(L.uF,c.f??1)}else{gl.uniform1f(L.uF,0);gl.uniform2f(L.uP,PW*9,0);gl.uniform2f(L.uN,1,0);gl.uniform1f(L.uR,1)}}
 const parked=()=>curlOf([PW,PH*.6],[endX(),PH*.6]);
 const T=i=>i>=0&&i<N?tex[i]:null;
 function draw(){if(!GL)return;
@@ -192,7 +193,11 @@ function start(dir,gy,t){
  A={dir,t,G0:[PW,y],F:dir>0?[PW,y]:[endX(),y],phase:'drag'};
  if(D){if(dir>0){A.L=back(s-1);A.R=t<=maxS?front(t):-1;A.lf=front(s);A.lb=back(t-1)}else{A.L=back(t-1);A.R=front(s);A.lf=front(t);A.lb=back(s-1)}}
  else{if(dir>0){A.under=t;A.pk=s-1;A.lf=s}else{A.under=s;A.pk=t-1;A.lf=t}}
- hideLive();rustle();return true}
+ hideLive();prepLive(t);rustle();return true}
+// lay out the pages that will be shown after the turn now (invisible under .turning), so nothing is laid out or decoded at the last frame
+function prepLive(t){const want=D?[[back(t-1),0],[front(t),PW]]:[[t,0]];
+ want.forEach(([i,x])=>{if(i<0||i>=N)return;const w=pgw[i];if(!w.hidden)return;w.style.left=x+'px';w.hidden=false;
+  w.querySelectorAll('img').forEach(im=>{if(im.decode)im.decode().catch(()=>{})})})}
 function release(done,ms,auto){if(!A)return;A.phase='anim';A.auto=!!auto;A.from=A.F.slice();A.t0=performance.now();
  const end=A.dir>0?(done?[endX(),A.G0[1]]:A.G0.slice()):(done?A.G0.slice():[endX(),A.G0[1]]);A.to=end;A.done=done;
  const dist=Math.hypot(end[0]-A.F[0],end[1]-A.F[1]);A.dur=ms??Math.max(300,Math.min(700,dist/PW*420));kick()}
