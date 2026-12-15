@@ -64,7 +64,7 @@
   --mk-bg: #F6F4EF; --mk-ink: #1B1C1E; --mk-soft: #E7E2D8; --mk-hf: 'Literata', serif; --mk-hs: normal; --mk-hw: 400; --mk-bf: 'Manrope', sans-serif;
   border-radius: 14px; overflow: hidden; background: var(--mk-bg); color: var(--mk-ink);
   box-shadow: 0 30px 60px -30px rgba(16, 17, 20, .35), 0 0 0 1px rgba(16, 17, 20, .08);
-  transition: background .5s, color .5s;
+  transition: background .55s, color .55s;
 }
 .mk[data-mood="dark"] { --mk-bg: #15181A; --mk-ink: #ECEAE4; --mk-soft: #23272A; --mk-hf: 'Tenor Sans', sans-serif; }
 .mk[data-mood="warm"] { --mk-bg: #EFE6DA; --mk-ink: #3A2A20; --mk-soft: #E0D0BC; --mk-hf: 'Cormorant', serif; --mk-hs: italic; --mk-hw: 500; --mk-bf: 'Commissioner', sans-serif; }
@@ -86,27 +86,38 @@
 .mk-h[data-for], .mk-btn[data-for] { display: none; }
 .mk[data-sphere="design"] [data-for="design"], .mk[data-sphere="repair"] [data-for="repair"], .mk[data-sphere="furniture"] [data-for="furniture"], .mk[data-sphere="other"] [data-for="other"] { display: block; }
 .mk[data-sphere] .mk-btn[data-for] { justify-self: start; width: max-content; max-width: 100%; }
-.mk-room { width: 100%; height: auto; border-radius: 1.5cqw; }
-.mk-room .r-wall { fill: var(--mk-soft); stroke: none; }
-.mk-room .r-win { fill: var(--mk-bg); stroke: var(--mk-ink); stroke-opacity: .35; }
-.mk-room .r-ln { fill: none; stroke: var(--mk-ink); stroke-opacity: .35; stroke-width: 1.2; }
-.mk-room .r-sofa { fill: color-mix(in srgb, var(--mk-ink) 14%, var(--mk-soft)); }
-.mk-room .r-acc { fill: var(--mk-acc); transition: fill .5s; }
-.mk-room rect, .mk-room path, .mk-room circle { transition: fill .5s, stroke .5s; }
+/* Фото першого екрана: кадри під сферу, зміна плавна */
+.mk-photo { position: relative; aspect-ratio: 10 / 7; border-radius: 1.5cqw; overflow: hidden; background: var(--mk-soft); }
+.mk-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .55s var(--ease), filter .55s; }
+.mk[data-sphere="design"] .mk-photo [data-for="design"], .mk[data-sphere="repair"] .mk-photo [data-for="repair"], .mk[data-sphere="furniture"] .mk-photo [data-for="furniture"], .mk[data-sphere="other"] .mk-photo [data-for="other"] { display: block; opacity: 1; }
+.mk .mk-photo img[data-for] { display: block; }
+.mk[data-mood="dark"] img { filter: brightness(.78) saturate(.9); }
+.mk[data-mood="warm"] img { filter: sepia(.14) saturate(1.05); }
+.mk[data-mood="strict"] img { filter: saturate(.75) contrast(1.04); }
+.mk img { transition: filter .55s, opacity .55s var(--ease); }
 
 .mk-b { padding: 5cqw 0; border-top: 1px solid color-mix(in srgb, var(--mk-ink) 12%, transparent); }
 .mk-b[hidden] { display: none; }
-.mk-new { animation: mk-in .7s var(--ease); }
-@keyframes mk-in { from { opacity: 0; transform: translateY(14px); background: color-mix(in srgb, var(--mk-acc) 14%, transparent); } }
+.mk-b { position: relative; background: var(--mk-bg); transition: background .55s; }
+/* Новий блок «влітає» шаром: трохи більший і вище, з тінню, і лягає на місце */
+.mk-new { animation: mk-in .6s cubic-bezier(.2, .8, .25, 1); z-index: 2; }
+@keyframes mk-in {
+  0% { opacity: 0; transform: translateY(-5cqw) scale(1.06); box-shadow: 0 6cqw 8cqw -4cqw rgba(16, 17, 20, .45); }
+  45% { opacity: 1; }
+  100% { opacity: 1; transform: none; box-shadow: 0 0 0 0 rgba(16, 17, 20, 0); }
+}
 .mk-t { font: var(--mk-hs) var(--mk-hw) 4.2cqw/1.1 var(--mk-hf); margin-bottom: 3.2cqw; }
 .mk-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4cqw; }
 .mk-grid3 > i { aspect-ratio: 4 / 5; border-radius: 1.2cqw; background: var(--mk-soft); }
 .mk-grid3 > i:nth-child(2) { background: linear-gradient(160deg, var(--mk-soft) 55%, color-mix(in srgb, var(--mk-acc) 45%, var(--mk-soft))); }
+.mk-pics img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 1.2cqw; display: block; background: var(--mk-soft); }
+.mk-pics img:nth-child(2) { object-position: 30% 50%; }
 .mk-cards > i { aspect-ratio: auto; padding: 3cqw 2.4cqw 1.4cqw; background: transparent; border: 1px solid color-mix(in srgb, var(--mk-ink) 14%, transparent); }
 .mk-cards > i.on { border-color: var(--mk-acc); box-shadow: inset 0 3px 0 var(--mk-acc); }
 .mk-ba { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: 26cqw; border-radius: 1.2cqw; overflow: hidden; }
-.mk-ba i:first-child { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--mk-ink) 14%, var(--mk-bg)) 0 6px, var(--mk-soft) 6px 12px); }
-.mk-ba i:nth-child(2) { background: linear-gradient(160deg, var(--mk-soft) 40%, color-mix(in srgb, var(--mk-acc) 40%, var(--mk-soft))); }
+.mk-ba img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mk-ba img:first-child { object-position: 30% 50%; }
+.mk-ba img:nth-child(2) { object-position: 70% 50%; }
 .mk-ba b { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--mk-bg); }
 .mk-ba b::after { content: ''; position: absolute; top: 50%; left: 50%; width: 5cqw; height: 5cqw; margin: -2.5cqw 0 0 -2.5cqw; border-radius: 50%; background: var(--mk-bg); }
 .mk-row { display: flex; align-items: center; justify-content: space-between; padding: 2.4cqw 0; border-bottom: 1px solid color-mix(in srgb, var(--mk-ink) 10%, transparent); font-size: 3cqw; color: var(--mk-acc); }
@@ -135,7 +146,7 @@
 .mk[data-layout="mirror"] .mk-room { order: -1; }
 .mk[data-layout="mirror"] .mk-hero { grid-template-columns: 1fr 1.05fr; }
 .mk[data-layout="full"] .mk-hero { position: relative; grid-template-columns: 1fr; min-height: 56cqw; margin: 0 -5cqw; padding: 8cqw 5cqw; overflow: hidden; }
-.mk[data-layout="full"] .mk-room { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+.mk[data-layout="full"] .mk-room { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; aspect-ratio: auto; }
 .mk[data-layout="full"] .mk-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, color-mix(in srgb, var(--mk-bg) 82%, transparent) 0 40%, color-mix(in srgb, var(--mk-bg) 15%, transparent)); }
 .mk[data-layout="full"] .mk-hero-text { position: relative; z-index: 2; max-width: 62%; }
 .mk[data-layout="center"] .mk-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 5cqw; }
@@ -144,7 +155,24 @@
 .mk[data-layout="center"] .mk-h { font-size: 7.2cqw; }
 .mk[data-layout="center"] .mk-room { aspect-ratio: 5 / 2; height: auto; }
 .mk[data-layout="center"] .mk-btn[data-for] { justify-self: center; }
-.mk-hero.mk-new { animation: mk-in .7s var(--ease); }
+.mk-hero.mk-new { animation: mk-hero .55s var(--ease); }
+@keyframes mk-hero { from { opacity: 0; transform: translateY(2cqw); } }
+
+/* Ціна на останньому кроці: один спокійний рядок */
+.sk-price { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--graphite); max-width: 46ch; }
+.sk-price:empty { display: none; }
+/* Після відправки */
+.sk-done { display: grid; gap: 16px; justify-items: start; padding: clamp(24px, 3vw, 36px); border: 1px solid var(--line); border-radius: 22px; outline: none; }
+.sk-done[hidden] { display: none; }
+.sk-done-t { font: 500 clamp(26px, 2.6vw, 36px)/1.1 var(--f-head); letter-spacing: -0.02em; margin: 0; }
+.sk-done-p { margin: 0; color: var(--graphite); }
+.sk-shot { margin: 4px 0; width: 100%; max-height: 420px; overflow: hidden; border-radius: 12px; box-shadow: 0 0 0 1px var(--line); }
+.sk-shot[hidden], .sk-dl[hidden] { display: none; }
+.sk-shot img { display: block; width: 100%; height: auto; }
+/* Копія макета для картинки: поза екраном, без прокрутки */
+.mk-shotbox { position: fixed; left: -10000px; top: 0; container-type: inline-size; pointer-events: none; }
+.mk-shot { box-shadow: none; }
+.mk-shot .mk-scroll { height: auto; overflow: visible; }
 
 @media (max-width: 900px) {
   .sk { grid-template-columns: 1fr; gap: 36px; }
@@ -154,6 +182,9 @@
   /* Коли шапка сайту видна, макет стоїть під нею, а не ховається за нею */
   html:has(.header:not(.hidden)) .sk-stage { top: 82px; }
   .mk-scroll { height: 30svh; min-height: 190px; }
+  /* Після відправки макет уже є в картці, тож липкий макет ховаємо */
+  .sk.is-done .sk-stage { display: none; }
+  .sk-done { scroll-margin-top: 96px; }
 }
 @media (max-width: 420px) {
   .sk-moods, .sk-layouts { grid-template-columns: 1fr; }
@@ -161,3 +192,5 @@
 @media (prefers-reduced-motion: reduce) {
   .mk-new { animation: none; }
 }
+.sk-step[hidden], .sk-done[hidden] { display: none }
+.sk-count { font-size: 14px; margin: 4px 0 0; }
