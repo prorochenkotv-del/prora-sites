@@ -525,11 +525,11 @@ async function flushDirty(){if(A){dirtyT=setTimeout(flushDirty,200);return}const
 function toFallback(e){if(!GL)return;GL=false;console.warn('KUKU: WebGL pages off',e);document.body.classList.add('nogl');A=null;showLive(false)}
 
 /* ---------- turning (engine from the test, plus jumps over several pages) ---------- */
-const easeInOutSoft=t=>t<.35?(t/.35)*(t/.35)*.25:.25+.75*(1-Math.pow(1-(t-.35)/.65,2.2)),easeOut=t=>1-Math.pow(1-t,3),easeIO=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const easeInOutSoft=t=>t<.35?(t/.35)*(t/.35)*.25:.25+.75*(1-Math.pow(1-(t-.35)/.65,2.2)),easeOut=t=>1-Math.pow(1-t,3),easeIO=t=>(1-Math.cos(Math.PI*t))/2,easeOutQ=t=>1-(1-t)*(1-t);
 let rafId=0,queued=0;
 function loop(now){rafId=0;
  if(A&&A.phase==='drag'&&A.T){A.F=[A.F[0]+(A.T[0]-A.F[0])*.42,A.F[1]+(A.T[1]-A.F[1])*.42]}
- if(A&&A.phase==='anim'){const k=Math.min(1,(now-A.t0)/A.dur),e=(A.auto?(D?easeIO:easeInOutSoft):easeOut)(k);A.F=[A.from[0]+(A.to[0]-A.from[0])*e,A.from[1]+(A.to[1]-A.from[1])*e-(A.auto?Math.sin(Math.PI*e)*PH*.07:0)];if(k>=1){finish();return}}
+ if(A&&A.phase==='anim'){const k=Math.min(1,(now-A.t0)/A.dur),e=(A.auto?(D?easeIO:easeInOutSoft):(D?easeOutQ:easeOut))(k);A.F=[A.from[0]+(A.to[0]-A.from[0])*e,A.from[1]+(A.to[1]-A.from[1])*e-(A.auto?Math.sin(Math.PI*e)*PH*.07:0)];if(k>=1){finish();return}}
  draw();if(A)rafId=requestAnimationFrame(loop)}
 const kick=()=>{if(!rafId)rafId=requestAnimationFrame(loop)};
 function start(dir,gy,t){
@@ -545,14 +545,14 @@ function prepLive(t){const want=D?[[back(t-1),0],[front(t),PW]]:[[t,0]];
   w.querySelectorAll('img').forEach(im=>{if(im.decode)im.decode().catch(()=>{})})})}
 function release(done,ms,auto){if(!A)return;A.phase='anim';A.auto=!!auto;A.from=A.F.slice();A.t0=performance.now();
  const end=A.dir>0?(done?[endX(),A.G0[1]]:A.G0.slice()):(done?A.G0.slice():[endX(),A.G0[1]]);A.to=end;A.done=done;
- const dist=Math.hypot(end[0]-A.F[0],end[1]-A.F[1]);A.dur=ms??Math.max(300,Math.min(700,dist/PW*420));kick()}
+ const dist=Math.hypot(end[0]-A.F[0],end[1]-A.F[1]);A.dur=ms??(D?Math.max(380,Math.min(820,dist/PW*560)):Math.max(300,Math.min(700,dist/PW*420)));kick()}
 function finish(){const a=A;A=null;if(a.done)s=a.t;draw();showLive(false);if(a.done){pushHash();seenHint()}
  if(queued){const q=queued;queued=0;go(q)}}
 // go to a state with an automatic turn; several pages are skipped in one turn
 function goState(t){t=Math.max(0,Math.min(maxS,t));if(t===s)return;
  if(!GL){s=t;showLive(true);pushHash();seenHint();return}
  if(A){queued=t;return}
- const dir=t>s?1:-1;if(!start(dir,PH*.62,t))return;seenHint();A.F=dir>0?[PW*.98,PH*.62]:[endX()+PW*.02,PH*.62];release(true,D?820:700,true)}
+ const dir=t>s?1:-1;if(!start(dir,PH*.62,t))return;seenHint();A.F=dir>0?[PW*.98,PH*.62]:[endX()+PW*.02,PH*.62];release(true,D?950:700,true)}
 const go=t=>goState(t);
 const goPage=n=>goState(sOf(Math.max(1,Math.min(N,n))));
 const turn=dir=>{if(A&&A.lift){A=null;draw();showLive(false)}if(A&&A.phase==='anim'){queued=(queued||A.t)+dir;return}if(A)return;goState(s+dir)};
@@ -584,7 +584,7 @@ live.addEventListener('lostpointercapture',e=>{if(pt&&e.pointerId===pt.id)up(e)}
 live.addEventListener('click',e=>{if(live.dataset.dragged){e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&ready){e.preventDefault();goPage(+g.dataset.go)}});
 addEventListener('keydown',e=>{if(!ready||e.target.closest('input'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();turn(1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();turn(-1)}});
-if(D){let wl=0;addEventListener('wheel',e=>{const n=performance.now();if(!ready||n-wl<700||Math.abs(e.deltaY)+Math.abs(e.deltaX)<8)return;wl=n;turn((e.deltaY||e.deltaX)>0?1:-1)},{passive:true})}
+if(D){let wl=0;addEventListener('wheel',e=>{const n=performance.now();if(!ready||n-wl<900||Math.abs(e.deltaY)+Math.abs(e.deltaX)<8)return;wl=n;turn((e.deltaY||e.deltaX)>0?1:-1)},{passive:true})}
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(innerWidth-VW)>40&&!(document.activeElement&&document.activeElement.tagName==='INPUT')){location.replace(location.pathname+location.search+'#page-'+nOf(s));location.reload()}},300)});
 
 /* ---------- hash #page-N ---------- */
