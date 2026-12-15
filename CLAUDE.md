@@ -15,6 +15,7 @@
 |---|---|---|
 | tomkin-demo | tomkin-demo | tomkin-demo.vercel.app |
 | interior-studio-demo | interior-studio-demo | prora-interior-demo.vercel.app (interior-studio-demo.vercel.app занят чужим сайтом), обезличенная копия tomkin для рассылки (фото Unsplash) |
+| kuku-demo | kuku-demo | закрытое превью журнала KUKU (Лера, ламинирование), только для проверки Егором; собирается из src/ (см. src/README.md) |
 | prora-design | prora-design (пока без Git) | proradesign.com, боевой сайт студии |
 | demafffia | demafffia (пока без Git) | demafffia.vercel.app, сайт Артура (мафия) |
 
