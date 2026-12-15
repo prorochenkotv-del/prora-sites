@@ -2,9 +2,9 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>KUKU — журнал (демо)</title>
+<meta name="claude:search" content="Демо сайту майстра ламінування вій KUKU у Києві у вигляді глянцевого журналу на столику з травертину: журнал прилітає на стіл, сторінки гортаються м'яким загином за пальцем. Обкладинка з шапкою за віями, зміст прямо на фото ока з виносками, стаття з макро навиліт, до і після через корінець, рекламна смуга з величезною 1000, правила від майстра і відривний купон для запису.">
 <meta name="description" content="Ламінування вій у Києві — 1000 грн, 40–60 хв, фарбування та догляд включені. Запис через сайт або Instagram.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,6 +42,8 @@ h2,h3{font-weight:300;margin:0;line-height:1}
 .scene{position:fixed;inset:0;pointer-events:none}.scene>*{pointer-events:auto}
 .bw{position:absolute;left:0;top:0}
 .bw{opacity:0}
+.tabs,.rec{opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1)}
+body.on .tabs,body.on .rec{opacity:1}
 .bshadow{position:absolute;inset:0}
 .bshadow i{position:absolute;inset:0;display:block}
 .bshadow .s1{box-shadow:30px 60px 90px 10px rgba(20,16,14,.35);opacity:0}
@@ -340,7 +342,7 @@ const $=s=>document.querySelector(s);
 const book=$('#book'),bw=$('#bw'),bsh=$('#bsh'),tabs=$('#tabs'),rec=$('#rec'),hint=$('#hint'),table=$('#table'),snd=$('#snd');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isD=innerWidth>=900&&innerWidth/innerHeight>1.1;
-document.body.className=isD?'d':'m';
+document.body.classList.add(isD?'d':'m');
 const NP=9;
 let PW,PH,BX,BY;
 // sizes
@@ -439,11 +441,10 @@ function liftCorner(done){if(pf.getCurrentPageIndex()!==0||RM){done&&done();retu
 // entry scene: empty table, journal lands, shadow tightens, micro bounce, corner lifts. Once per visit, tap skips.
 let introSeen=false;try{introSeen=sessionStorage.getItem('kuku-intro')==='1'}catch(_){}
 const s1=bsh.querySelector('.s1'),s2=bsh.querySelector('.s2');
-function finalState(){table.style.transform=isD?'none':'rotate(2.2deg)';bw.style.transform='none';bw.style.opacity=1;bw.style.willChange='';s1.style.opacity=0;s2.style.opacity=1}
+function finalState(){table.style.transform=isD?'none':'rotate(2.2deg)';bw.style.transform='none';bw.style.opacity=1;bw.style.willChange='';s1.style.opacity=0;s2.style.opacity=1;document.body.classList.add('on')}
 function intro(){
  if(RM||introSeen||start){bw.style.transition='opacity .6s';finalState();setTimeout(()=>{bw.style.transition='';if(!RM)showHint()},650);return}
  try{sessionStorage.setItem('kuku-intro','1')}catch(_){}
- const ui=[tabs,rec];ui.forEach(e=>{e.style.opacity=0;e.style.transition='opacity .7s cubic-bezier(.22,1,.36,1)'});
  bw.style.willChange='transform,opacity';
  const tr=isD?'':'rotate(2.2deg) ';
  const E='cubic-bezier(.22,1,.36,1)';
@@ -458,7 +459,7 @@ function intro(){
  const sa1=s1.animate([{opacity:1,transform:'translate(30px,50px)'},{opacity:0,offset:.62,transform:'none'},{opacity:0,transform:'none'}],{duration:1150,delay:200,easing:'cubic-bezier(.33,.7,.4,1)',fill:'both'});
  const sa2=s2.animate([{opacity:0},{opacity:0,offset:.4},{opacity:1,offset:.62},{opacity:1}],{duration:1150,delay:200,fill:'both'});
  let ended=false;const end=skip=>{if(ended)return;ended=true;removeEventListener('pointerdown',skipFn,true);
-  finalState();[ta,ba,sa1,sa2,pa].forEach(a=>a.cancel());ui.forEach(e=>e.style.opacity='');liftCorner(()=>showHint())};
+  finalState();[ta,ba,sa1,sa2,pa].forEach(a=>a.cancel());liftCorner(()=>showHint())};
  const skipFn=()=>end(true);addEventListener('pointerdown',skipFn,true);
  ba.finished.then(()=>end(false)).catch(()=>{});
 }
