@@ -34,7 +34,6 @@ const blocks = [
   ['reviews', 'Відгуки', false],
   ['about', 'Про команду', false],
   ['faq', 'Питання й відповіді', false],
-  ['form', 'Форма заявки', true],
 ];
 const accents = [
   ['sage', 'Шавлія', '#7C8B6F'],
@@ -82,7 +81,7 @@ const accents = [
           <div class="mk-b" data-b="reviews" hidden><p class="mk-t">Відгуки</p><div class="mk-quote"><span>“</span><div>{[95, 80, 40].map((w) => <i class="mk-l" style={`width:${w}%`}></i>)}</div></div></div>
           <div class="mk-b" data-b="about" hidden><p class="mk-t">Про команду</p><div class="mk-about"><i></i><div>{[70, 90, 60].map((w) => <i class="mk-l" style={`width:${w}%`}></i>)}</div></div></div>
           <div class="mk-b" data-b="faq" hidden><p class="mk-t">Питання й відповіді</p>{[70, 55, 62].map((w) => <div class="mk-row"><i class="mk-l" style={`width:${w}%`}></i><span>+</span></div>)}</div>
-          <div class="mk-b" data-b="form" hidden><p class="mk-t">Залиште заявку</p><div class="mk-form"><i></i><i></i><span class="mk-btn">Надіслати</span></div></div>
+          <div class="mk-b" data-b="form"><p class="mk-t">Залиште заявку</p><div class="mk-form"><i></i><i></i><span class="mk-btn">Надіслати</span></div></div>
 
           <div class="mk-foot"><b>Ваш логотип</b><span>{[40].map((w) => <i class="mk-l" style={`width:${w}%`}></i>)}</span></div>
         </div>
@@ -135,7 +134,7 @@ const accents = [
 
       <fieldset class="sk-step">
         <legend><span class="sk-n">4</span>Що буде на сайті</legend>
-        <p class="sk-hint muted">Перший екран і контакти внизу є завжди. Додайте інше:</p>
+        <p class="sk-hint muted">Перший екран і контакти з формою заявки є завжди. Додайте інше:</p>
         <div class="chips">
           {blocks.map(([id, label, on]) => (
             <label class="chip"><input type="checkbox" name="blocks" value={id} data-label={label} checked={on} /><span>{label}</span></label>
@@ -192,16 +191,15 @@ const accents = [
     const other = form.querySelector('.sk-other');
     const val = (n) => form.querySelector(`input[name="${n}"]:checked`);
     const price = document.getElementById('sk-price');
-    // Перший екран і контакти є завжди; форма заявки живе в контактах і окремим блоком не рахується.
-    // Лендинг — до 8 блоків разом з першим екраном і контактами.
+    // Перший екран і контакти з формою заявки є завжди; лендинг — до 8 блоків разом з ними.
     const counter = document.getElementById('sk-count');
-    const count = () => form.querySelectorAll('input[name="blocks"]:checked:not([value="form"])').length + 2;
+    const count = () => form.querySelectorAll('input[name="blocks"]:checked').length + 2;
     const setPrice = () => {
       const n = count();
       counter.textContent = n > 8
-        ? `Блоків: ${n}. Це вже більше, ніж лендинг (до 8).`
-        : `Блоків: ${n} з 8 для лендингу (з першим екраном і контактами).`;
-      price.textContent = count() > 8
+        ? `${n} блоків — це вже сайт компанії`
+        : `${n} з 8 блоків лендингу`;
+      price.textContent = n > 8
         ? 'Це вже сайт компанії: від $900 (Базовий) / від $1\u00a0500 (Індивідуальний).'
         : 'Такий сайт: від $500 (Базовий) / від $900 (Індивідуальний). Демо головної — до оплати.';
     };
