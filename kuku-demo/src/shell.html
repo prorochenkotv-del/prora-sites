@@ -46,7 +46,9 @@ button{font:inherit;color:inherit}
 .live{position:absolute;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .live.drag{cursor:grabbing}
 .live input{user-select:text;-webkit-user-select:text}
-.live .pgw{position:absolute;top:0}
+.live .pgw{position:absolute;top:0;visibility:hidden;contain:strict;will-change:opacity}
+.live .pgw.on{visibility:visible}
+.spn.off{visibility:hidden}
 .live.turning .pgw,.live.turning .spn{visibility:hidden}
 .spn{position:absolute;top:0;height:100%;pointer-events:none}
 .nogl #gl{display:none}

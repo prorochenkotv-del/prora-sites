@@ -192,7 +192,9 @@ button{font:inherit;color:inherit}
 .live{position:absolute;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 .live.drag{cursor:grabbing}
 .live input{user-select:text;-webkit-user-select:text}
-.live .pgw{position:absolute;top:0}
+.live .pgw{position:absolute;top:0;visibility:hidden;contain:strict;will-change:opacity}
+.live .pgw.on{visibility:visible}
+.spn.off{visibility:hidden}
 .live.turning .pgw,.live.turning .spn{visibility:hidden}
 .spn{position:absolute;top:0;height:100%;pointer-events:none}
 .nogl #gl{display:none}
@@ -228,7 +230,7 @@ body.ready .tabs,body.ready .rec{opacity:1}
  <div class="shadow" id="shadow"><i class="s1"></i><i class="s2"></i></div>
  <canvas id="gl" aria-hidden="true"></canvas>
  <div class="live" id="live">
-   <div class="kk pgw" hidden><div class="pg cover">
+   <div class="kk pgw"><div class="pg cover">
     <img class="bg" data-im="hero" alt="Чорно-білий макрознімок ока з підкрученими віями і червоним написом LAMI">
     <div class="mast" aria-label="KUKU">KUKU<i></i></div>
     <img class="cut" data-im="cut" alt="" aria-hidden="true">
@@ -242,7 +244,7 @@ body.ready .tabs,body.ready .rec{opacity:1}
     <div class="barc"><svg viewBox="0 0 70 28" class="bars"></svg><span>Випуск 01 · грудень 2026 · 1000 грн</span></div>
    </div></div>
 
-   <div class="kk pgw" hidden><div class="pg dark toc">
+   <div class="kk pgw"><div class="pg dark toc">
     <img class="bg" data-im="eye2" alt="Око з підкрученими віями, чорно-білий знімок">
     <h2>Зміст</h2>
     <div class="yr">Випуск 01<br>грудень 2026</div>
@@ -253,7 +255,7 @@ body.ready .tabs,body.ready .rec{opacity:1}
     <div class="co l" style="left:88%;top:90%;--ln:30px"><button data-go="8"><span class="n">8</span><span class="t">Запис</span></button></div>
    </div></div>
 
-   <div class="kk pgw" hidden><div class="pg light art">
+   <div class="kk pgw"><div class="pg light art">
     <div class="strip gl"><img data-im="eye1" alt="Вії збоку після ламінування, чорно-білий знімок"><div class="cap">Робота майстра KUKU</div></div>
     <div class="col">
      <h2>Вигин, який тримається без туші</h2>
@@ -266,21 +268,21 @@ body.ready .tabs,body.ready .rec{opacity:1}
     <span class="pn r">3</span>
    </div></div>
 
-   <div class="kk pgw" hidden><div class="pg ba p4">
+   <div class="kk pgw"><div class="pg ba p4">
     <div class="ph"><img data-im="before" alt="Око до ламінування: прямі вії"></div>
     <div class="w">До</div>
     <p class="cp"><b>До</b>Прямі вії, що ростуть донизу.</p>
     <span class="pn l">4</span>
    </div></div>
 
-   <div class="kk pgw" hidden><div class="pg ba p5">
+   <div class="kk pgw"><div class="pg ba p5">
     <div class="ph"><img data-im="after" alt="Те саме око після ламінування: підкручені вії"></div>
     <div class="w">після</div>
     <p class="cp"><b>Після</b>Вигин, фарбування, догляд. Робота майстра KUKU.</p>
     <span class="pn r">5</span>
    </div></div>
 
-   <div class="kk pgw" hidden><div class="pg light iv">
+   <div class="kk pgw"><div class="pg light iv">
     <h2>Шість питань перед візитом</h2>
     <p class="who">Правила від майстра</p>
     <ul class="qa">
@@ -294,7 +296,7 @@ body.ready .tabs,body.ready .rec{opacity:1}
     <span class="pn l">6</span>
    </div></div>
 
-   <div class="kk pgw" hidden><div class="pg ad">
+   <div class="kk pgw"><div class="pg ad">
     <div class="ph gl"><img data-im="ad" alt="Вії крупним планом"></div>
     <span class="adl">Реклама</span>
     <div class="big">1000</div>
@@ -304,7 +306,7 @@ body.ready .tabs,body.ready .rec{opacity:1}
     </div>
    </div></div>
 
-   <div class="kk pgw" hidden><div class="pg light cpn">
+   <div class="kk pgw"><div class="pg light cpn">
     <h2>Запис</h2>
     <p class="lead">Заповніть купон, і майстер напише вам, щоб узгодити час.</p>
     <div class="coupon">
@@ -323,7 +325,7 @@ body.ready .tabs,body.ready .rec{opacity:1}
     <span class="pn l">8</span>
    </div></div>
 
-   <div class="kk pgw" hidden><div class="pg dark back">
+   <div class="kk pgw"><div class="pg dark back">
     <div class="bm">KUKU<span style="color:var(--r)">.</span></div>
     <p>Ламінування вій у Києві</p>
     <a class="ig" href="https://instagram.com/kuku_lash_k" target="_blank" rel="noopener">Instagram @kuku_lash_k</a>
@@ -385,9 +387,9 @@ else{const rw=Math.round(Math.min(VW*.5,210));rec.style.width=rw+'px';rec.style.
 /* ---------- page details that need measuring ---------- */
 function bars(svg){let x=0,h='';const seed=[2,1,1,3,1,2,2,1,1,1,3,2,1,2,1,1,2,3,1,1,2,1,3,1,1,2,1,1,2,2];for(let i=0;i<seed.length&&x<68;i++){const w=seed[i]*1.05;if(i%2===0)h+=`<rect x="${x.toFixed(1)}" y="0" width="${w.toFixed(1)}" height="28" fill="#111"/>`;x+=w+.85}svg.innerHTML=h}
 document.querySelectorAll('.bars').forEach(bars);
-function fitMast(){const w=pgw[0],m=w.querySelector('.mast'),mk=m.querySelector('i');const was=w.hidden;w.hidden=false;m.style.fontSize='100px';
+function fitMast(){const w=pgw[0],m=w.querySelector('.mast'),mk=m.querySelector('i');m.style.fontSize='100px';
  const fs=Math.floor(100*PW*.92/m.scrollWidth);m.style.fontSize=fs+'px';
- const sc=Math.max(PW/900,PH/1200),oy=(PH-1200*sc)*.3,Y=(oy+472*sc-PH/2)*1.04+PH/2;m.style.top=Math.round(Y-mk.offsetTop)+'px';w.hidden=was}
+ const sc=Math.max(PW/900,PH/1200),oy=(PH-1200*sc)*.3,Y=(oy+472*sc-PH/2)*1.04+PH/2;m.style.top=Math.round(Y-mk.offsetTop)+'px'}
 // coupon
 const dn=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'],td=new Date(),opts=[];
 for(let i=1;i<=(D?4:3);i++){const d=new Date(td);d.setDate(td.getDate()+i);opts.push(`${dn[d.getDay()]} ${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')}`)}opts.push('Інший день');
@@ -417,7 +419,7 @@ async function buildFontCSS(){const src=document.styleSheets[0];let css='';const
   const m=/url\("?([^")]+)"?\)/.exec(r.style.getPropertyValue('src'));if(!m)continue;
   jobs.push(toData(m[1]).then(d=>{css+=`@font-face{font-family:${fam};font-style:${r.style.getPropertyValue('font-style')};font-weight:${r.style.getPropertyValue('font-weight')};src:url(${d}) format('woff2');unicode-range:${r.style.getPropertyValue('unicode-range')}}`}))}
  await Promise.all(jobs);FONTCSS=css}
-function svgOf(i){const w=pgw[i],c=w.cloneNode(true);c.hidden=false;c.removeAttribute('hidden');c.classList.remove('fade');c.style.position='relative';c.style.left='0';c.style.top='0';c.style.clipPath='';
+function svgOf(i){const w=pgw[i],c=w.cloneNode(true);c.classList.remove('fade','on');c.style.position='relative';c.style.left='0';c.style.top='0';c.style.clipPath='';
  c.querySelectorAll('img[data-im]').forEach(im=>im.setAttribute('src',DATA[im.dataset.im]||''));
  const si=w.querySelectorAll('input'),di=c.querySelectorAll('input');si.forEach((s,k)=>{di[k].setAttribute('value',s.value);di[k].removeAttribute('autofocus')});
  const xml=new XMLSerializer().serializeToString(c);
@@ -425,8 +427,8 @@ function svgOf(i){const w=pgw[i],c=w.cloneNode(true);c.hidden=false;c.removeAttr
 const TW=Math.round(PW*DPR),TH=Math.round(PH*DPR);
 async function rasterize(i){const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgOf(i));
  try{await img.decode()}catch(_){await new Promise(r=>{if(img.complete)r();img.onload=r;img.onerror=r})}
- const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');x.drawImage(img,0,0,TW,TH);
- {await wait(SAFARI?60:30);x.clearRect(0,0,TW,TH);x.drawImage(img,0,0,TW,TH)} // Safari can paint fonts/photos of a fresh SVG image one frame late
+ await quiet();const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');x.drawImage(img,0,0,TW,TH);
+ {await wait(SAFARI?60:30);await quiet();x.clearRect(0,0,TW,TH);x.drawImage(img,0,0,TW,TH)} // Safari can paint fonts/photos of a fresh SVG image one frame late
  return c}
 
 /* ---------- WebGL: the leaf is a mesh bent around a cylinder (engine from the test) ---------- */
@@ -505,13 +507,13 @@ function draw(){if(!GL)return;
 
 /* ---------- live HTML page on top of the texture while nothing moves ---------- */
 let shownW=[];
+// every page is laid out once at load (fixed place, own layer); showing a page = toggling a class (visibility)
+function placePages(){pgw.forEach((w,i)=>{w.style.left=(D&&i%2===0?PW:0)+'px';w.style.clipPath=(!D&&GL&&i>0)?`inset(0 0 0 ${PARK_C}px)`:''})}
 function showLive(fade){const want=D?[[back(s-1),0],[front(s),PW]]:[[s,0]];const now=[];
- pgw.forEach(w=>{w.hidden=true});
- want.forEach(([i,x])=>{if(i<0||i>=N)return;const w=pgw[i];w.hidden=false;w.style.left=x+'px';
-  w.style.clipPath=(!D&&GL&&s>0)?`inset(0 0 0 ${PARK_C}px)`:'';
+ want.forEach(([i])=>{if(i<0||i>=N)return;const w=pgw[i];
   if(fade&&!shownW.includes(w)){w.classList.remove('fade');void w.offsetWidth;w.classList.add('fade')}now.push(w)});
- shownW=now;
- if(D){spn[0].style.display=back(s-1)>=0?'':'none';spn[1].style.display=front(s)<N?'':'none'}
+ pgw.forEach(w=>w.classList.toggle('on',now.includes(w)));shownW=now;
+ if(D){spn[0].classList.toggle('off',back(s-1)<0);spn[1].classList.toggle('off',front(s)>=N)}
  live.classList.remove('turning');placeShadow()}
 function hideLive(){if(document.activeElement&&live.contains(document.activeElement))document.activeElement.blur();live.classList.add('turning')}
 let PARK_C=0;
@@ -519,18 +521,25 @@ function placeShadow(){const x0=D?(s===0?OX:OX-PW):OX,w=D?(s===0?PW:2*PW):PW;sha
 
 /* ---------- textures: dirty pages get redrawn quietly ---------- */
 const dirtySet=new Set();let dirtyT=0;
+// heavy work (page -> texture) runs only when idle, one page per slot, never while a leaf moves
+const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:1500}):setTimeout(f,60);
+const quiet=()=>new Promise(r=>{const go=()=>idle(()=>{if(A||pt)setTimeout(go,250);else r()});go()});
 function dirty(i){if(!GL||i<0)return;dirtySet.add(i);clearTimeout(dirtyT);dirtyT=setTimeout(flushDirty,140)}
-async function flushDirty(){if(A){dirtyT=setTimeout(flushDirty,200);return}const list=[...dirtySet];dirtySet.clear();
- for(const i of list){try{upload(i,await rasterize(i))}catch(e){toFallback(e)}}draw()}
-function toFallback(e){if(!GL)return;GL=false;console.warn('KUKU: WebGL pages off',e);document.body.classList.add('nogl');A=null;showLive(false)}
+let flushing=false;
+async function flushDirty(){if(flushing)return;flushing=true;
+ while(dirtySet.size){await quiet();const i=dirtySet.values().next().value;dirtySet.delete(i);let c;try{c=await rasterize(i)}catch(e){toFallback(e);break}
+  await quiet();if(!GL)break;upload(i,c);if(!A)draw()}
+ flushing=false}
+function toFallback(e){if(!GL)return;GL=false;console.warn('KUKU: WebGL pages off',e);document.body.classList.add('nogl');A=null;placePages();showLive(false)}
 
 /* ---------- turning (engine from the test, plus jumps over several pages) ---------- */
 const easeInOutSoft=t=>t<.35?(t/.35)*(t/.35)*.25:.25+.75*(1-Math.pow(1-(t-.35)/.65,2.2)),easeOut=t=>1-Math.pow(1-t,3),easeIO=t=>(1-Math.cos(Math.PI*t))/2,easeOutQ=t=>1-(1-t)*(1-t);
 let rafId=0,queued=0;
-function loop(now){rafId=0;
- if(A&&A.phase==='drag'&&A.T){A.F=[A.F[0]+(A.T[0]-A.F[0])*.42,A.F[1]+(A.T[1]-A.F[1])*.42]}
- if(A&&A.phase==='anim'){const k=Math.min(1,(now-A.t0)/A.dur),e=(A.auto?(D?easeIO:easeInOutSoft):(D?easeOutQ:easeOut))(k);A.F=[A.from[0]+(A.to[0]-A.from[0])*e,A.from[1]+(A.to[1]-A.from[1])*e-(A.auto?Math.sin(Math.PI*e)*PH*.07:0)];if(k>=1){finish();return}}
- draw();if(A)rafId=requestAnimationFrame(loop)}
+let lastNow=0;
+function loop(now){rafId=0;const dt=lastNow?Math.min(64,Math.max(1,now-lastNow)):16.7;lastNow=now;
+ if(A&&A.phase==='drag'&&A.T){const a=1-Math.pow(1-.42,dt/16.7);A.F=[A.F[0]+(A.T[0]-A.F[0])*a,A.F[1]+(A.T[1]-A.F[1])*a]}
+ if(A&&A.phase==='anim'){if(A.t0==null)A.t0=now;const k=Math.min(1,Math.max(0,(now-A.t0)/A.dur)),e=(A.auto?(D?easeIO:easeInOutSoft):(D?easeOutQ:easeOut))(k);A.F=[A.from[0]+(A.to[0]-A.from[0])*e,A.from[1]+(A.to[1]-A.from[1])*e-(A.auto?Math.sin(Math.PI*e)*PH*.07:0)];if(k>=1){finish();return}}
+ draw();if(A)rafId=requestAnimationFrame(loop);else lastNow=0}
 const kick=()=>{if(!rafId)rafId=requestAnimationFrame(loop)};
 function start(dir,gy,t){
  if(t===undefined)t=s+dir;t=Math.max(0,Math.min(maxS,t));if(t===s||Math.sign(t-s)!==dir)return false;
@@ -538,12 +547,8 @@ function start(dir,gy,t){
  A={dir,t,G0:[PW,y],F:dir>0?[PW,y]:[endX(),y],phase:'drag'};
  if(D){if(dir>0){A.L=back(s-1);A.R=t<=maxS?front(t):-1;A.lf=front(s);A.lb=back(t-1)}else{A.L=back(t-1);A.R=front(s);A.lf=front(t);A.lb=back(s-1)}}
  else{if(dir>0){A.under=t;A.pk=s-1;A.lf=s}else{A.under=s;A.pk=t-1;A.lf=t}}
- hideLive();prepLive(t);rustle();return true}
-// lay out the pages that will be shown after the turn now (invisible under .turning), so nothing is laid out or decoded at the last frame
-function prepLive(t){const want=D?[[back(t-1),0],[front(t),PW]]:[[t,0]];
- want.forEach(([i,x])=>{if(i<0||i>=N)return;const w=pgw[i];if(!w.hidden)return;w.style.left=x+'px';w.hidden=false;
-  w.querySelectorAll('img').forEach(im=>{if(im.decode)im.decode().catch(()=>{})})})}
-function release(done,ms,auto){if(!A)return;A.phase='anim';A.auto=!!auto;A.from=A.F.slice();A.t0=performance.now();
+ hideLive();rustle();return true}
+function release(done,ms,auto){if(!A)return;A.phase='anim';A.auto=!!auto;A.from=A.F.slice();A.t0=null;
  const end=A.dir>0?(done?[endX(),A.G0[1]]:A.G0.slice()):(done?A.G0.slice():[endX(),A.G0[1]]);A.to=end;A.done=done;
  const dist=Math.hypot(end[0]-A.F[0],end[1]-A.F[1]);A.dur=ms??(D?Math.max(380,Math.min(820,dist/PW*560)):Math.max(300,Math.min(700,dist/PW*420)));kick()}
 function finish(){const a=A;A=null;if(a.done)s=a.t;draw();showLive(false);if(a.done){pushHash();seenHint()}
@@ -552,10 +557,11 @@ function finish(){const a=A;A=null;if(a.done)s=a.t;draw();showLive(false);if(a.d
 function goState(t){t=Math.max(0,Math.min(maxS,t));if(t===s)return;
  if(!GL){s=t;showLive(true);pushHash();seenHint();return}
  if(A){queued=t;return}
- const dir=t>s?1:-1;if(!start(dir,PH*.62,t))return;seenHint();A.F=dir>0?[PW*.98,PH*.62]:[endX()+PW*.02,PH*.62];release(true,D?950:700,true)}
+ const dir=t>s?1:-1;if(!start(dir,PH*.62,t))return;seenHint();A.F=dir>0?[PW*.98,PH*.62]:[endX()+PW*.02,PH*.62];A.phase='wait';draw();
+ requestAnimationFrame(()=>{if(A&&A.phase==='wait')release(true,D?950:700,true)})}
 const go=t=>goState(t);
 const goPage=n=>goState(sOf(Math.max(1,Math.min(N,n))));
-const turn=dir=>{if(A&&A.lift){A=null;draw();showLive(false)}if(A&&A.phase==='anim'){queued=(queued||A.t)+dir;return}if(A)return;goState(s+dir)};
+const turn=dir=>{if(A&&A.lift){A=null;draw();showLive(false)}if(A&&(A.phase==='anim'||A.phase==='wait')){queued=(queued||A.t)+dir;return}if(A)return;goState(s+dir)};
 
 /* ---------- input: drag or swipe from anywhere on the page, tap left/right part ---------- */
 let pt=null;
@@ -563,7 +569,7 @@ const toPage=e=>[e.clientX-OX,e.clientY-OY];
 live.addEventListener('pointerdown',e=>{if(!ready||introOn||e.button>0)return;if(e.target.closest('input,label,textarea,select'))return;
  const p=toPage(e);pt={id:e.pointerId,x0:p[0],y0:p[1],hist:[[p[0],performance.now()]],moved:false,tgt:e.target}});
 live.addEventListener('pointermove',e=>{if(!pt||e.pointerId!==pt.id)return;const p=toPage(e),dx=p[0]-pt.x0;pt.hist.push([p[0],performance.now()]);if(pt.hist.length>6)pt.hist.shift();
- if(!pt.moved){if(Math.abs(dx)<6)return;if(A&&A.lift){A=null;draw()}if(A&&A.phase==='anim'){pt=null;return}pt.moved=true;live.dataset.dragged='1';
+ if(!pt.moved){if(Math.abs(dx)<6)return;if(A&&A.lift){A=null;draw()}if(A&&(A.phase==='anim'||A.phase==='wait')){pt=null;return}pt.moved=true;live.dataset.dragged='1';
   try{live.setPointerCapture(e.pointerId)}catch(_){}live.classList.add('drag');
   if(!GL){return}
   if(!start(dx<0?1:-1,pt.y0)){pt.dead=true;return}seenHint()}
@@ -579,7 +585,7 @@ const up=e=>{if(!pt||(e&&e.pointerId!==undefined&&e.pointerId!==pt.id))return;li
  const span=PW-endX(),prog=A.dir>0?(PW-A.F[0])/span:(A.F[0]-endX())/span;
  release(prog>.33||(A.dir>0?v<-.35:v>.35))};
 live.addEventListener('pointerup',up);live.addEventListener('pointercancel',up);addEventListener('blur',()=>up());
-live.addEventListener('lostpointercapture',e=>{if(pt&&e.pointerId===pt.id)up(e)});
+live.addEventListener('lostpointercapture',e=>{if(e.target===live&&pt&&e.pointerId===pt.id)up(e)});
 // a click that ends a drag must not press a button under the finger
 live.addEventListener('click',e=>{if(live.dataset.dragged){e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&ready){e.preventDefault();goPage(+g.dataset.go)}});
@@ -595,9 +601,11 @@ const m0=/^#page-(\d)$/.exec(location.hash);const startS=m0?sOf(+m0[1]):0;
 
 /* ---------- sound (off by default, desktop bookmark) ---------- */
 let ac=null,soundOn=false;
-snd.addEventListener('click',()=>{soundOn=!soundOn;snd.setAttribute('aria-pressed',soundOn);if(soundOn&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}if(ac&&ac.state==='suspended')ac.resume()});
-function rustle(){if(!soundOn||!ac||introOn)return;const d=.42,n=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,n,ac.sampleRate),x=b.getChannelData(0);
- for(let i=0;i<n;i++){const t=i/n;x[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*t),1.6)*(.6+.4*Math.random())}
+snd.addEventListener('click',()=>{soundOn=!soundOn;snd.setAttribute('aria-pressed',soundOn);if(soundOn&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}makeNoise()}if(ac&&ac.state==='suspended')ac.resume()});
+let noise=null;const RD=.42;
+function makeNoise(){if(!ac||noise)return;const n=Math.floor(ac.sampleRate*RD);noise=ac.createBuffer(1,n,ac.sampleRate);const x=noise.getChannelData(0);
+ for(let i=0;i<n;i++){const t=i/n;x[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*t),1.6)*(.6+.4*Math.random())}}
+function rustle(){if(!soundOn||!ac||introOn||!noise)return;const d=RD,b=noise;
  const so=ac.createBufferSource();so.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(900,ac.currentTime);f.frequency.linearRampToValueAtTime(3200,ac.currentTime+d);f.Q.value=.8;const g=ac.createGain();g.gain.value=.22;so.connect(f).connect(g).connect(ac.destination);so.start()}
 
 /* ---------- hint: once per visit ---------- */
@@ -644,13 +652,13 @@ async function boot(){
  const tableReady=(()=>{const i=new Image();i.src=D?'img/table.webp':'img/table-p.webp';return i.decode().catch(()=>{})})();
  const imgsReady=Promise.all(imgs.map(i=>i.decode().catch(()=>{})));
  await Promise.race([Promise.all([fontsReady,imgsReady]),wait(4000)]);
- fitMast();
+ placePages();fitMast();
  s=startS;
  if(GL){try{
   initGL();
   await buildFontCSS();
   await Promise.all([...new Set(imgs.map(i=>i.dataset.im))].map(n=>toData(`im/${n}-${IMV}.webp`).then(d=>{DATA[n]=d})));
-  PARK_C=Math.ceil(parked().P[0]+parked().R)+1;
+  PARK_C=Math.ceil(parked().P[0]+parked().R)+1;placePages();
   // pages that are on screen first, then the rest
   const order=[...new Set([...(D?[back(s-1),front(s),front(s+1),back(s)]:[s,s+1,s-1]),...pgw.map((_,i)=>i)])].filter(i=>i>=0&&i<N);
   const first=order.slice(0,D?4:3);
@@ -658,9 +666,9 @@ async function boot(){
   draw();showLive(false);
   await Promise.race([tableReady,wait(800)]);await raf2();
   intro();
-  for(const i of order.slice(first.length)){await wait(16);upload(i,await rasterize(i))}
-  setTimeout(()=>pgw.forEach((_,i)=>dirty(i)),1500); // second pass if Safari painted a page too early
-  draw();
+  // the rest of the pages: idle time only; then one quiet second pass (fonts in a fresh SVG image can paint late)
+  for(const i of order.slice(first.length)){await quiet();const c=await rasterize(i);await quiet();upload(i,c);if(!A)draw()}
+  setTimeout(()=>pgw.forEach((_,i)=>dirty(i)),1500);
  }catch(e){toFallback(e);await raf2();intro()}}
  else{document.body.classList.add('nogl');showLive(false);await Promise.race([tableReady,wait(800)]);await raf2();intro()}
 }
