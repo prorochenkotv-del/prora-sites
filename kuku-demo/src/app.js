@@ -135,7 +135,11 @@ function quad(t,x0,o={}){
 function curlOf(G0,F){let nx=G0[0]-F[0],ny=G0[1]-F[1];const len=Math.hypot(nx,ny);
  if(len<.5)return {P:[PW*3,0],N:[1,0],R:PW*.1};
  nx/=len;ny/=len;if(nx<.15){nx=.15;ny=Math.sign(ny||1)*Math.sqrt(1-.0225)}
- const toEnd=Math.hypot(F[0]-endX(),F[1]-G0[1]),toStart=len;let R=PW*.12*Math.min(1,Math.max(D?.05:.12,Math.min(toEnd,toStart)/(PW*.55)));if(!D)R=Math.max(R,Math.min(RP(),toStart*.3));
+ const toEnd=Math.hypot(F[0]-endX(),F[1]-G0[1]),toStart=len;let R=PW*.12
+  *Math.min(1,Math.max(.12,toStart/(PW*.55)))   // near the start: no sharp crease
+  *Math.min(1,toEnd/(PW*.35));                  // towards the end: smoothly to zero
+ R=Math.max(R,D?.01:.5);                        // shader divides by R; on the computer the last frame must lie flat (πR/2 of shift)
+ if(!D)R=Math.max(R,Math.min(RP(),toStart*.3)); // phone: the bend at the spine stays
  let P=[(G0[0]+F[0])/2-nx*Math.PI*R/2,(G0[1]+F[1])/2-ny*Math.PI*R/2];
  const m=Math.max(-P[0]*nx+(0-P[1])*ny,-P[0]*nx+(PH-P[1])*ny);if(m>0){P[0]+=nx*m;P[1]+=ny*m}
  const q=Math.min(1,Math.min(toEnd,toStart)/(PW*.35)),f=q*q*(3-2*q);
