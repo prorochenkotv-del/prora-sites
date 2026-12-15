@@ -521,7 +521,15 @@ function showLive(fade){const want=D?[[back(s-1),0],[front(s),PW]]:[[s,0]];const
  live.classList.remove('turning');placeShadow()}
 function hideLive(){if(document.activeElement&&live.contains(document.activeElement))document.activeElement.blur();live.classList.add('turning')}
 let PARK_C=0;
-function placeShadow(){const x0=D?(s===0?OX:OX-PW):OX,w=D?(s===0?PW:2*PW):PW;shadowEl.style.left=x0+'px';shadowEl.style.top=OY+'px';shadowEl.style.width=w+'px';shadowEl.style.height=PH+'px'}
+// shadow box = the pages that lie on the table; set once per state, during a turn only transform changes
+let SH=[0,1];
+function placeShadow(){const x0=D?(back(s-1)>=0?OX-PW:OX):OX,x1=D?(front(s)<N?OX+PW:OX):OX+PW;SH=[x0,x1-x0];
+ shadowEl.style.transform='';shadowEl.style.left=x0+'px';shadowEl.style.top=OY+'px';shadowEl.style.width=(x1-x0)+'px';shadowEl.style.height=PH+'px'}
+// desktop: when a side has no page under the leaf (cover, back cover), its shadow follows the leaf instead of staying on the table
+function trackShadow(){if(!D||!A||(A.L>=0&&A.R>=0))return;
+ const fold=Math.max(0,Math.min(PW,(PW+A.F[0])/2)),tip=Math.max(0,Math.min(PW,-A.F[0]));
+ const x0=A.L>=0?OX-PW:OX-tip,x1=A.R>=0?OX+PW:OX+fold;
+ shadowEl.style.transformOrigin='0 0';shadowEl.style.transform=`translateX(${x0-SH[0]}px) scaleX(${Math.max(.001,(x1-x0)/SH[1])})`}
 
 /* ---------- textures: dirty pages get redrawn quietly ---------- */
 const dirtySet=new Set();let dirtyT=0;
@@ -543,7 +551,7 @@ let lastNow=0;
 function loop(now){rafId=0;const dt=lastNow?Math.min(64,Math.max(1,now-lastNow)):16.7;lastNow=now;
  if(A&&A.phase==='drag'&&A.T){const a=1-Math.pow(1-.42,dt/16.7);A.F=[A.F[0]+(A.T[0]-A.F[0])*a,A.F[1]+(A.T[1]-A.F[1])*a]}
  if(A&&A.phase==='anim'){if(A.t0==null)A.t0=now;const k=Math.min(1,Math.max(0,(now-A.t0)/A.dur)),e=(A.auto?(D?easeIO:easeInOutSoft):(D?easeOutQ:easeOut))(k);A.F=[A.from[0]+(A.to[0]-A.from[0])*e,A.from[1]+(A.to[1]-A.from[1])*e-(A.auto?Math.pow(Math.sin(Math.PI*e),2)*PH*(D?.035:.07):0)];if(k>=1){finish();return}}
- draw();if(A)rafId=requestAnimationFrame(loop);else lastNow=0}
+ trackShadow();draw();if(A)rafId=requestAnimationFrame(loop);else lastNow=0}
 const kick=()=>{if(!rafId)rafId=requestAnimationFrame(loop)};
 function start(dir,gy,t){
  if(t===undefined)t=s+dir;t=Math.max(0,Math.min(maxS,t));if(t===s||Math.sign(t-s)!==dir)return false;
@@ -677,7 +685,7 @@ async function boot(){
  else{document.body.classList.add('nogl');showLive(false);await Promise.race([tableReady,wait(800)]);await raf2();intro()}
 }
 window.__kuku={svgOf:i=>svgOf(i),get s(){return s},get A(){return A},get GL(){return GL},get ready(){return ready},PW,PH,OX,OY,D,goPage,turn,draw,
- set:(dir,fx,fy)=>{if(!A)start(dir,PH*.6);A.phase='drag';A.T=null;A.F=[fx*PW,fy*PH];draw()},release:d=>release(d)};
+ set:(dir,fx,fy)=>{if(!A)start(dir,PH*.6);A.phase="drag";A.T=null;A.F=[fx*PW,fy*PH];trackShadow();draw()},release:d=>release(d)};
 boot();
 }
 
