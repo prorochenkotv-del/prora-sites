@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--META-->
+<title>KUKU — журнал про ламінування вій</title>
+<meta name="description" content="KUKU: ламінування вій у Києві. 1000 грн, 40–60 хв, фарбування і догляд включені. Запис через купон або Instagram.">
+<link rel="preload" as="image" type="image/webp" href="img/table.webp" media="(min-width:900px)">
+<link rel="preload" as="image" type="image/webp" href="img/table-p.webp" media="(max-width:899px)">
+<link rel="preload" as="image" type="image/webp" href="im/hero-d.webp" media="(min-width:900px)">
+<link rel="preload" as="image" type="image/webp" href="im/hero-m.webp" media="(max-width:899px)">
+<style>
+/*FONTS*/
+</style>
+<style id="pcss">
+/*PCSS*/
+</style>
+<style>
+html,body{height:100%;margin:0}
+body{background:#8a8580;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;font:16px/1.5 'Piazzolla',Georgia,serif;color:#141212}
+:focus-visible{outline:2px solid #d3121b;outline-offset:3px}
+button{font:inherit;color:inherit}
+
+/* table: one photo, nothing moves on it but the entry zoom */
+.table{position:fixed;inset:-4%;background:#8a8580 url(img/table.webp) center/cover no-repeat;transform-origin:50% 50%}
+.m .table{background-image:url(img/table-p.webp);transform:rotate(2.2deg)}
+
+/* note card on the table, under the journal */
+.props{position:fixed;inset:0;pointer-events:none;transform-origin:50% 50%}
+.note{position:absolute;pointer-events:auto;cursor:pointer;border:0;padding:14px 16px 12px;width:178px;text-align:left;background:#fbf8f3;color:#2a2522;font:500 22px/1.1 'Caveat',cursive;transform:rotate(var(--rot,-7deg));box-shadow:0 1px 1px rgba(0,0,0,.12),3px 7px 14px rgba(30,24,20,.28);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.note:hover{transform:rotate(var(--rot,-7deg)) translateY(-3px)}
+.note .ln{display:block;height:1px;background:#5a524c;margin:16px 0 0;transform:rotate(-1deg);opacity:.75}
+.note .sg{display:block;text-align:right;margin-top:8px;font:600 20px/1 'Caveat',cursive}
+.note .sg b{color:#d3121b;font-weight:600}
+.m .note{width:148px;font-size:20px;padding:11px 13px 10px}.m .note .ln{margin-top:12px}.m .note .sg{font-size:18px;margin-top:6px}
+
+/* the journal: shadow, WebGL canvas, live page on top */
+.stage{position:fixed;left:0;top:0;pointer-events:none;opacity:0}
+.stage.on{opacity:1}
+.shadow{position:absolute}
+.shadow i{position:absolute;inset:0;display:block}
+.shadow .s1{box-shadow:30px 60px 90px 10px rgba(20,16,14,.35);opacity:0}
+.shadow .s2{box-shadow:4px 8px 16px rgba(20,16,14,.42),1px 2px 3px rgba(20,16,14,.25)}
+#gl{position:absolute;left:0;top:0;display:block}
+.live{position:absolute;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.live.drag{cursor:grabbing}
+.live input{user-select:text;-webkit-user-select:text}
+.live .pgw{position:absolute;top:0}
+.live.turning .pgw,.live.turning .spn{visibility:hidden}
+.spn{position:absolute;top:0;height:100%;pointer-events:none}
+.nogl #gl{display:none}
+.live .pgw.fade{animation:fd .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes fd{from{opacity:0}}
+
+/* desktop bookmarks + sticker, phone thumb button */
+.tabs{position:fixed;display:flex;flex-direction:column;gap:8px;z-index:5;opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1)}
+.tab{display:flex;align-items:center;min-height:42px;padding:0 14px 0 12px;border:0;cursor:pointer;font:500 13px/1 'Oswald','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#141212;background:#f2ece6;box-shadow:2px 3px 8px rgba(0,0,0,.25);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.tab:hover{transform:translateX(4px)}
+.tab.t2{background:#cdbfb1}.tab.t3{background:#8f857c;color:#fff}
+.tab.snd{width:42px;padding:0;justify-content:center;background:#2b2725;color:#f2ece6}
+.tab.snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4}
+.tab.snd[aria-pressed=false] .on{display:none}.tab.snd[aria-pressed=true] .off{display:none}
+.m .tabs{display:none}
+.rec{position:fixed;z-index:6;min-height:52px;padding:0 22px;border:0;cursor:pointer;background:#d3121b;color:#fff;font:500 15px/1 'Oswald','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:3px 5px 14px rgba(0,0,0,.3);opacity:0;transition:opacity .7s cubic-bezier(.22,1,.36,1)}
+.d .rec{transform:rotate(-5deg)}
+.m .rec{min-height:56px;padding:0 12px}
+body.ready .tabs,body.ready .rec{opacity:1}
+
+.hint{position:fixed;z-index:7;display:flex;align-items:center;gap:8px;padding:9px 12px;background:#f2ece6;color:#141212;font:500 12px/1 'Oswald','Arial Narrow',sans-serif;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .6s}
+.hint.on{opacity:1}
+.hint i{display:block;width:18px;height:1px;background:currentColor;position:relative;animation:hx 1.6s ease-in-out infinite}
+.hint i::after{content:"";position:absolute;left:-1px;top:-3px;border:3.5px solid transparent;border-right-color:currentColor;border-left:0}
+@keyframes hx{0%,100%{transform:translateX(4px)}50%{transform:translateX(-4px)}}
+@media(prefers-reduced-motion:reduce){.hint i{animation:none}}
+</style>
+</head>
+<body>
+<div class="table" id="table" aria-hidden="true"></div>
+<div class="props" id="props"><button class="note" id="note" data-go="8" aria-label="Відкрити сторінку «Запис»">Ваш запис:<span class="ln"></span><span class="sg">KUKU<b>.</b></span></button></div>
+<main class="stage" id="stage" aria-label="Журнал KUKU. Гортайте свайпом, мишею, колесом або стрілками">
+ <div class="shadow" id="shadow"><i class="s1"></i><i class="s2"></i></div>
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <div class="live" id="live">
+<!--PAGES-->
+ </div>
+</main>
+<nav class="tabs" id="tabs" aria-label="Закладки">
+ <button class="tab snd" id="snd" aria-pressed="false" aria-label="Звук перелистування"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16 9c1.5 1.5 1.5 4.5 0 6M18.5 6.5c3 3 3 8 0 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+ <button class="tab" data-go="2">Зміст</button>
+ <button class="tab t2" data-go="7">Ціна</button>
+ <button class="tab t3" data-go="8">Запис</button>
+</nav>
+<button class="rec" id="rec" data-go="8">Записатися</button>
+<div class="hint" id="hint" aria-hidden="true"><i></i>гортайте</div>
+<script>
+/*JS*/
+</script>
+</body>
+</html>

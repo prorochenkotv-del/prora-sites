@@ -1,1 +1,1 @@
-{"headers":[{"source":"/(im|img)/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]}]}
+{"headers":[{"source":"/(im|img|fonts)/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]}]}
