@@ -2,3 +2,4 @@
 Страницы — обычный HTML (.pgw). При загрузке каждая снимается в текстуру через SVG foreignObject (шрифты и фото встраиваются data URL), в покое поверх текстуры лежит живая HTML-страница.
 Шрифты пока временные (Yeseva One, Piazzolla, Oswald, Caveat), ждём KyivType Titling/Serif.
 Vercel: проект kuku-demo, закрыт Vercel Authentication (ssoProtection all).
+- Радиус изгиба: множители старта и финиша раздельные, к финишу R→0 (на компе мин. 0.01), последний кадр = состояние после finish().
