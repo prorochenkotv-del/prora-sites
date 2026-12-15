@@ -15,6 +15,9 @@ if(D){PH=Math.min(VH-80,860);PW=Math.round(Math.min(PH*.7,(VW-300)/2));PH=Math.r
  const BX=Math.max(24,Math.round((VW-2*PW-240)/2));OX=BX+PW;OY=Math.round((VH-PH)/2)}
 else{PW=Math.round(VW*.9);PH=Math.round(PW/.7);const maxH=VH-150;if(PH>maxH){PH=maxH;PW=Math.round(PH*.7)}
  OX=Math.round((VW-PW)/2);OY=Math.max(16,Math.round((VH-PH-112)/2))}
+// snap page box to whole device pixels (e.g. Windows 125%: steps of 4 css px), so the texture and the live page match pixel for pixel
+{let g=1;while(g<8&&Math.abs(g*DPR-Math.round(g*DPR))>.01)g++;const sn=v=>Math.round(v/g)*g;
+ if(D){const B=OX-PW;PW=sn(PW);PH=sn(PH);OX=sn(B)+PW}else{PW=sn(PW);PH=sn(PH);OX=sn(OX)}OY=sn(OY)}
 const pgw=[...live.querySelectorAll('.pgw')],N=pgw.length;
 const maxS=D?Math.floor(N/2):N-1;
 const front=k=>D?2*k:k, back=k=>D?(2*k+1<N?2*k+1:-1):-1;
@@ -81,7 +84,7 @@ const TW=Math.round(PW*DPR),TH=Math.round(PH*DPR);
 async function rasterize(i){const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svgOf(i));
  try{await img.decode()}catch(_){await new Promise(r=>{if(img.complete)r();img.onload=r;img.onerror=r})}
  const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');x.drawImage(img,0,0,TW,TH);
- if(SAFARI){await wait(60);x.clearRect(0,0,TW,TH);x.drawImage(img,0,0,TW,TH)} // Safari can paint fonts/photos of a fresh SVG image one frame late
+ {await wait(SAFARI?60:30);x.clearRect(0,0,TW,TH);x.drawImage(img,0,0,TW,TH)} // Safari can paint fonts/photos of a fresh SVG image one frame late
  return c}
 
 /* ---------- WebGL: the leaf is a mesh bent around a cylinder (engine from the test) ---------- */
@@ -244,7 +247,7 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Mat
 
 /* ---------- hash #page-N ---------- */
 let ownHash='';
-function pushHash(){const h='#page-'+nOf(s);if(location.hash!==h){ownHash=h;location.hash=h}}
+function pushHash(){const h='#page-'+nOf(s);if(location.hash!==h){try{history.replaceState(null,'',h)}catch(_){ownHash=h;location.hash=h}}}
 addEventListener('hashchange',()=>{if(location.hash===ownHash){ownHash='';return}const m=/^#page-(\d)$/.exec(location.hash);goPage(m?+m[1]:1)});
 const m0=/^#page-(\d)$/.exec(location.hash);const startS=m0?sOf(+m0[1]):0;
 
@@ -314,12 +317,12 @@ async function boot(){
   await Promise.race([tableReady,wait(800)]);await raf2();
   intro();
   for(const i of order.slice(first.length)){await wait(16);upload(i,await rasterize(i))}
-  if(SAFARI)setTimeout(()=>pgw.forEach((_,i)=>dirty(i)),1500); // second pass if Safari painted a page too early
+  setTimeout(()=>pgw.forEach((_,i)=>dirty(i)),1500); // second pass if Safari painted a page too early
   draw();
  }catch(e){toFallback(e);await raf2();intro()}}
  else{document.body.classList.add('nogl');showLive(false);await Promise.race([tableReady,wait(800)]);await raf2();intro()}
 }
-window.__kuku={get s(){return s},get A(){return A},get GL(){return GL},get ready(){return ready},PW,PH,OX,OY,D,goPage,turn,draw,
+window.__kuku={svgOf:i=>svgOf(i),get s(){return s},get A(){return A},get GL(){return GL},get ready(){return ready},PW,PH,OX,OY,D,goPage,turn,draw,
  set:(dir,fx,fy)=>{if(!A)start(dir,PH*.6);A.phase='drag';A.T=null;A.F=[fx*PW,fy*PH];draw()},release:d=>release(d)};
 boot();
 }
