@@ -92,14 +92,14 @@
 .ad .ph img{object-position:50% 40%}
 .ad::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,11,.05) 0,rgba(12,11,11,.1) 40%,rgba(12,11,11,.85) 88%);pointer-events:none}
 .ad .adl{position:absolute;z-index:3;top:12px;left:14px;font:400 10px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:#cfc6bd}
-.ad .big{position:absolute;z-index:3;left:6%;top:34%;font:300 min(190px,48cqw)/.8 var(--serif);letter-spacing:-.04em;white-space:nowrap}
+.ad .big{position:absolute;z-index:3;left:6%;top:34%;font:300 min(190px,41cqw)/.8 var(--serif);letter-spacing:-.04em;white-space:nowrap}
 .ad{container-type:size}
 .ad .in{position:absolute;z-index:3;left:7%;right:7%;bottom:6%}
 .ad .tg{margin:0;font:italic 300 20px/1.2 var(--serif)}
 .ad .tg span{display:block;font:400 12px/1.4 var(--cond);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:#ff4148;margin-top:6px}
 .adbtn{margin-top:14px;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.75);background:transparent;cursor:pointer;color:#fff;font:500 13px/1 var(--cond);letter-spacing:.12em;text-transform:uppercase}
 .adbtn:hover{background:#fff;color:var(--k)}
-.d .ad .big{font-size:50cqw;top:auto;bottom:24%}
+.d .ad .big{font-size:41cqw;top:auto;bottom:24%}
 
 /* 8 coupon */
 .cpn{padding:30px 22px 34px}
@@ -152,3 +152,12 @@ input:focus{outline:none;border-bottom:2px solid var(--k)}
 .m .send{letter-spacing:.08em}
 .m.h740 .inv h3 span{display:none}.m.h740 .cpn h2{font-size:38px}
 .m.h680 .inv h3 em{display:inline;margin-right:.25em}.m.h680 .inv h3{font-size:17px}.m.h680 .days button{min-height:32px}.m.h680 form{gap:6px}
+
+/* font variants for the preview (?f=b|c|d): masthead + headings; body text stays Piazzolla */
+.kk.f-b{--mast:'Prata',Georgia,serif;--head:'Prata',Georgia,serif}
+.kk.f-c{--mast:'Old Standard TT',Georgia,serif;--head:'Old Standard TT',Georgia,serif}
+.kk.f-d{--mast:'Brygada 1918',Georgia,serif;--head:'Brygada 1918',Georgia,serif}
+.kk.f-b :is(.art h2,.iv h2,.cpn h2,.c1,.ba .w),.kk.f-c :is(.art h2,.iv h2,.cpn h2,.c1,.ba .w){font-family:var(--head);font-weight:400;letter-spacing:-.005em}
+.kk.f-d :is(.art h2,.iv h2,.cpn h2,.c1,.ba .w){font-family:var(--head);font-weight:500;letter-spacing:-.01em}
+.kk.f-d .mast,.kk.f-d .back .bm{font-weight:700}
+.kk.f-b :is(h2,.c1) em,.kk.f-b .ba.p5 .w{font-family:var(--serif);font-weight:300}

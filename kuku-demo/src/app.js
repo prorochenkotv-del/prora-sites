@@ -8,6 +8,9 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
 
 /* ---------- layout (fixed once; a height change from the browser bar does not rebuild anything) ---------- */
+// preview only: font variant ?f=a|b|c|d (masthead + headings)
+const FV=(/^[abcd]$/.exec(new URLSearchParams(location.search).get('f')||'')||['a'])[0],FAM={a:'Yeseva One',b:'Prata',c:'Old Standard TT',d:'Brygada 1918'};
+document.querySelectorAll('#fsw a').forEach(a=>{a.classList.toggle('on',a.dataset.f===FV);a.href='?f='+a.dataset.f+location.hash;a.addEventListener('click',e=>{e.preventDefault();location.href='?f='+a.dataset.f+location.hash})});
 const VW=innerWidth,VH=innerHeight,D=VW>=900&&VW/VH>1.1,DPR=Math.min(2,devicePixelRatio||1);
 document.body.classList.add(D?'d':'m');
 let PW,PH,OX,OY; // page size; OX,OY = spine top (desktop) / page top-left (phone)
@@ -29,7 +32,7 @@ stage.style.transformOrigin=`${D?OX:OX+PW/2}px ${OY+PH/2}px`;
 cv.style.width=VW+'px';cv.style.height=VH+'px';cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);
 const LX=D?OX-PW:OX;live.style.left=LX+'px';live.style.top=OY+'px';live.style.width=(D?2*PW:PW)+'px';live.style.height=PH+'px';
 const short=D?'':(PH<540?' h740':'')+(PH<480?' h680':'');
-pgw.forEach(w=>{w.className='kk pgw '+(D?'d':'m')+short;w.style.width=PW+'px';w.style.height=PH+'px';w.style.setProperty('--vh',(VH/100).toFixed(2)+'px');w.style.setProperty('--vw',(VW/100).toFixed(2)+'px')});
+pgw.forEach(w=>{w.className='kk pgw '+(D?'d':'m')+short+' f-'+FV;w.style.width=PW+'px';w.style.height=PH+'px';w.style.setProperty('--vh',(VH/100).toFixed(2)+'px');w.style.setProperty('--vw',(VW/100).toFixed(2)+'px')});
 // spine shading over the live pages = the same smoothstep the shader applies
 const spn=[];if(D){const st=[];for(let k=0;k<=8;k++){const t=k/8,sm=t*t*(3-2*t);st.push(`rgba(0,0,0,${(.28*(1-sm)).toFixed(4)}) ${(t*9).toFixed(2)}%`)}
  for(const side of [0,1]){const e=document.createElement('div');e.className='spn';e.style.width=PW+'px';e.style.left=side?PW+'px':'0';e.style.background=`linear-gradient(${side?'to right':'to left'},${st.join(',')})`;live.appendChild(e);spn.push(e)}}
@@ -71,7 +74,7 @@ const toData=url=>fetch(url).then(r=>r.blob()).then(b=>new Promise((res,rej)=>{c
 let FONTCSS='';
 const PCSS=document.getElementById('pcss').textContent.replace(/@font-face\{[^}]*\}/g,'');
 async function buildFontCSS(){const src=document.styleSheets[0];let css='';const jobs=[];
- for(const r of src.cssRules){if(!(r instanceof CSSFontFaceRule))continue;const fam=r.style.getPropertyValue('font-family');if(/Caveat/.test(fam))continue;
+ for(const r of src.cssRules){if(!(r instanceof CSSFontFaceRule))continue;const fam=r.style.getPropertyValue('font-family');if(/Caveat/.test(fam))continue;if(!new RegExp('Piazzolla|Oswald|'+FAM[FV]).test(fam))continue;
   const m=/url\("?([^")]+)"?\)/.exec(r.style.getPropertyValue('src'));if(!m)continue;
   jobs.push(toData(m[1]).then(d=>{css+=`@font-face{font-family:${fam};font-style:${r.style.getPropertyValue('font-style')};font-weight:${r.style.getPropertyValue('font-weight')};src:url(${d}) format('woff2');unicode-range:${r.style.getPropertyValue('unicode-range')}}`}))}
  await Promise.all(jobs);FONTCSS=css}
@@ -322,7 +325,7 @@ function intro(){
 
 /* ---------- boot: fonts + photos -> snapshots of all pages -> textures -> entry ---------- */
 async function boot(){
- const fontsReady=Promise.all(['400 16px "Yeseva One"','300 16px Piazzolla','italic 300 16px Piazzolla','600 16px Piazzolla','400 16px Oswald','500 16px Oswald','600 16px Caveat'].map(f=>document.fonts.load(f,'Аа'))).then(()=>document.fonts.ready);
+ const fontsReady=Promise.all([`400 16px "${FAM[FV]}"`,`700 16px "${FAM[FV]}"`,'400 16px "Yeseva One"','300 16px Piazzolla','italic 300 16px Piazzolla','600 16px Piazzolla','400 16px Oswald','500 16px Oswald','600 16px Caveat'].map(f=>document.fonts.load(f,'Аа'))).then(()=>document.fonts.ready);
  const tableReady=(()=>{const i=new Image();i.src=D?'img/table.webp':'img/table-p.webp';return i.decode().catch(()=>{})})();
  const imgsReady=Promise.all(imgs.map(i=>i.decode().catch(()=>{})));
  await Promise.race([Promise.all([fontsReady,imgsReady]),wait(4000)]);
