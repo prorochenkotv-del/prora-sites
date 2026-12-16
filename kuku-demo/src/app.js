@@ -10,6 +10,7 @@ const raf2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)
 /* ---------- layout (fixed once; a height change from the browser bar does not rebuild anything) ---------- */
 // preview only: font variant ?f=a|b|c|d (masthead + headings)
 const FV=(/^[abcd]$/.exec(new URLSearchParams(location.search).get('f')||'')||['a'])[0],FAM={a:'Yeseva One',b:'Prata',c:'Old Standard TT',d:'Brygada 1918'};
+if(!/[?&]f=/.test(location.search))$('#fsw').remove();
 document.querySelectorAll('#fsw a').forEach(a=>{a.classList.toggle('on',a.dataset.f===FV);a.href='?f='+a.dataset.f+location.hash;a.addEventListener('click',e=>{e.preventDefault();location.href='?f='+a.dataset.f+location.hash})});
 const VW=innerWidth,VH=innerHeight,D=VW>=900&&VW/VH>1.1,DPR=Math.min(2,devicePixelRatio||1);
 document.body.classList.add(D?'d':'m');
